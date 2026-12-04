@@ -1,0 +1,341 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXORA — The Art of Learning | Student Registration</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'muted-gold': '#BDA477',
+        'muted-gold-hover': '#D1B98C',
+        'antique-bronze': '#8C7354',
+        'soft-sand': '#DED5C6',
+        'graphite': '#292927',
+        'light-background': '#F4EFE6',
+        'light-surface': '#FFFCF7',
+        'light-surface-alt': '#DED5C6',
+        'light-on-background': '#191917',
+        'light-on-surface': '#191917',
+        'light-muted': '#625C52',
+        'light-border-decorative': '#DED5C6',
+        'light-border-control': '#857C6D',
+        'light-primary': '#191917',
+        'light-on-primary': '#F4EFE6',
+        'light-primary-hover': '#363630',
+        'light-accent-text': '#70552F',
+        'light-success': '#286348',
+        'light-warning': '#785009',
+        'light-error': '#A52F35',
+        'light-info': '#345C86',
+        'light-disabled-surface': '#E7E0D5',
+        'light-disabled-text': '#625C52',
+        'dark-background': '#191917',
+        'dark-surface': '#292927',
+        'dark-surface-alt': '#222220',
+        'dark-on-background': '#F4EFE6',
+        'dark-on-surface': '#F4EFE6',
+        'dark-muted': '#BDB8AE',
+        'dark-border-decorative': '#3C3C37',
+        'dark-border-control': '#85857D',
+        'dark-primary': '#BDA477',
+        'dark-on-primary': '#191917',
+        'dark-primary-hover': '#D1B98C',
+        'dark-accent-text': '#BDA477',
+        'dark-success': '#80C7A5',
+        'dark-warning': '#E7B965',
+        'dark-error': '#FF9B9B',
+        'dark-info': '#9EC3EA',
+        'dark-disabled-surface': '#363633',
+        'dark-disabled-text': '#BDB8AE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        '0': '0px',
+        '1': '4px',
+        '2': '8px',
+        '3': '12px',
+        '4': '16px',
+        '5': '20px',
+        '6': '24px',
+        '8': '32px',
+        '10': '40px',
+        '12': '48px',
+        '14': '56px',
+        '16': '64px',
+        '18': '72px',
+        '20': '80px',
+        '24': '96px',
+        '30': '120px',
+        '35': '140px',
+      },
+      fontFamily: {
+        'hero': ['"Cormorant Garamond"', 'sans-serif'],
+        'h1': ['"Cormorant Garamond"', 'sans-serif'],
+        'h2': ['"Cormorant Garamond"', 'sans-serif'],
+        'h3': ['"Cormorant Garamond"', 'sans-serif'],
+        'h4': ['"Cormorant Garamond"', 'sans-serif'],
+        'lead': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'small': ['"Manrope"', 'sans-serif'],
+        'eyebrow': ['"Manrope"', 'sans-serif'],
+        'button': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'hero': ['96px', { lineHeight: '96px', letterSpacing: '-1.92px', fontWeight: '500' }],
+        'hero-mobile': ['32px', { lineHeight: '35px', letterSpacing: '-0.64px', fontWeight: '500' }],
+        'h1': ['64px', { lineHeight: '69px', letterSpacing: '-1.28px', fontWeight: '600' }],
+        'h1-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.64px', fontWeight: '600' }],
+        'h2': ['48px', { lineHeight: '54px', letterSpacing: '-0.96px', fontWeight: '600' }],
+        'h2-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.64px', fontWeight: '600' }],
+        'h3': ['32px', { lineHeight: '38px', letterSpacing: '-0.32px', fontWeight: '600' }],
+        'h4': ['24px', { lineHeight: '31px', letterSpacing: '-0.24px', fontWeight: '600' }],
+        'lead': ['18px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '400' }],
+        'body': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'small': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'eyebrow': ['12px', { lineHeight: '18px', letterSpacing: '0.96px', fontWeight: '600' }],
+        'button': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'homepage-entrance': '1200ms',
+        'reveal': '600ms',
+        'page-transition': '300ms',
+        'hover': '250ms',
+        'button-press': '150ms',
+      },
+      transitionDelay: {
+        'homepage-entrance': '0ms',
+        'reveal': '0ms',
+        'page-transition': '0ms',
+        'hover': '0ms',
+        'button-press': '0ms',
+      },
+      transitionTimingFunction: {
+        'homepage-entrance': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'reveal': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'page-transition': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'button-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      .nexora-fade { animation: none !important; transition: none !important; }
+    }
+    @keyframes nexoraFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .nexora-fade {
+      animation: nexoraFadeIn 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .nexora-wordmark {
+      letter-spacing: 0.16em;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased selection:bg-soft-sand selection:text-light-on-background">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Authentication Header (AUTH-01: Minimal 72px desktop / 64px mobile, Ivory) -->
+    <header class="h-16 lg:h-18 bg-light-background border-b border-light-border-decorative">
+      <div class="max-w-[1440px] mx-auto h-full px-5 sm:px-8 lg:px-12 xl:px-20 flex items-center justify-between gap-4">
+        <a href="#home" class="inline-flex items-center gap-3 min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text" aria-label="NEXORA Home">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M4 23V5L13.5 19.5V5M14.5 23V8.5L24 23V5" stroke="#191917" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"></path>
+            <line x1="4" y1="25.5" x2="24" y2="25.5" stroke="#8C7354" stroke-width="1.25"></line>
+          </svg>
+          <span class="font-button text-button nexora-wordmark uppercase text-light-on-background" data-design-text-token="button">NEXORA</span>
+        </a>
+
+        <a href="#home" class="inline-flex items-center gap-2 min-h-[44px] px-3 rounded font-button text-button text-light-muted hover:text-light-on-background transition-colors duration-hover focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+          <i data-lucide="arrow-left" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+          <span data-design-text-token="button">Back to Home</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- 2 & 3. Split Main Area (6-col Charcoal Artwork Panel / 6-col Ivory Form Panel) -->
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-12">
+
+      <!-- Left 6 Columns: Cinematic Artwork Panel -->
+      <section class="lg:col-span-6 bg-dark-background text-dark-on-background p-8 lg:p-16 flex flex-col items-center justify-center gap-8 border-b lg:border-b-0 lg:border-r border-dark-border-decorative">
+        <div class="w-full max-w-md nexora-fade">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAN-ZIqzKxKB3ZKEGHmlbrJAsYNDusnOspUZsfedCXnyAWoam3aDmZfV-QFHfX6s794hSS7wHJUbDJEuAV5ImCqrH-H4hpC0o0RJ-X3MboxEEec88TCELd3ijLosOXAhQiBDV5pp4jUdBtR9MwvuSTAL01V4lrxbt5SQ6g_6pX4ykO7vWxfEZE485a_Ly-9k_A-Wghg0mpVMQ3FYB-FPmKuyrQUn1s_PL82jBnBuZPg-1CClMQLoJiQQoceZ4jolxJI7ZTW1wnI" alt="Static render of the NEXORA Knowledge Sculpture in warm light on dark charcoal" class="w-full aspect-[4/3] object-cover rounded-md border border-dark-border-decorative shadow-[0_8px_24px_rgba(0,0,0,0.25)]">
+        </div>
+        <div class="max-w-md text-center flex flex-col gap-3">
+          <span class="font-eyebrow text-eyebrow uppercase text-dark-accent-text" data-design-text-token="eyebrow">STUDENT REGISTRATION</span>
+          <p class="font-h3 text-h3 text-dark-on-background text-balance" data-design-text-token="h3">
+            Begin your learning journey.
+          </p>
+          <p class="font-small text-small text-dark-muted text-pretty" data-design-text-token="small">
+            Create a student account to enroll in institutional courses and study primary materials at your own pace.
+          </p>
+        </div>
+      </section>
+
+      <!-- Right 6 Columns: Registration Form (Ivory, vertically centered, max-width 480px) -->
+      <section class="lg:col-span-6 bg-light-background px-5 py-12 lg:px-12 flex items-center justify-center">
+        <div class="w-full max-w-[480px] flex flex-col gap-6">
+          <div class="flex flex-col gap-2">
+            <h1 class="font-h1 text-h1-mobile lg:text-h1 text-light-on-background text-balance" data-design-text-token="h1">Create Your Account</h1>
+            <p class="font-body text-body text-light-muted text-pretty" data-design-text-token="body">
+              Enter your details below to register for a student account.
+            </p>
+          </div>
+
+          <form id="register-form" novalidate class="flex flex-col gap-5">
+            <!-- Full Name -->
+            <div class="flex flex-col gap-2">
+              <label for="register-name" class="font-small text-small font-semibold text-light-on-surface">
+                Full Name
+              </label>
+              <input id="register-name" name="fullName" type="text" autocomplete="name" required placeholder="Enter your full name" class="w-full min-h-[48px] px-4 rounded bg-light-surface border border-light-border-control font-body text-body text-light-on-surface placeholder:text-light-muted focus:border-antique-bronze focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+              <p id="register-name-error" class="hidden font-small text-small text-light-error" data-design-text-token="small">
+                Please enter your full name.
+              </p>
+            </div>
+
+            <!-- Email Address -->
+            <div class="flex flex-col gap-2">
+              <label for="register-email" class="font-small text-small font-semibold text-light-on-surface">
+                Email Address
+              </label>
+              <input id="register-email" name="email" type="email" autocomplete="email" required placeholder="student@institution.edu" class="w-full min-h-[48px] px-4 rounded bg-light-surface border border-light-border-control font-body text-body text-light-on-surface placeholder:text-light-muted focus:border-antique-bronze focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+              <p id="register-email-error" class="hidden font-small text-small text-light-error" data-design-text-token="small">
+                Please enter a valid email address.
+              </p>
+            </div>
+
+            <!-- Password + Conditional Password Policy Note -->
+            <div class="flex flex-col gap-2">
+              <label for="register-password" class="font-small text-small font-semibold text-light-on-surface">
+                Password
+              </label>
+              <div class="relative">
+                <input id="register-password" name="password" type="password" autocomplete="new-password" required placeholder="Create a password" class="w-full min-h-[48px] pl-4 pr-12 rounded bg-light-surface border border-light-border-control font-body text-body text-light-on-surface placeholder:text-light-muted focus:border-antique-bronze focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+                <button id="toggle-password-btn" type="button" aria-label="Show password" class="absolute right-1 top-1/2 -translate-y-1/2 w-11 h-11 inline-flex items-center justify-center rounded text-light-muted hover:text-light-on-surface focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+                  <i data-lucide="eye" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+                </button>
+              </div>
+              <p class="font-small text-small text-light-muted" data-design-text-token="small">
+                Pending institutional specification: approved password length and complexity requirements will appear here once finalized.
+              </p>
+              <p id="register-password-error" class="hidden font-small text-small text-light-error" data-design-text-token="small">
+                Please enter a password that meets institutional requirements.
+              </p>
+            </div>
+
+            <!-- Full-width Create Account CTA -->
+            <button id="register-submit-btn" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover active:scale-[0.98] transition-colors duration-button-press ease-button-press focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+              <span id="register-btn-label" class="font-button text-button" data-design-text-token="button">Create Account</span>
+            </button>
+
+            <!-- 4. Registration Feedback Area (Conditional) -->
+            <div id="register-feedback" role="status" aria-live="polite" class="hidden rounded-md border border-light-border-decorative bg-light-surface p-4 items-start gap-3">
+              <i data-lucide="info" class="w-5 h-5 text-light-info shrink-0 mt-0.5" stroke-width="1.75" aria-hidden="true"></i>
+              <p id="register-feedback-text" class="font-small text-small text-light-on-surface" data-design-text-token="small"></p>
+            </div>
+          </form>
+
+          <!-- 5. Login Navigation -->
+          <div class="pt-4 border-t border-light-border-decorative text-center flex flex-wrap items-center justify-center gap-2">
+            <span class="font-small text-small text-light-muted" data-design-text-token="small">Already have an account?</span>
+            <a href="#login" class="inline-flex items-center min-h-[44px] px-2 font-button text-button text-light-accent-text hover:underline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+              <span data-design-text-token="button">Log In</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 6. Minimal Footer -->
+    <footer class="bg-light-background border-t border-light-border-decorative py-6 text-center">
+      <p class="font-small text-small text-light-muted" data-design-text-token="small">© NEXORA</p>
+    </footer>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      const toggleBtn = document.getElementById('toggle-password-btn');
+      const passwordInput = document.getElementById('register-password');
+      if (toggleBtn && passwordInput) {
+        toggleBtn.addEventListener('click', () => {
+          const isPassword = passwordInput.type === 'password';
+          passwordInput.type = isPassword ? 'text' : 'password';
+          toggleBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        });
+      }
+
+      const form = document.getElementById('register-form');
+      const nameInput = document.getElementById('register-name');
+      const emailInput = document.getElementById('register-email');
+      const nameError = document.getElementById('register-name-error');
+      const emailError = document.getElementById('register-email-error');
+      const passwordError = document.getElementById('register-password-error');
+      const btnLabel = document.getElementById('register-btn-label');
+      const feedbackBox = document.getElementById('register-feedback');
+      const feedbackText = document.getElementById('register-feedback-text');
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nameVal = (nameInput.value || '').trim();
+          const emailVal = (emailInput.value || '').trim();
+          const passVal = passwordInput.value || '';
+
+          const nameValid = nameVal.length > 0;
+          const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+          const passValid = passVal.length > 0;
+
+          if (nameError) nameError.classList.toggle('hidden', nameValid);
+          if (emailError) emailError.classList.toggle('hidden', emailValid);
+          if (passwordError) passwordError.classList.toggle('hidden', passValid);
+
+          if (!nameValid || !emailValid || !passValid) {
+            if (feedbackBox && feedbackText) {
+              feedbackBox.classList.remove('hidden');
+              feedbackBox.classList.add('flex');
+              feedbackText.textContent = 'Please complete all required fields before submitting.';
+            }
+            return;
+          }
+
+          if (btnLabel) btnLabel.textContent = 'Creating Account...';
+          setTimeout(() => {
+            if (btnLabel) btnLabel.textContent = 'Create Account';
+            if (feedbackBox && feedbackText) {
+              feedbackBox.classList.remove('hidden');
+              feedbackBox.classList.add('flex');
+              feedbackText.textContent = 'Registration submitted. Post-registration destination follows the approved authentication policy.';
+            }
+          }, 350);
+        });
+      }
+    });
+  </script>
+
+
+</body></html>

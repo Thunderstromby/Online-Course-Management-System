@@ -1,0 +1,701 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXORA — The Art of Learning | Course Catalog</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'muted-gold': '#BDA477',
+        'muted-gold-hover': '#D1B98C',
+        'antique-bronze': '#8C7354',
+        'soft-sand': '#DED5C6',
+        'graphite': '#292927',
+        'light-background': '#F4EFE6',
+        'light-surface': '#FFFCF7',
+        'light-surface-alt': '#DED5C6',
+        'light-on-background': '#191917',
+        'light-on-surface': '#191917',
+        'light-muted': '#625C52',
+        'light-border-decorative': '#DED5C6',
+        'light-border-control': '#857C6D',
+        'light-primary': '#191917',
+        'light-on-primary': '#F4EFE6',
+        'light-primary-hover': '#363630',
+        'light-accent-text': '#70552F',
+        'light-success': '#286348',
+        'light-warning': '#785009',
+        'light-error': '#A52F35',
+        'light-info': '#345C86',
+        'light-disabled-surface': '#E7E0D5',
+        'light-disabled-text': '#625C52',
+        'dark-background': '#191917',
+        'dark-surface': '#292927',
+        'dark-surface-alt': '#222220',
+        'dark-on-background': '#F4EFE6',
+        'dark-on-surface': '#F4EFE6',
+        'dark-muted': '#BDB8AE',
+        'dark-border-decorative': '#3C3C37',
+        'dark-border-control': '#85857D',
+        'dark-primary': '#BDA477',
+        'dark-on-primary': '#191917',
+        'dark-primary-hover': '#D1B98C',
+        'dark-accent-text': '#BDA477',
+        'dark-success': '#80C7A5',
+        'dark-warning': '#E7B965',
+        'dark-error': '#FF9B9B',
+        'dark-info': '#9EC3EA',
+        'dark-disabled-surface': '#363633',
+        'dark-disabled-text': '#BDB8AE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        '0': '0px',
+        '1': '4px',
+        '2': '8px',
+        '3': '12px',
+        '4': '16px',
+        '5': '20px',
+        '6': '24px',
+        '8': '32px',
+        '10': '40px',
+        '12': '48px',
+        '14': '56px',
+        '16': '64px',
+        '18': '72px',
+        '20': '80px',
+        '24': '96px',
+        '30': '120px',
+        '35': '140px',
+      },
+      fontFamily: {
+        'hero': ['"Cormorant Garamond"', 'sans-serif'],
+        'h1': ['"Cormorant Garamond"', 'sans-serif'],
+        'h2': ['"Cormorant Garamond"', 'sans-serif'],
+        'h3': ['"Cormorant Garamond"', 'sans-serif'],
+        'h4': ['"Cormorant Garamond"', 'sans-serif'],
+        'lead': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'small': ['"Manrope"', 'sans-serif'],
+        'eyebrow': ['"Manrope"', 'sans-serif'],
+        'button': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'hero': ['96px', { lineHeight: '96px', letterSpacing: '-1.92px', fontWeight: '500' }],
+        'hero-mobile': ['32px', { lineHeight: '35px', letterSpacing: '-0.64px', fontWeight: '500' }],
+        'h1': ['64px', { lineHeight: '69px', letterSpacing: '-1.28px', fontWeight: '600' }],
+        'h1-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.64px', fontWeight: '600' }],
+        'h2': ['48px', { lineHeight: '54px', letterSpacing: '-0.96px', fontWeight: '600' }],
+        'h2-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.64px', fontWeight: '600' }],
+        'h3': ['32px', { lineHeight: '38px', letterSpacing: '-0.32px', fontWeight: '600' }],
+        'h4': ['24px', { lineHeight: '31px', letterSpacing: '-0.24px', fontWeight: '600' }],
+        'lead': ['18px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '400' }],
+        'body': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'small': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'eyebrow': ['12px', { lineHeight: '18px', letterSpacing: '0.96px', fontWeight: '600' }],
+        'button': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'homepage-entrance': '1200ms',
+        'reveal': '600ms',
+        'page-transition': '300ms',
+        'hover': '250ms',
+        'button-press': '150ms',
+      },
+      transitionDelay: {
+        'homepage-entrance': '0ms',
+        'reveal': '0ms',
+        'page-transition': '0ms',
+        'hover': '0ms',
+        'button-press': '0ms',
+      },
+      transitionTimingFunction: {
+        'homepage-entrance': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'reveal': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'page-transition': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'button-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .nexora-reveal { animation: none !important; transition: none !important; transform: none !important; }
+      .nexora-card-tilt { transition: none !important; transform: none !important; }
+    }
+    @keyframes nexoraHeadingReveal {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0px); }
+    }
+    .nexora-reveal {
+      animation: nexoraHeadingReveal 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .nexora-wordmark {
+      letter-spacing: 0.16em;
+    }
+    .nexora-card-tilt {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+      .nexora-signature-text {
+      font-family: "Manrope", sans-serif;
+      font-weight: 700;
+      font-size: 40px;
+      line-height: 1;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    @media (min-width: 640px) {
+      .nexora-signature-text {
+        font-size: 58px;
+      }
+    }
+    @media (min-width: 1024px) {
+      .nexora-signature-text {
+        font-size: 76px;
+      }
+    }
+    .nexora-signature-solid {
+      background: linear-gradient(135deg, #F6F7F8 0%, #C8CCD0 28%, #8F949A 52%, #E2E5E8 76%, #6B7076 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .nexora-signature-outline {
+      color: transparent;
+      -webkit-text-stroke: 1.25px #B5BAC0;
+    }
+    @keyframes nexoraMarquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .nexora-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: nexoraMarquee 35s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .nexora-marquee-track {
+        animation: none !important;
+        transform: none !important;
+      }
+    }
+    body.effects-paused .nexora-marquee-track,
+    body.marquee-paused .nexora-marquee-track {
+      animation-play-state: paused !important;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased selection:bg-soft-sand selection:text-light-on-background">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Navbar (NAV-01, Courses selected) -->
+    <header class="sticky top-0 z-40 h-16 lg:h-18 bg-light-background border-b border-light-border-decorative">
+      <div class="max-w-[1440px] mx-auto h-full px-5 sm:px-8 lg:px-12 xl:px-20 flex items-center justify-between gap-6">
+        <a href="#home" class="inline-flex items-center gap-3 min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text" aria-label="NEXORA Home">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M4 23V5L13.5 19.5V5M14.5 23V8.5L24 23V5" stroke="#191917" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"></path>
+            <line x1="4" y1="25.5" x2="24" y2="25.5" stroke="#8C7354" stroke-width="1.25"></line>
+          </svg>
+          <span class="font-button text-button nexora-wordmark uppercase text-light-on-background" data-design-text-token="button">NEXORA</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-8">
+          <a href="#home" class="font-small text-small text-light-muted hover:text-light-on-background py-1 transition-colors duration-hover" data-design-text-token="small">Home</a>
+          <a href="#about" class="font-small text-small text-light-muted hover:text-light-on-background py-1 transition-colors duration-hover" data-design-text-token="small">About</a>
+          <a href="#top" aria-current="page" class="font-small text-small font-semibold text-light-on-background border-b-2 border-antique-bronze py-1 transition-colors duration-hover">Courses</a>
+          <a href="#contact" class="font-small text-small text-light-muted hover:text-light-on-background py-1 transition-colors duration-hover" data-design-text-token="small">Contact</a>
+        </nav>
+
+        <div class="hidden lg:flex items-center gap-4">
+          <a href="#login" class="inline-flex items-center justify-center min-h-[40px] px-4 rounded font-button text-button text-light-on-background hover:text-light-accent-text transition-colors duration-button-press focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+            <span data-design-text-token="button">Login</span>
+          </a>
+          <a href="#register" data-component-id="button-primary-compact" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-[40px] px-6 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover active:scale-[0.98] transition-colors duration-button-press ease-button-press focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+            <span class="font-button text-button" data-design-text-token="button">Get Started</span>
+          </a>
+        </div>
+
+        <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded border border-light-border-decorative bg-light-surface text-light-on-surface">
+          <i data-lucide="menu" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div id="mobile-nav-drawer" class="hidden lg:hidden bg-light-background border-b border-light-border-decorative px-5 py-6">
+        <nav aria-label="Mobile Navigation" class="flex flex-col gap-4">
+          <a href="#home" class="font-body text-body text-light-muted hover:text-light-on-background pl-3 py-1">Home</a>
+          <a href="#about" class="font-body text-body text-light-muted hover:text-light-on-background pl-3 py-1">About</a>
+          <a href="#top" aria-current="page" class="font-body text-body font-semibold text-light-on-background border-l-2 border-antique-bronze pl-3 py-1">Courses</a>
+          <a href="#contact" class="font-body text-body text-light-muted hover:text-light-on-background pl-3 py-1">Contact</a>
+          <div class="pt-4 mt-2 border-t border-light-border-decorative flex flex-col gap-3">
+            <a href="#login" class="inline-flex items-center justify-center min-h-[44px] px-6 rounded border border-light-border-control font-button text-button text-light-on-background">Login</a>
+            <a href="#register" class="inline-flex items-center justify-center min-h-[44px] px-6 rounded bg-light-primary text-light-on-primary font-button text-button">Get Started</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- 2. Catalog Header (HERO-03: Warm Ivory, 64px top / 48px bottom, 64px H1 + paragraph + concentric ring motif on right 3 cols) -->
+      <section class="bg-light-background pt-16 pb-12 border-b border-light-border-decorative">
+        <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-9 flex flex-col gap-4 nexora-reveal">
+            <h1 class="font-h1 text-h1-mobile lg:text-h1 text-light-on-background text-balance" data-design-text-token="h1">Explore Courses</h1>
+            <p class="font-lead text-lead text-light-muted max-w-prose text-pretty" data-design-text-token="lead">
+              Browse structured institutional courses across architecture, philosophy, design theory, literature, and art history.
+            </p>
+          </div>
+
+          <div class="hidden lg:flex lg:col-span-3 justify-end items-center" aria-hidden="true">
+            <div class="relative w-32 h-32 flex items-center justify-center">
+              <div class="absolute inset-0 rounded-full border border-light-border-decorative"></div>
+              <div class="absolute inset-4 rounded-full border border-antique-bronze/50"></div>
+              <div class="absolute inset-8 rounded-full border border-light-border-control/40"></div>
+              <div class="w-2 h-2 rounded-full bg-antique-bronze"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Search and Filter Controls + Course Grid / Feedback Area -->
+      <section class="bg-light-background py-12 lg:py-16">
+        <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-20 flex flex-col gap-8">
+
+          <!-- Search & Filter Bar (7/3/2 12-column desktop grid) -->
+          <div class="flex flex-col gap-4">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+              <div class="lg:col-span-7 relative">
+                <label for="course-search" class="sr-only">Search courses by title, description, or instructor</label>
+                <i data-lucide="search" class="w-5 h-5 text-light-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" stroke-width="1.75" aria-hidden="true"></i>
+                <input id="course-search" type="search" placeholder="Search by course title, topic, or instructor..." class="w-full min-h-[48px] pl-12 pr-4 rounded bg-light-surface border border-light-border-control font-body text-body text-light-on-surface placeholder:text-light-muted focus:border-antique-bronze focus:ring-1 focus:ring-antique-bronze focus:outline-none">
+              </div>
+
+              <div class="lg:col-span-3">
+                <label for="category-filter" class="sr-only">Filter by category</label>
+                <select id="category-filter" class="w-full min-h-[48px] px-4 rounded bg-light-surface border border-light-border-control font-body text-body text-light-on-surface focus:border-antique-bronze focus:ring-1 focus:ring-antique-bronze focus:outline-none">
+                  <option value="all">All Categories</option>
+                  <option value="Architecture">Architecture</option>
+                  <option value="Philosophy">Philosophy</option>
+                  <option value="Design Theory">Design Theory</option>
+                  <option value="Literature">Literature</option>
+                  <option value="Art History">Art History</option>
+                </select>
+              </div>
+
+              <div class="lg:col-span-2">
+                <button id="clear-filters-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center min-h-[48px] px-4 rounded border border-light-border-control bg-transparent text-light-on-background hover:bg-light-surface-alt active:scale-[0.98] transition-colors duration-button-press ease-button-press focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+                  <span class="font-button text-button" data-design-text-token="button">Clear Filters</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Matching course count (left-aligned) -->
+            <div class="flex items-center justify-between gap-4">
+              <p id="course-count" class="font-small text-small text-light-muted tabular-nums" data-design-text-token="small">
+                Showing 8 of 8 fictional demonstration courses
+              </p>
+            </div>
+          </div>
+
+          <!-- 4. Course Grid (CARD-01: 4 cols xl, 3 cols lg, 2 cols md, 1 col mobile) -->
+          <div id="course-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 items-stretch">
+
+            <!-- Course 1 -->
+            <article data-course-card data-category="Architecture" data-title="Spatial Poetics" data-description="An architectural inquiry into natural light, structural proportion, and quiet civic form." data-instructor="Dr. Elena Vance" data-component-id="course-card" data-component-type="card" data-component-variant="standard" class="nexora-card-tilt rounded-md border border-light-border-decorative bg-light-surface overflow-hidden h-full flex flex-col justify-between transition-transform duration-hover ease-hover hover:-translate-y-1">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAXiN9BKSRmtViRZlK2XOyWaMew9hKclYxcnQ0Zh4cPG_bdwhoLLwBLYvNEd0bdataJ9jOeGRJPJPRbZE-b1OwKaJ3PEol5sdrP2wxhBUU_iRKL6mgMCdJ8dTh1jCUnq2AhtdNQpD8gOQBIeBeEFmNuvsN4a-u-lsB1ei-_tzFKl6mwCZV0fu-HQjqm0UvPWSsLR7ZJ9KsxtCKPunwT7O6jjZXFnHe4eYhTSRAqzP7PEGHV2nIeelFhfO05kzaTKYbt-Q" alt="Minimalist travertine architectural gallery interior bathed in warm daylight" class="w-full aspect-video object-cover border-b border-light-border-decorative">
+                <div class="p-6 flex flex-col gap-3">
+                  <span class="font-eyebrow text-eyebrow uppercase text-light-accent-text" data-design-text-token="eyebrow">Architecture</span>
+                  <h2 class="font-h4 text-h4 text-light-on-background text-balance" data-design-text-token="h4">Spatial Poetics</h2>
+                  <p class="font-small text-small text-light-muted text-pretty" data-design-text-token="small">
+                    An architectural inquiry into natural light, structural proportion, and quiet civic form.
+                  </p>
+                </div>
+              </div>
+              <div class="px-6 pb-6 flex flex-col gap-4">
+                <div class="pt-4 border-t border-light-border-decorative flex items-center justify-between gap-2">
+                  <span class="font-small text-small text-light-muted" data-design-text-token="small">Dr. Elena Vance</span>
+                  <span class="font-small text-small text-light-muted tabular-nums" data-design-text-token="small">8 Weeks</span>
+                </div>
+                <a href="#course-spatial-poetics" class="inline-flex items-center justify-center min-h-[44px] w-full px-5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover transition-colors duration-button-press ease-button-press focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+                  <span class="font-button text-button" data-design-text-token="button">View Course</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Course 2 -->
+            <article data-course-card data-category="Design Theory" data-title="Editorial Grids" data-description="Typographic systems, modular hierarchy, and spatial rhythm for contemporary publishing." data-instructor="Prof. Julian Mercer" data-component-id="course-card" data-component-type="card" data-component-variant="standard" class="nexora-card-tilt rounded-md border border-light-border-decorative bg-light-surface overflow-hidden h-full flex flex-col justify-between transition-transform duration-hover ease-hover hover:-translate-y-1">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDpr9BrinPeiH0K-ac3A9MGbIyv-Qsi1gZKVAwe4V3OeIRhAT94ldd41ynr9cP8i03yXCGXkzcuK_guGxN_GhfmQn9bJF3QfQ6Wpvt11CpfSYx17Ii_QMvWi0ctP1MlKPrIbzVIrhvPuOj5gIfeyTfdZ21SCCyRiNcb2SVhWeroKtMLun0cMBZy2gxXFQPn8eWTO2DqSEg1hbaknE0PsqNJEA1tBLMQufoxGk4DWUUh5JL7I4mWpPV19smWrpSzcCW5pA" alt="Editorial book spreads and architectural layout sheets on warm desk" class="w-full aspect-video object-cover border-b border-light-border-decorative">
+                <div class="p-6 flex flex-col gap-3">
+                  <span class="font-eyebrow text-eyebrow uppercase text-light-accent-text" data-design-text-token="eyebrow">Design Theory</span>
+                  <h2 class="font-h4 text-h4 text-light-on-background text-balance" data-design-text-token="h4">Editorial Grids</h2>
+                  <p class="font-small text-small text-light-muted text-pretty" data-design-text-token="small">
+                    Typographic systems, modular hierarchy, and spatial rhythm for contemporary publishing.
+                  </p>
+                </div>
+              </div>
+              <div class="px-6 pb-6 flex flex-col gap-4">
+                <div class="pt-4 border-t border-light-border-decorative flex items-center justify-between gap-2">
+                  <span class="font-small text-small text-light-muted" data-design-text-token="small">Prof. Julian Mercer</span>
+                  <span class="font-small text-small text-light-muted tabular-nums" data-design-text-token="small">6 Weeks</span>
+                </div>
+                <a href="#course-editorial-grids" class="inline-flex items-center justify-center min-h-[44px] w-full px-5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover transition-colors duration-button-press ease-button-press focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+                  <span class="font-button text-button" data-design-text-token="button">View Course</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Course 3 -->
+            <article data-course-card data-category="Philosophy" data-title="Ethics of Attention" data-description="Classical and modern readings on contemplation, focus, and intellectual discipline." data-instructor="Dr. Sora Takahashi" data-component-id="course-card" data-component-type="card" data-component-variant="standard" class="nexora-card-tilt rounded-md border border-light-border-decorative bg-light-surface overflow-hidden h-full flex flex-col justify-between transition-transform duration-hover ease-hover hover:-translate-y-1">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCIWy_1ZAC174xJMkZfTBqOfNd0gQKpGHdW5RqXOhZhdoHztY9_8MOme7HTK5jvApQa-qCVA2WssH_hzQtH9Z5Dv2kQpqrbfMQJEAVmEylBTeAx92IH6RcRr4_VS7uinD7F2o-De_WaiLIzmNg1TaL66qRhRF5k9XCGVRGrDK58xX9Xc9Awzqm6kOBAHaQohV_XYsjMFhs2nIH8TI0d6bISAqsInUa6p6KVQsguejVmxHVNEDlKPsXdy--htD96GKppQ" alt="Quiet contemporary academic reading room with open philosophy volumes" class="w-full aspect-video object-cover border-b border-light-border-decorative">
+                <div class="p-6 flex flex-col gap-3">
+                  <span class="font-eyebrow text-eyebrow uppercase text-light-accent-text" data-design-text-token="eyebrow">Philosophy</span>
+                  <h2 class="font-h4 text-h4 text-light-on-background text-balance" data-design-text-token="h4">Ethics of Attention</h2>
+                  <p class="font-small text-small text-light-muted text-pretty" data-design-text-token="small">
+                    Classical and modern readings on contemplation, focus, and intellectual discipline.
+                  </p>
+                </div>
+              </div>
+              <div class="px-6 pb-6 flex flex-col gap-4">
+                <div class="pt-4 border-t border-light-border-decorative flex items-center justify-between gap-2">
+                  <span class="font-small text-small text-light-muted" data-design-text-token="small">Dr. Sora Takahashi</span>
+                  <span class="font-small text-small text-light-muted tabular-nums" data-design-text-token="small">10 Weeks</span>
+                </div>
+                <a href="#course-ethics-of-attention" class="inline-flex items-center justify-center min-h-[44px] w-full px-5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover transition-colors duration-button-press ease-button-press focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+                  <span class="font-button text-button" data-design-text-token="button">View Course</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Course 4 -->
+            <article data-course-card data-category="Architecture" data-title="Timber &amp; Stone" data-description="Material honesty, tectonic joints, and enduring structural craft across climates." data-instructor="Prof. Henrik Lindqvist" data-component-id="course-card" data-component-type="card" data-component-variant="standard" class="nexora-card-tilt rounded-md border border-light-border-decorative bg-light-surface overflow-hidden h-full flex flex-col justify-between transition-transform duration-hover ease-hover hover:-translate-y-1">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBzlCxPZ6lTBCRiM9U0T54LmAKk0Bp8jhIq1lX_n4oiAtiOUS982kH4weuX05uSrKQqmYnnxam-a5CtfXBpCsyVEjAQLodz1gt6bcHlOyP7Yogtr0xGgNK3lpA1tr-Wya2snP_MDV5U3Z6SgPVmZQkweC4vqGNYaGZjffhDleskO-XAqfxsr0_OrVQ6xdGXXbyOjvthHwrU8RxWQGTPXPBIaxAbcV9e1htmuAGeIOODAaXcdclL-GCEAmT2" alt="Architectural drafting studio with timber and stone scale models" class="w-full aspect-video object-cover border-b border-light-border-decorative">
+                <div class="p-6 flex flex-col gap-3">
+                  <span class="font-eyebrow text-eyebrow uppercase text-light-accent-text" data-design-text-token="eyebrow">Architecture</span>
+                  <h2 class="font-h4 text-h4 text-light-on-background text-balance" data-design-text-token="h4">Timber &amp; Stone</h2>
+                  <p class="font-small text-small text-light-muted text-pretty" data-design-text-token="small">
+                    Material honesty, tectonic joints, and enduring structural craft across climates.
+                  </p>
+                </div>
+              </div>
+              <div class="px-6 pb-6 flex flex-col gap-4">
+                <div class="pt-4 border-t border-light-border-decorative flex items-center justify-between gap-2">
+                  <span class="font-small text-small text-light-muted" data-design-text-token="small">Prof. Henrik Lindqvist</span>
+                  <span class="font-small text-small text-light-muted tabular-nums" data-design-text-token="small">8 Weeks</span>
+                </div>
+                <a href="#course-timber-and-stone" class="inline-flex items-center justify-center min-h-[44px] w-full px-5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover transition-colors duration-button-press ease-button-press focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+                  <span class="font-button text-button" data-design-text-token="button">View Course</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Course 5 -->
+            <article data-course-card data-category="Design Theory" data-title="Type &amp; Press" data-description="Historical letterforms, metal composition, and disciplined digital typesetting." data-instructor="Clara Beaumont" data-component-id="course-card" data-component-type="card" data-component-variant="standard" class="nexora-card-tilt rounded-md border border-light-border-decorative bg-light-surface overflow-hidden h-full flex flex-col justify-between transition-transform duration-hover ease-hover hover:-translate-y-1">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCtTxgKNr7Bahlshgz62Jzo58s6ZZRAquXLOWWwA1xriaeaChM9tOVccL2UYBdEYKazX1OzXHH7QW6eBb0s_jdsFX4f6n7-1Ds-MpoEHiYL70maZvEFJPuzpF3tQbTOnZ0KBOto222ixMN1qXpNdyz7QDHZHaI0E5tLInWGXlFOewAJyRH3iyWuuHv19uH6C5-YgrvbHjuCFDEItpTWuwsLk2MNRRWvTt_di-CKic4SuDQ_ksaocvVIMjrZOHHRSwdH" alt="Letterpress workshop with brass and lead movable type blocks" class="w-full aspect-video object-cover border-b border-light-border-decorative">
+                <div class="p-6 flex flex-col gap-3">
+                  <span class="font-eyebrow text-eyebrow uppercase text-light-accent-text" data-design-text-token="eyebrow">Design Theory</span>
+                  <h2 class="font-h4 text-h4 text-light-on-background text-balance" data-design-text-token="h4">Type &amp; Press</h2>
+                  <p class="font-small text-small text-light-muted text-pretty" data-design-text-token="small">
+                    Historical letterforms, metal composition, and disciplined digital typesetting.
+                  </p>
+                </div>
+              </div>
+              <div class="px-6 pb-6 flex flex-col gap-4">
+                <div class="pt-4 border-t border-light-border-decorative flex items-center justify-between gap-2">
+                  <span class="font-small text-small text-light-muted" data-design-text-token="small">Clara Beaumont</span>
+                  <span class="font-small text-small text-light-muted tabular-nums" data-design-text-token="small">6 Weeks</span>
+                </div>
+                <a href="#course-type-and-press" class="inline-flex items-center justify-center min-h-[44px] w-full px-5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover transition-colors duration-button-press ease-button-press focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+                  <span class="font-button text-button" data-design-text-token="button">View Course</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Course 6 -->
+            <article data-course-card data-category="Philosophy" data-title="Critical Inquiry" data-description="Structured argumentation, primary text seminars, and clear analytical writing." data-instructor="Dr. Marcus Sterling" data-component-id="course-card" data-component-type="card" data-component-variant="standard" class="nexora-card-tilt rounded-md border border-light-border-decorative bg-light-surface overflow-hidden h-full flex flex-col justify-between transition-transform duration-hover ease-hover hover:-translate-y-1">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrANjArJpf5YbtvKCdtYHYqiS6GYqewRdmAA7VpCMyY5nzeLZsCJzGiPjG3n1ACpRmLlTjr4z5tqnzyz97f2OJFuTI5du8DfeL3s02ZPVa5ujcwkxv7acO4ktyKzVupzuIOQ5354Q3LLxlO7yMIGRxTKE-io05ZTssoWmQ7dpRNsZaiIEt4g2ZAOEPIgs8TmbX2LBz7nWgl0EXkRVMG4hB19QdEb5CxlLE9eakdkJaAvvB9qqo5I1wDsxr78u-xGZdSR" alt="Seminar table with annotated notebooks and fountain pen in warm light" class="w-full aspect-video object-cover border-b border-light-border-decorative">
+                <div class="p-6 flex flex-col gap-3">
+                  <span class="font-eyebrow text-eyebrow uppercase text-light-accent-text" data-design-text-token="eyebrow">Philosophy</span>
+                  <h2 class="font-h4 text-h4 text-light-on-background text-balance" data-design-text-token="h4">Critical Inquiry</h2>
+                  <p class="font-small text-small text-light-muted text-pretty" data-design-text-token="small">
+                    Structured argumentation, primary text seminars, and clear analytical writing.
+                  </p>
+                </div>
+              </div>
+              <div class="px-6 pb-6 flex flex-col gap-4">
+                <div class="pt-4 border-t border-light-border-decorative flex items-center justify-between gap-2">
+                  <span class="font-small text-small text-light-muted" data-design-text-token="small">Dr. Marcus Sterling</span>
+                  <span class="font-small text-small text-light-muted tabular-nums" data-design-text-token="small">7 Weeks</span>
+                </div>
+                <a href="#course-critical-inquiry" class="inline-flex items-center justify-center min-h-[44px] w-full px-5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover transition-colors duration-button-press ease-button-press focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+                  <span class="font-button text-button" data-design-text-token="button">View Course</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Course 7 -->
+            <article data-course-card data-category="Literature" data-title="Archival Poetics" data-description="Close reading of twentieth-century essays, notebooks, and literary correspondence." data-instructor="Prof. Amara Okafor" data-component-id="course-card" data-component-type="card" data-component-variant="standard" class="nexora-card-tilt rounded-md border border-light-border-decorative bg-light-surface overflow-hidden h-full flex flex-col justify-between transition-transform duration-hover ease-hover hover:-translate-y-1">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDXd5-syDWIGRXWdCTH_ZII_4jIKW0ykjRca01yTWU-mxa4jfGA409rhW_13P9Fjs2BW3fEuU7O29z6pGvIyR6iQ4xJNigTHR-r8pNvDD3VA3lzA6n6fjAlPh-TZK4bCtBlyOTMzI1G6iUU3TMDaFzF7UeQo6XSLzRosy4m5vy0-WVtFs-57_QrH2X_H-dMxrEYPmqy170MyyK76uFaAMCIHFVODgJ4Cb_O03ZgLFDuCNQCglRMOvemHAhP9KEWixZcrg" alt="Bound literary volumes and archival manuscripts on travertine reading table" class="w-full aspect-video object-cover border-b border-light-border-decorative">
+                <div class="p-6 flex flex-col gap-3">
+                  <span class="font-eyebrow text-eyebrow uppercase text-light-accent-text" data-design-text-token="eyebrow">Literature</span>
+                  <h2 class="font-h4 text-h4 text-light-on-background text-balance" data-design-text-token="h4">Archival Poetics</h2>
+                  <p class="font-small text-small text-light-muted text-pretty" data-design-text-token="small">
+                    Close reading of twentieth-century essays, notebooks, and literary correspondence.
+                  </p>
+                </div>
+              </div>
+              <div class="px-6 pb-6 flex flex-col gap-4">
+                <div class="pt-4 border-t border-light-border-decorative flex items-center justify-between gap-2">
+                  <span class="font-small text-small text-light-muted" data-design-text-token="small">Prof. Amara Okafor</span>
+                  <span class="font-small text-small text-light-muted tabular-nums" data-design-text-token="small">9 Weeks</span>
+                </div>
+                <a href="#course-archival-poetics" class="inline-flex items-center justify-center min-h-[44px] w-full px-5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover transition-colors duration-button-press ease-button-press focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+                  <span class="font-button text-button" data-design-text-token="button">View Course</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Course 8 -->
+            <article data-course-card data-category="Art History" data-title="Sculptural Form" data-description="From classical relief to minimalist gallery space and material presence." data-instructor="Dr. Nadia Al-Mansoor" data-component-id="course-card" data-component-type="card" data-component-variant="standard" class="nexora-card-tilt rounded-md border border-light-border-decorative bg-light-surface overflow-hidden h-full flex flex-col justify-between transition-transform duration-hover ease-hover hover:-translate-y-1">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDdcjuZAtsC71p0fGoQlYdsv9-3hEGcIRIvPMXT1G0Dk5orO-zvIAfirP-HHWeCTet_XyxFap02SBS0Wpb_XrSRp_NkUomue14JLfnSGmRqHy1UdNKSGP2irJwbJwoqov2MNKrYDeCs6jLqrQQ6D_SxwJ_PFooMuMNrDBGRHXeR8SdTrbuXLiqWrUi7oq1qvr8b-Z2XkVTTMvzQMIAmKn6geV_z-h4LFwx9yEXyERsSf8-eGuqSWHRWzm-UfafjHp6qJaNv" alt="Minimalist gallery hall with travertine plinth and sculptural plaster relief" class="w-full aspect-video object-cover border-b border-light-border-decorative">
+                <div class="p-6 flex flex-col gap-3">
+                  <span class="font-eyebrow text-eyebrow uppercase text-light-accent-text" data-design-text-token="eyebrow">Art History</span>
+                  <h2 class="font-h4 text-h4 text-light-on-background text-balance" data-design-text-token="h4">Sculptural Form</h2>
+                  <p class="font-small text-small text-light-muted text-pretty" data-design-text-token="small">
+                    From classical relief to minimalist gallery space and material presence.
+                  </p>
+                </div>
+              </div>
+              <div class="px-6 pb-6 flex flex-col gap-4">
+                <div class="pt-4 border-t border-light-border-decorative flex items-center justify-between gap-2">
+                  <span class="font-small text-small text-light-muted" data-design-text-token="small">Dr. Nadia Al-Mansoor</span>
+                  <span class="font-small text-small text-light-muted tabular-nums" data-design-text-token="small">8 Weeks</span>
+                </div>
+                <a href="#course-sculptural-form" class="inline-flex items-center justify-center min-h-[44px] w-full px-5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover transition-colors duration-button-press ease-button-press focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+                  <span class="font-button text-button" data-design-text-token="button">View Course</span>
+                </a>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- 5. Catalog Feedback Area (Conditional: replaces grid when 0 matches, loading, or error) -->
+          <div id="catalog-feedback" class="hidden py-20 px-6 rounded-md border border-light-border-decorative bg-light-surface text-center flex-col items-center justify-center gap-4">
+            <div class="w-12 h-12 rounded-full border border-light-border-decorative bg-light-background flex items-center justify-center">
+              <i data-lucide="search-x" class="w-6 h-6 text-light-accent-text" stroke-width="1.75" aria-hidden="true"></i>
+            </div>
+            <h3 class="font-h3 text-h3 text-light-on-background" data-design-text-token="h3">No matching results</h3>
+            <p class="font-body text-body text-light-muted max-w-md text-pretty" data-design-text-token="body">
+              No courses match your current search or category selection. Clear active filters to return to the full catalog.
+            </p>
+            <button id="feedback-clear-btn" type="button" class="mt-2 inline-flex items-center justify-center min-h-[44px] px-6 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover font-button text-button transition-colors duration-button-press ease-button-press">
+              <span data-design-text-token="button">Clear Filters</span>
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 6. Public Footer (FTR-01) -->
+    <footer id="contact" class="bg-dark-background text-dark-on-background border-t border-dark-border-decorative pt-12 pb-8">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-20 flex flex-col gap-12">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <div class="md:col-span-6 flex flex-col gap-4">
+            <a href="#home" class="inline-flex items-center gap-3 w-fit" aria-label="NEXORA Home">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M4 23V5L13.5 19.5V5M14.5 23V8.5L24 23V5" stroke="#F4EFE6" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"></path>
+                <line x1="4" y1="25.5" x2="24" y2="25.5" stroke="#BDA477" stroke-width="1.25"></line>
+              </svg>
+              <span class="font-button text-button nexora-wordmark uppercase text-dark-on-background" data-design-text-token="button">NEXORA</span>
+            </a>
+            <p class="font-small text-small text-dark-muted max-w-sm" data-design-text-token="small">
+              The art of learning. An organized space to discover and pursue knowledge.
+            </p>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-3">
+            <span class="font-eyebrow text-eyebrow uppercase text-dark-accent-text" data-design-text-token="eyebrow">Explore</span>
+            <ul class="flex flex-col gap-2">
+              <li><a href="#home" class="font-small text-small text-dark-muted hover:text-dark-on-background transition-colors duration-hover" data-design-text-token="small">Home</a></li>
+              <li><a href="#about" class="font-small text-small text-dark-muted hover:text-dark-on-background transition-colors duration-hover" data-design-text-token="small">About</a></li>
+              <li><a href="#top" class="font-small text-small text-dark-muted hover:text-dark-on-background transition-colors duration-hover" data-design-text-token="small">Courses</a></li>
+              <li><a href="#contact" class="font-small text-small text-dark-muted hover:text-dark-on-background transition-colors duration-hover" data-design-text-token="small">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-3">
+            <span class="font-eyebrow text-eyebrow uppercase text-dark-accent-text" data-design-text-token="eyebrow">Access</span>
+            <ul class="flex flex-col gap-2">
+              <li><a href="#student-login" class="font-small text-small text-dark-muted hover:text-dark-on-background transition-colors duration-hover" data-design-text-token="small">Student Login</a></li>
+              <li><a href="#admin-login" class="font-small text-small text-dark-muted hover:text-dark-on-background transition-colors duration-hover" data-design-text-token="small">Administrator Login (Proposed)</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-dark-border-decorative flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <p class="font-small text-small text-dark-muted" data-design-text-token="small">© NEXORA</p>
+          <button id="pause-marquee-btn" type="button" aria-pressed="false" class="inline-flex items-center gap-2 min-h-[44px] px-4 rounded border border-dark-border-decorative text-dark-muted hover:text-dark-on-background transition-colors duration-hover focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-dark-accent-text">
+            <span id="pause-marquee-label" class="font-small text-small" data-design-text-token="small">Pause Brand Signature</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Animated Brand Signature Marquee Below Footer -->
+    <div class="bg-dark-background border-t border-dark-border-decorative py-2.5 lg:py-3 overflow-hidden select-none" aria-hidden="true">
+      <div class="nexora-marquee-track items-center">
+        <div class="flex items-center gap-12 lg:gap-20 px-6 lg:px-10">
+          <span class="nexora-signature-text nexora-signature-solid">NEXORA</span>
+          <span class="nexora-signature-text nexora-signature-outline">NEXORA</span>
+          <span class="nexora-signature-text nexora-signature-solid">NEXORA</span>
+          <span class="nexora-signature-text nexora-signature-outline">NEXORA</span>
+        </div>
+        <div class="flex items-center gap-12 lg:gap-20 px-6 lg:px-10">
+          <span class="nexora-signature-text nexora-signature-solid">NEXORA</span>
+          <span class="nexora-signature-text nexora-signature-outline">NEXORA</span>
+          <span class="nexora-signature-text nexora-signature-solid">NEXORA</span>
+          <span class="nexora-signature-text nexora-signature-outline">NEXORA</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      const menuBtn = document.getElementById('mobile-menu-toggle');
+      const drawer = document.getElementById('mobile-nav-drawer');
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', () => {
+          const isOpen = !drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden', isOpen);
+          menuBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+      }
+
+      const searchInput = document.getElementById('course-search');
+      const categorySelect = document.getElementById('category-filter');
+      const clearBtn = document.getElementById('clear-filters-btn');
+      const feedbackClearBtn = document.getElementById('feedback-clear-btn');
+      const courseGrid = document.getElementById('course-grid');
+      const feedbackArea = document.getElementById('catalog-feedback');
+      const countEl = document.getElementById('course-count');
+      const cards = Array.from(document.querySelectorAll('[data-course-card]'));
+      const total = cards.length;
+
+      function applyFilters() {
+        const query = (searchInput.value || '').trim().toLowerCase();
+        const category = categorySelect.value;
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const cardCategory = card.dataset.category || '';
+          const title = (card.dataset.title || '').toLowerCase();
+          const desc = (card.dataset.description || '').toLowerCase();
+          const instructor = (card.dataset.instructor || '').toLowerCase();
+
+          const matchesCategory = category === 'all' || cardCategory === category;
+          const matchesQuery = !query || title.includes(query) || desc.includes(query) || instructor.includes(query);
+          const isMatch = matchesCategory && matchesQuery;
+
+          card.classList.toggle('hidden', !isMatch);
+          if (isMatch) visibleCount += 1;
+        });
+
+        if (countEl) {
+          countEl.textContent = `Showing ${visibleCount} of ${total} fictional demonstration courses`;
+        }
+
+        if (courseGrid && feedbackArea) {
+          const isEmpty = visibleCount === 0;
+          courseGrid.classList.toggle('hidden', isEmpty);
+          feedbackArea.classList.toggle('hidden', !isEmpty);
+          feedbackArea.classList.toggle('flex', isEmpty);
+        }
+      }
+
+      function resetFilters() {
+        if (searchInput) searchInput.value = '';
+        if (categorySelect) categorySelect.value = 'all';
+        applyFilters();
+      }
+
+      if (searchInput) searchInput.addEventListener('input', applyFilters);
+      if (categorySelect) categorySelect.addEventListener('change', applyFilters);
+      if (clearBtn) clearBtn.addEventListener('click', resetFilters);
+      if (feedbackClearBtn) feedbackClearBtn.addEventListener('click', resetFilters);
+
+      // Subtle card tilt (max ±3 deg) and hover lift
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReduced) {
+        cards.forEach((card) => {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            const rotateY = (x * 6).toFixed(2);
+            const rotateX = (-y * 6).toFixed(2);
+            card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+          });
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = '';
+          });
+        });
+      }
+    
+      const pauseMarqueeBtn = document.getElementById('pause-marquee-btn');
+      const pauseMarqueeLabel = document.getElementById('pause-marquee-label');
+      let marqueePaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (pauseMarqueeBtn && pauseMarqueeLabel) {
+        if (marqueePaused) {
+          document.body.classList.add('marquee-paused');
+          pauseMarqueeBtn.setAttribute('aria-pressed', 'true');
+          pauseMarqueeLabel.textContent = 'Resume Brand Signature';
+        }
+        pauseMarqueeBtn.addEventListener('click', () => {
+          marqueePaused = !marqueePaused;
+          document.body.classList.toggle('marquee-paused', marqueePaused);
+          pauseMarqueeBtn.setAttribute('aria-pressed', String(marqueePaused));
+          pauseMarqueeLabel.textContent = marqueePaused ? 'Resume Brand Signature' : 'Pause Brand Signature';
+        });
+      }
+    });
+  </script>
+
+
+</body></html>

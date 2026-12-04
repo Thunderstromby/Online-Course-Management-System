@@ -1,0 +1,450 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXORA — Administration | Overview (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'muted-gold': '#BDA477',
+        'muted-gold-hover': '#D1B98C',
+        'antique-bronze': '#8C7354',
+        'soft-sand': '#DED5C6',
+        'graphite': '#292927',
+        'light-background': '#F4EFE6',
+        'light-surface': '#FFFCF7',
+        'light-surface-alt': '#DED5C6',
+        'light-on-background': '#191917',
+        'light-on-surface': '#191917',
+        'light-muted': '#625C52',
+        'light-border-decorative': '#DED5C6',
+        'light-border-control': '#857C6D',
+        'light-primary': '#191917',
+        'light-on-primary': '#F4EFE6',
+        'light-primary-hover': '#363630',
+        'light-accent-text': '#70552F',
+        'light-success': '#286348',
+        'light-warning': '#785009',
+        'light-error': '#A52F35',
+        'light-info': '#345C86',
+        'light-disabled-surface': '#E7E0D5',
+        'light-disabled-text': '#625C52',
+        'dark-background': '#191917',
+        'dark-surface': '#292927',
+        'dark-surface-alt': '#222220',
+        'dark-on-background': '#F4EFE6',
+        'dark-on-surface': '#F4EFE6',
+        'dark-muted': '#BDB8AE',
+        'dark-border-decorative': '#3C3C37',
+        'dark-border-control': '#85857D',
+        'dark-primary': '#BDA477',
+        'dark-on-primary': '#191917',
+        'dark-primary-hover': '#D1B98C',
+        'dark-accent-text': '#BDA477',
+        'dark-success': '#80C7A5',
+        'dark-warning': '#E7B965',
+        'dark-error': '#FF9B9B',
+        'dark-info': '#9EC3EA',
+        'dark-disabled-surface': '#363633',
+        'dark-disabled-text': '#BDB8AE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        '0': '0px',
+        '1': '4px',
+        '2': '8px',
+        '3': '12px',
+        '4': '16px',
+        '5': '20px',
+        '6': '24px',
+        '8': '32px',
+        '10': '40px',
+        '12': '48px',
+        '14': '56px',
+        '16': '64px',
+        '18': '72px',
+        '20': '80px',
+        '24': '96px',
+        '30': '120px',
+        '35': '140px',
+      },
+      fontFamily: {
+        'hero': ['"Cormorant Garamond"', 'sans-serif'],
+        'h1': ['"Cormorant Garamond"', 'sans-serif'],
+        'h2': ['"Cormorant Garamond"', 'sans-serif'],
+        'h3': ['"Cormorant Garamond"', 'sans-serif'],
+        'h4': ['"Cormorant Garamond"', 'sans-serif'],
+        'lead': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'small': ['"Manrope"', 'sans-serif'],
+        'eyebrow': ['"Manrope"', 'sans-serif'],
+        'button': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'hero': ['96px', { lineHeight: '96px', letterSpacing: '-1.92px', fontWeight: '500' }],
+        'hero-mobile': ['32px', { lineHeight: '35px', letterSpacing: '-0.64px', fontWeight: '500' }],
+        'h1': ['64px', { lineHeight: '69px', letterSpacing: '-1.28px', fontWeight: '600' }],
+        'h1-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.64px', fontWeight: '600' }],
+        'h2': ['48px', { lineHeight: '54px', letterSpacing: '-0.96px', fontWeight: '600' }],
+        'h2-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.64px', fontWeight: '600' }],
+        'h3': ['32px', { lineHeight: '38px', letterSpacing: '-0.32px', fontWeight: '600' }],
+        'h4': ['24px', { lineHeight: '31px', letterSpacing: '-0.24px', fontWeight: '600' }],
+        'lead': ['18px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '400' }],
+        'body': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'small': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'eyebrow': ['12px', { lineHeight: '18px', letterSpacing: '0.96px', fontWeight: '600' }],
+        'button': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'homepage-entrance': '1200ms',
+        'reveal': '600ms',
+        'page-transition': '300ms',
+        'hover': '250ms',
+        'button-press': '150ms',
+      },
+      transitionDelay: {
+        'homepage-entrance': '0ms',
+        'reveal': '0ms',
+        'page-transition': '0ms',
+        'hover': '0ms',
+        'button-press': '0ms',
+      },
+      transitionTimingFunction: {
+        'homepage-entrance': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'reveal': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'page-transition': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'button-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .nexora-wordmark {
+      letter-spacing: 0.16em;
+    }
+    .nexora-sidebar {
+      width: 248px;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased selection:bg-light-surface selection:text-light-on-background">
+
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Navigation Drawer (SHELL-A) -->
+    <div id="portal-mobile-drawer" class="hidden fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Administrator Navigation">
+      <div id="portal-drawer-backdrop" class="absolute inset-0 bg-dark-background/80"></div>
+      <aside class="relative nexora-sidebar min-h-[884px] bg-dark-background border-r border-dark-border-decorative p-4 flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-button text-button nexora-wordmark uppercase text-dark-on-background" data-design-text-token="button">NEXORA</span>
+          <button id="portal-drawer-close" type="button" aria-label="Close navigation menu" class="w-11 h-11 inline-flex items-center justify-center rounded border border-dark-border-decorative text-dark-on-background focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-dark-accent-text">
+            <i data-lucide="x" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="mb-5">
+          <span class="font-eyebrow text-eyebrow uppercase text-dark-muted" data-design-text-token="eyebrow">ADMINISTRATION</span>
+        </div>
+        <nav aria-label="Mobile Administrator Navigation" class="flex flex-col gap-1">
+          <a href="#overview" aria-current="page" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm bg-dark-primary/15 border-l-2 border-dark-primary text-dark-accent-text font-button text-button">
+            <i data-lucide="layout-dashboard" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="button">Overview</span>
+          </a>
+          <a href="#courses" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted font-button text-button">
+            <i data-lucide="book-open" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="button">Courses</span>
+          </a>
+          <a href="#students" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted font-button text-button">
+            <i data-lucide="users" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="button">Students</span>
+          </a>
+          <a href="#enrollments" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted font-button text-button">
+            <i data-lucide="clipboard-list" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="button">Enrollments</span>
+          </a>
+          <a href="#messages" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted font-button text-button">
+            <i data-lucide="mail" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="button">Messages</span>
+          </a>
+        </nav>
+        <div class="mt-auto pt-4 border-t border-dark-border-decorative">
+          <a href="#logout" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted font-button text-button">
+            <i data-lucide="log-out" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="button">Log Out</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+
+    <!-- 2. Topbar (64px high) -->
+    <header class="h-16 bg-light-background border-b border-light-border-decorative px-5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <button id="portal-drawer-open" type="button" aria-label="Open navigation menu" class="inline-flex items-center justify-center w-11 h-11 rounded border border-light-border-decorative bg-light-surface text-light-on-surface focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+          <i data-lucide="menu" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+        </button>
+        <span class="font-body text-h4 font-bold text-light-on-background">Administration</span>
+      </div>
+
+      <span class="w-9 h-9 rounded-full bg-light-surface border border-light-border-control flex items-center justify-center font-small text-small font-semibold text-light-accent-text" aria-label="Dr. Arthur Pendelton (Fictional Admin)">AP</span>
+    </header>
+
+    <!-- Main Workspace (20px mobile padding) -->
+    <main id="overview" class="flex-1 p-5 flex flex-col gap-6">
+
+      <!-- 3. Dashboard Welcome Section -->
+      <section class="bg-light-surface rounded-lg border border-light-border-decorative p-5 flex flex-col items-start gap-3">
+        <span class="font-eyebrow text-eyebrow uppercase text-light-accent-text" data-design-text-token="eyebrow">INSTITUTIONAL CONTROL</span>
+        <h1 class="font-body text-h4 font-bold text-light-on-background text-balance">Platform Overview</h1>
+        <p class="font-body text-body text-light-muted text-pretty" data-design-text-token="body">
+          Welcome, Dr. Arthur Pendelton (Fictional Administrator). Review institutional counts and access management workflows.
+        </p>
+      </section>
+
+      <!-- 4. Overview Statistics (CARD-03, single column on mobile) -->
+      <section aria-labelledby="stats-heading" class="flex flex-col gap-4">
+        <div class="flex flex-col items-start gap-2">
+          <h2 id="stats-heading" class="font-body text-h4 font-bold text-light-on-background">Overview Statistics</h2>
+          <span class="inline-flex items-center px-3 py-1 rounded-full bg-light-surface border border-light-border-decorative font-eyebrow text-eyebrow uppercase text-light-accent-text" data-design-text-token="eyebrow">
+            Proposed · Pending Approval
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4">
+          <article data-stat-card data-target="12" class="bg-light-surface rounded-md border border-light-border-decorative p-5 flex items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <span class="font-small text-small font-semibold text-light-muted" data-design-text-token="button">Total Courses</span>
+              <p data-stat-value class="font-body text-h3 font-bold text-light-on-background tabular-nums">12</p>
+              <span data-stat-status class="font-eyebrow text-eyebrow uppercase text-light-muted" data-design-text-token="eyebrow">Fictional Placeholder</span>
+            </div>
+            <div class="w-10 h-10 rounded-md border border-light-border-decorative bg-light-background flex items-center justify-center shrink-0">
+              <i data-lucide="book-open" class="w-5 h-5 text-light-accent-text" stroke-width="1.75" aria-hidden="true"></i>
+            </div>
+          </article>
+
+          <article data-stat-card data-target="148" class="bg-light-surface rounded-md border border-light-border-decorative p-5 flex items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <span class="font-small text-small font-semibold text-light-muted" data-design-text-token="button">Total Students</span>
+              <p data-stat-value class="font-body text-h3 font-bold text-light-on-background tabular-nums">148</p>
+              <span data-stat-status class="font-eyebrow text-eyebrow uppercase text-light-muted" data-design-text-token="eyebrow">Fictional Placeholder</span>
+            </div>
+            <div class="w-10 h-10 rounded-md border border-light-border-decorative bg-light-background flex items-center justify-center shrink-0">
+              <i data-lucide="users" class="w-5 h-5 text-light-accent-text" stroke-width="1.75" aria-hidden="true"></i>
+            </div>
+          </article>
+
+          <article data-stat-card data-target="312" class="bg-light-surface rounded-md border border-light-border-decorative p-5 flex items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <span class="font-small text-small font-semibold text-light-muted" data-design-text-token="button">Total Enrollments</span>
+              <p data-stat-value class="font-body text-h3 font-bold text-light-on-background tabular-nums">312</p>
+              <span data-stat-status class="font-eyebrow text-eyebrow uppercase text-light-muted" data-design-text-token="eyebrow">Fictional Placeholder</span>
+            </div>
+            <div class="w-10 h-10 rounded-md border border-light-border-decorative bg-light-background flex items-center justify-center shrink-0">
+              <i data-lucide="clipboard-list" class="w-5 h-5 text-light-accent-text" stroke-width="1.75" aria-hidden="true"></i>
+            </div>
+          </article>
+
+          <article data-stat-card data-target="134" class="bg-light-surface rounded-md border border-light-border-decorative p-5 flex items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <span class="font-small text-small font-semibold text-light-muted" data-design-text-token="button">Active Students</span>
+              <p data-stat-value class="font-body text-h3 font-bold text-light-on-background tabular-nums">134</p>
+              <span data-stat-status class="font-eyebrow text-eyebrow uppercase text-light-muted" data-design-text-token="eyebrow">Fictional Placeholder</span>
+            </div>
+            <div class="w-10 h-10 rounded-md border border-light-border-decorative bg-light-background flex items-center justify-center shrink-0">
+              <i data-lucide="user-check" class="w-5 h-5 text-light-accent-text" stroke-width="1.75" aria-hidden="true"></i>
+            </div>
+          </article>
+
+          <article data-stat-card data-target="7" class="bg-light-surface rounded-md border border-light-border-decorative p-5 flex items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <span class="font-small text-small font-semibold text-light-muted" data-design-text-token="button">Unread Messages</span>
+              <p data-stat-value class="font-body text-h3 font-bold text-light-on-background tabular-nums">7</p>
+              <span data-stat-status class="font-eyebrow text-eyebrow uppercase text-light-muted" data-design-text-token="eyebrow">Fictional Placeholder</span>
+            </div>
+            <div class="w-10 h-10 rounded-md border border-light-border-decorative bg-light-background flex items-center justify-center shrink-0">
+              <i data-lucide="mail" class="w-5 h-5 text-light-accent-text" stroke-width="1.75" aria-hidden="true"></i>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. Quick Management Actions (CARD-05) -->
+      <section aria-labelledby="quick-actions-heading" class="flex flex-col gap-4">
+        <h2 id="quick-actions-heading" class="font-body text-h4 font-bold text-light-on-background">Quick Management Actions</h2>
+
+        <div class="grid grid-cols-1 gap-3">
+          <a href="#add-course" class="min-h-[56px] rounded-md bg-light-primary text-light-on-primary p-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <i data-lucide="plus-circle" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+              <span class="font-button text-button" data-design-text-token="button">Add Course</span>
+            </div>
+            <i data-lucide="arrow-right" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          </a>
+
+          <a href="#courses" class="min-h-[56px] rounded-md bg-light-surface border border-light-border-decorative text-light-on-background p-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <i data-lucide="book-open" class="w-5 h-5 text-light-accent-text shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+              <span class="font-button text-button" data-design-text-token="button">Manage Courses</span>
+            </div>
+            <i data-lucide="arrow-right" class="w-5 h-5 text-light-muted shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          </a>
+
+          <a href="#students" class="min-h-[56px] rounded-md bg-light-surface border border-light-border-decorative text-light-on-background p-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <i data-lucide="users" class="w-5 h-5 text-light-accent-text shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+              <span class="font-button text-button" data-design-text-token="button">Manage Students</span>
+            </div>
+            <i data-lucide="arrow-right" class="w-5 h-5 text-light-muted shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          </a>
+
+          <a href="#enrollments" class="min-h-[56px] rounded-md bg-light-surface border border-light-border-decorative text-light-on-background p-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <i data-lucide="clipboard-list" class="w-5 h-5 text-light-accent-text shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+              <span class="font-button text-button" data-design-text-token="button">View Enrollments</span>
+            </div>
+            <i data-lucide="arrow-right" class="w-5 h-5 text-light-muted shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          </a>
+
+          <a href="#messages" class="min-h-[56px] rounded-md bg-light-surface border border-light-border-decorative text-light-on-background p-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <i data-lucide="mail" class="w-5 h-5 text-light-accent-text shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+              <span class="font-button text-button" data-design-text-token="button">View Messages</span>
+            </div>
+            <i data-lucide="arrow-right" class="w-5 h-5 text-light-muted shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          </a>
+        </div>
+      </section>
+
+      <!-- 6. Statistics Feedback Area — Conditional -->
+      <section aria-labelledby="feedback-heading" class="bg-light-surface rounded-md border border-light-border-decorative p-5 flex flex-col gap-4">
+        <div class="flex flex-col gap-1">
+          <h2 id="feedback-heading" class="font-body text-body font-semibold text-light-on-background">Statistics Feedback (Conditional States)</h2>
+          <p class="font-small text-small text-light-muted" data-design-text-token="small">
+            Preview loading, zero-value, and unavailable metric states.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2" role="group" aria-label="Statistics state preview">
+          <button type="button" data-state-btn="loaded" aria-pressed="true" class="min-h-[44px] px-3 rounded border border-light-accent-text bg-light-primary/10 text-light-accent-text font-button text-button">
+            Confirmed
+          </button>
+          <button type="button" data-state-btn="loading" aria-pressed="false" class="min-h-[44px] px-3 rounded border border-light-border-control text-light-muted font-button text-button">
+            Loading
+          </button>
+          <button type="button" data-state-btn="zero" aria-pressed="false" class="min-h-[44px] px-3 rounded border border-light-border-control text-light-muted font-button text-button">
+            Zero Values
+          </button>
+          <button type="button" data-state-btn="unavailable" aria-pressed="false" class="min-h-[44px] px-3 rounded border border-light-border-control text-light-muted font-button text-button">
+            Unavailable
+          </button>
+        </div>
+
+        <div id="stats-error-banner" class="hidden rounded border border-light-error/40 bg-light-background p-4 flex-col items-start gap-3" role="alert">
+          <div class="flex items-start gap-3">
+            <i data-lucide="alert-circle" class="w-5 h-5 text-light-error shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span class="font-small text-small text-light-on-background" data-design-text-token="small">Unable to load overview statistics. Unavailable values display an em dash.</span>
+          </div>
+          <button id="stats-retry-btn" type="button" class="w-full min-h-[44px] px-5 rounded bg-light-primary text-light-on-primary font-button text-button">
+            Retry
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+
+    (function () {
+      var drawer = document.getElementById('portal-mobile-drawer');
+      var openBtn = document.getElementById('portal-drawer-open');
+      var closeBtn = document.getElementById('portal-drawer-close');
+      var backdrop = document.getElementById('portal-drawer-backdrop');
+
+      if (openBtn) openBtn.addEventListener('click', function () {
+        drawer.classList.remove('hidden');
+        if (closeBtn) closeBtn.focus();
+      });
+      function closeDrawer() {
+        drawer.classList.add('hidden');
+        if (openBtn) openBtn.focus();
+      }
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      if (backdrop) backdrop.addEventListener('click', closeDrawer);
+
+      var cards = document.querySelectorAll('[data-stat-card]');
+      var stateBtns = document.querySelectorAll('[data-state-btn]');
+      var errorBanner = document.getElementById('stats-error-banner');
+      var retryBtn = document.getElementById('stats-retry-btn');
+
+      function applyState(mode) {
+        stateBtns.forEach(function (btn) {
+          var active = btn.getAttribute('data-state-btn') === mode;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.className = active
+            ? 'min-h-[44px] px-3 rounded border border-light-accent-text bg-light-primary/10 text-light-accent-text font-button text-button'
+            : 'min-h-[44px] px-3 rounded border border-light-border-control text-light-muted font-button text-button';
+        });
+
+        if (errorBanner) {
+          if (mode === 'unavailable') {
+            errorBanner.classList.remove('hidden');
+            errorBanner.classList.add('flex');
+          } else {
+            errorBanner.classList.add('hidden');
+            errorBanner.classList.remove('flex');
+          }
+        }
+
+        cards.forEach(function (card) {
+          var valEl = card.querySelector('[data-stat-value]');
+          var statusEl = card.querySelector('[data-stat-status]');
+          var target = card.getAttribute('data-target') || '0';
+          if (mode === 'loading') {
+            if (valEl) valEl.textContent = '...';
+            if (statusEl) statusEl.textContent = 'Loading…';
+          } else if (mode === 'unavailable') {
+            if (valEl) valEl.textContent = '—';
+            if (statusEl) statusEl.textContent = 'Unavailable';
+          } else if (mode === 'zero') {
+            if (valEl) valEl.textContent = '0';
+            if (statusEl) statusEl.textContent = 'No records yet';
+          } else {
+            if (valEl) valEl.textContent = target;
+            if (statusEl) statusEl.textContent = 'Fictional Placeholder';
+          }
+        });
+      }
+
+      stateBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyState(btn.getAttribute('data-state-btn'));
+        });
+      });
+
+      if (retryBtn) {
+        retryBtn.addEventListener('click', function () {
+          applyState('loaded');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

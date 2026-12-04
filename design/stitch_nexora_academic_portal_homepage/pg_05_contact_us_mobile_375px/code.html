@@ -1,0 +1,451 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXORA — The Art of Learning | Contact Us (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'muted-gold': '#BDA477',
+        'muted-gold-hover': '#D1B98C',
+        'antique-bronze': '#8C7354',
+        'soft-sand': '#DED5C6',
+        'graphite': '#292927',
+        'light-background': '#F4EFE6',
+        'light-surface': '#FFFCF7',
+        'light-surface-alt': '#DED5C6',
+        'light-on-background': '#191917',
+        'light-on-surface': '#191917',
+        'light-muted': '#625C52',
+        'light-border-decorative': '#DED5C6',
+        'light-border-control': '#857C6D',
+        'light-primary': '#191917',
+        'light-on-primary': '#F4EFE6',
+        'light-primary-hover': '#363630',
+        'light-accent-text': '#70552F',
+        'light-success': '#286348',
+        'light-warning': '#785009',
+        'light-error': '#A52F35',
+        'light-info': '#345C86',
+        'light-disabled-surface': '#E7E0D5',
+        'light-disabled-text': '#625C52',
+        'dark-background': '#191917',
+        'dark-surface': '#292927',
+        'dark-surface-alt': '#222220',
+        'dark-on-background': '#F4EFE6',
+        'dark-on-surface': '#F4EFE6',
+        'dark-muted': '#BDB8AE',
+        'dark-border-decorative': '#3C3C37',
+        'dark-border-control': '#85857D',
+        'dark-primary': '#BDA477',
+        'dark-on-primary': '#191917',
+        'dark-primary-hover': '#D1B98C',
+        'dark-accent-text': '#BDA477',
+        'dark-success': '#80C7A5',
+        'dark-warning': '#E7B965',
+        'dark-error': '#FF9B9B',
+        'dark-info': '#9EC3EA',
+        'dark-disabled-surface': '#363633',
+        'dark-disabled-text': '#BDB8AE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        '0': '0px',
+        '1': '4px',
+        '2': '8px',
+        '3': '12px',
+        '4': '16px',
+        '5': '20px',
+        '6': '24px',
+        '8': '32px',
+        '10': '40px',
+        '12': '48px',
+        '14': '56px',
+        '16': '64px',
+        '18': '72px',
+        '20': '80px',
+        '24': '96px',
+        '30': '120px',
+        '35': '140px',
+      },
+      fontFamily: {
+        'hero': ['"Cormorant Garamond"', 'sans-serif'],
+        'h1': ['"Cormorant Garamond"', 'sans-serif'],
+        'h2': ['"Cormorant Garamond"', 'sans-serif'],
+        'h3': ['"Cormorant Garamond"', 'sans-serif'],
+        'h4': ['"Cormorant Garamond"', 'sans-serif'],
+        'lead': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'small': ['"Manrope"', 'sans-serif'],
+        'eyebrow': ['"Manrope"', 'sans-serif'],
+        'button': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'hero': ['96px', { lineHeight: '96px', letterSpacing: '-1.92px', fontWeight: '500' }],
+        'hero-mobile': ['32px', { lineHeight: '35px', letterSpacing: '-0.64px', fontWeight: '500' }],
+        'h1': ['64px', { lineHeight: '69px', letterSpacing: '-1.28px', fontWeight: '600' }],
+        'h1-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.64px', fontWeight: '600' }],
+        'h2': ['48px', { lineHeight: '54px', letterSpacing: '-0.96px', fontWeight: '600' }],
+        'h2-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.64px', fontWeight: '600' }],
+        'h3': ['32px', { lineHeight: '38px', letterSpacing: '-0.32px', fontWeight: '600' }],
+        'h4': ['24px', { lineHeight: '31px', letterSpacing: '-0.24px', fontWeight: '600' }],
+        'lead': ['18px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '400' }],
+        'body': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'small': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'eyebrow': ['12px', { lineHeight: '18px', letterSpacing: '0.96px', fontWeight: '600' }],
+        'button': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'homepage-entrance': '1200ms',
+        'reveal': '600ms',
+        'page-transition': '300ms',
+        'hover': '250ms',
+        'button-press': '150ms',
+      },
+      transitionDelay: {
+        'homepage-entrance': '0ms',
+        'reveal': '0ms',
+        'page-transition': '0ms',
+        'hover': '0ms',
+        'button-press': '0ms',
+      },
+      transitionTimingFunction: {
+        'homepage-entrance': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'reveal': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'page-transition': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'button-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .nexora-wordmark {
+      letter-spacing: 0.16em;
+    }
+      .nexora-signature-text {
+      font-family: "Manrope", sans-serif;
+      font-weight: 700;
+      font-size: 40px;
+      line-height: 1;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    @media (min-width: 640px) {
+      .nexora-signature-text {
+        font-size: 58px;
+      }
+    }
+    @media (min-width: 1024px) {
+      .nexora-signature-text {
+        font-size: 76px;
+      }
+    }
+    .nexora-signature-solid {
+      background: linear-gradient(135deg, #F6F7F8 0%, #C8CCD0 28%, #8F949A 52%, #E2E5E8 76%, #6B7076 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .nexora-signature-outline {
+      color: transparent;
+      -webkit-text-stroke: 1.25px #B5BAC0;
+    }
+    @keyframes nexoraMarquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .nexora-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: nexoraMarquee 35s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .nexora-marquee-track {
+        animation: none !important;
+        transform: none !important;
+      }
+    }
+    body.effects-paused .nexora-marquee-track,
+    body.marquee-paused .nexora-marquee-track {
+      animation-play-state: paused !important;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Mobile Navbar (NAV-01, Contact selected) -->
+    <header class="sticky top-0 z-40 h-16 bg-light-background border-b border-light-border-decorative">
+      <div class="h-full px-5 flex items-center justify-between">
+        <a href="#home" class="inline-flex items-center gap-3 min-h-[44px]" aria-label="NEXORA Home">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M4 23V5L13.5 19.5V5M14.5 23V8.5L24 23V5" stroke="#191917" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"></path>
+            <line x1="4" y1="25.5" x2="24" y2="25.5" stroke="#8C7354" stroke-width="1.25"></line>
+          </svg>
+          <span class="font-button text-button nexora-wordmark uppercase text-light-on-background" data-design-text-token="button">NEXORA</span>
+        </a>
+
+        <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu" class="inline-flex items-center justify-center w-11 h-11 rounded border border-light-border-decorative bg-light-surface text-light-on-surface">
+          <i data-lucide="menu" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div id="mobile-nav-drawer" class="hidden bg-light-background border-b border-light-border-decorative px-5 py-6">
+        <nav aria-label="Mobile Navigation" class="flex flex-col gap-4">
+          <a href="#home" class="font-body text-body text-light-muted pl-3 py-1">Home</a>
+          <a href="#about" class="font-body text-body text-light-muted pl-3 py-1">About</a>
+          <a href="#courses" class="font-body text-body text-light-muted pl-3 py-1">Courses</a>
+          <a href="#top" aria-current="page" class="font-body text-body font-semibold text-light-on-background border-l-2 border-antique-bronze pl-3 py-1">Contact</a>
+          <div class="pt-4 mt-2 border-t border-light-border-decorative flex flex-col gap-3">
+            <a href="#login" class="inline-flex items-center justify-center min-h-[44px] px-6 rounded border border-light-border-control font-button text-button text-light-on-background">Login</a>
+            <a href="#register" class="inline-flex items-center justify-center min-h-[44px] px-6 rounded bg-light-primary text-light-on-primary font-button text-button">Get Started</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- 2. Contact Hero (HERO-03 Mobile) -->
+      <section class="bg-light-background px-5 pt-12 pb-8 border-b border-light-border-decorative flex flex-col gap-4">
+        <h1 class="font-h1 text-h1-mobile text-light-on-background text-balance" data-design-text-token="h1-mobile">Contact NEXORA</h1>
+        <p class="font-body text-body text-light-muted text-pretty" data-design-text-token="body">
+          Send an inquiry to the institution’s academic administration. Messages are recorded directly for administrative review.
+        </p>
+      </section>
+
+      <!-- 3. Contact Information (stacked above form on mobile) -->
+      <section class="bg-light-background px-5 pt-10 pb-8 flex flex-col">
+        <div class="pb-5 flex flex-col gap-2">
+          <span class="font-eyebrow text-eyebrow uppercase text-light-accent-text" data-design-text-token="eyebrow">INSTITUTIONAL DETAILS</span>
+          <h2 class="font-h3 text-h3 text-light-on-background" data-design-text-token="h3">Academic inquiries</h2>
+        </div>
+
+        <div class="py-4 border-t border-light-border-decorative flex flex-col gap-1">
+          <span class="font-eyebrow text-eyebrow uppercase text-light-accent-text" data-design-text-token="eyebrow">Institution Name</span>
+          <p class="font-body text-body text-light-on-background" data-design-text-token="body">NEXORA Institutional Academy (Pending Official Specification)</p>
+        </div>
+
+        <div class="py-4 border-y border-light-border-decorative flex flex-col gap-1">
+          <span class="font-eyebrow text-eyebrow uppercase text-light-accent-text" data-design-text-token="eyebrow">Approved Contact Details</span>
+          <p class="font-small text-small text-light-muted text-pretty" data-design-text-token="small">
+            Official institutional office details will appear here once approved and supplied.
+          </p>
+        </div>
+      </section>
+
+      <!-- 4 & 5. Contact Form + Submission Feedback -->
+      <section class="bg-light-background px-5 pb-14">
+        <form id="contact-form" novalidate class="bg-light-surface rounded-md border border-light-border-decorative p-5 flex flex-col gap-5">
+          <div class="flex flex-col gap-1">
+            <h2 class="font-h3 text-h3 text-light-on-background" data-design-text-token="h3">Send a message</h2>
+            <p class="font-small text-small text-light-muted" data-design-text-token="small">
+              Fields marked as proposed remain subject to institutional field approval.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label for="contact-name" class="font-small text-small font-semibold text-light-on-surface">
+              Full Name <span class="font-normal text-light-muted">(Proposed)</span>
+            </label>
+            <input id="contact-name" name="fullName" type="text" autocomplete="name" placeholder="Enter your full name" class="w-full min-h-[48px] px-4 rounded bg-light-background border border-light-border-control font-body text-body text-light-on-surface placeholder:text-light-muted focus:border-antique-bronze focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label for="contact-email" class="font-small text-small font-semibold text-light-on-surface">
+              Email Address <span class="font-normal text-light-muted">(Proposed)</span>
+            </label>
+            <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="name@institution.edu" class="w-full min-h-[48px] px-4 rounded bg-light-background border border-light-border-control font-body text-body text-light-on-surface placeholder:text-light-muted focus:border-antique-bronze focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+            <p id="email-error" class="hidden font-small text-small text-light-error" data-design-text-token="small">
+              Please enter a valid email address.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label for="contact-subject" class="font-small text-small font-semibold text-light-on-surface">
+              Subject <span class="font-normal text-light-muted">(Proposed)</span>
+            </label>
+            <input id="contact-subject" name="subject" type="text" placeholder="Course inquiry or question" class="w-full min-h-[48px] px-4 rounded bg-light-background border border-light-border-control font-body text-body text-light-on-surface placeholder:text-light-muted focus:border-antique-bronze focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label for="contact-message" class="font-small text-small font-semibold text-light-on-surface">
+              Message
+            </label>
+            <textarea id="contact-message" name="message" rows="5" placeholder="Write your message..." class="w-full min-h-[160px] p-4 rounded bg-light-background border border-light-border-control font-body text-body text-light-on-surface placeholder:text-light-muted focus:border-antique-bronze focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text"></textarea>
+            <p id="message-error" class="hidden font-small text-small text-light-error" data-design-text-token="small">
+              Please enter a message before sending.
+            </p>
+          </div>
+
+          <button id="send-message-btn" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center min-h-[48px] px-6 rounded bg-light-primary text-light-on-primary font-button text-button">
+            <span id="send-btn-label" data-design-text-token="button">Send Message</span>
+          </button>
+
+          <div id="submission-feedback" role="status" aria-live="polite" class="hidden rounded-md border border-light-border-decorative bg-light-background p-4 flex-col gap-2">
+            <div class="flex items-start gap-3">
+              <i data-lucide="check-circle" class="w-5 h-5 text-light-success shrink-0 mt-0.5" stroke-width="1.75" aria-hidden="true"></i>
+              <p id="submission-feedback-text" class="font-small text-small text-light-on-background" data-design-text-token="small"></p>
+            </div>
+          </div>
+        </form>
+      </section>
+
+    </main>
+
+    <!-- 6. Public Footer (FTR-01) -->
+    <footer class="bg-dark-background text-dark-on-background border-t border-dark-border-decorative px-5 pt-12 pb-8 flex flex-col gap-8">
+      <div class="flex flex-col gap-3">
+        <a href="#home" class="inline-flex items-center gap-3 w-fit" aria-label="NEXORA Home">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M4 23V5L13.5 19.5V5M14.5 23V8.5L24 23V5" stroke="#F4EFE6" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"></path>
+            <line x1="4" y1="25.5" x2="24" y2="25.5" stroke="#BDA477" stroke-width="1.25"></line>
+          </svg>
+          <span class="font-button text-button nexora-wordmark uppercase text-dark-on-background" data-design-text-token="button">NEXORA</span>
+        </a>
+        <p class="font-small text-small text-dark-muted" data-design-text-token="small">
+          The art of learning. An organized space to discover and pursue knowledge.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <span class="font-eyebrow text-eyebrow uppercase text-dark-accent-text" data-design-text-token="eyebrow">Explore</span>
+        <ul class="flex flex-col gap-2">
+          <li><a href="#home" class="font-small text-small text-dark-muted" data-design-text-token="small">Home</a></li>
+          <li><a href="#about" class="font-small text-small text-dark-muted" data-design-text-token="small">About</a></li>
+          <li><a href="#courses" class="font-small text-small text-dark-muted" data-design-text-token="small">Courses</a></li>
+          <li><a href="#top" class="font-small text-small text-dark-muted" data-design-text-token="small">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <span class="font-eyebrow text-eyebrow uppercase text-dark-accent-text" data-design-text-token="eyebrow">Access</span>
+        <ul class="flex flex-col gap-2">
+          <li><a href="#student-login" class="font-small text-small text-dark-muted" data-design-text-token="small">Student Login</a></li>
+          <li><a href="#admin-login" class="font-small text-small text-dark-muted" data-design-text-token="small">Administrator Login (Proposed)</a></li>
+        </ul>
+      </div>
+
+      <div class="pt-6 border-t border-dark-border-decorative">
+        <p class="font-small text-small text-dark-muted" data-design-text-token="small">© NEXORA</p>
+          <button id="pause-marquee-btn" type="button" aria-pressed="false" class="inline-flex items-center gap-2 min-h-[44px] px-4 rounded border border-dark-border-decorative text-dark-muted hover:text-dark-on-background transition-colors duration-hover focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-dark-accent-text">
+            <span id="pause-marquee-label" class="font-small text-small" data-design-text-token="small">Pause Brand Signature</span>
+          </button>
+      </div>
+    </footer>
+
+    <!-- Animated Brand Signature Marquee Below Footer -->
+    <div class="bg-dark-background border-t border-dark-border-decorative py-2.5 overflow-hidden select-none" aria-hidden="true">
+      <div class="nexora-marquee-track items-center">
+        <div class="flex items-center gap-10 px-5">
+          <span class="nexora-signature-text nexora-signature-solid">NEXORA</span>
+          <span class="nexora-signature-text nexora-signature-outline">NEXORA</span>
+          <span class="nexora-signature-text nexora-signature-solid">NEXORA</span>
+          <span class="nexora-signature-text nexora-signature-outline">NEXORA</span>
+        </div>
+        <div class="flex items-center gap-10 px-5">
+          <span class="nexora-signature-text nexora-signature-solid">NEXORA</span>
+          <span class="nexora-signature-text nexora-signature-outline">NEXORA</span>
+          <span class="nexora-signature-text nexora-signature-solid">NEXORA</span>
+          <span class="nexora-signature-text nexora-signature-outline">NEXORA</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      const menuBtn = document.getElementById('mobile-menu-toggle');
+      const drawer = document.getElementById('mobile-nav-drawer');
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', () => {
+          const isOpen = !drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden', isOpen);
+          menuBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+      }
+
+      const form = document.getElementById('contact-form');
+      const emailInput = document.getElementById('contact-email');
+      const messageInput = document.getElementById('contact-message');
+      const emailError = document.getElementById('email-error');
+      const messageError = document.getElementById('message-error');
+      const sendBtnLabel = document.getElementById('send-btn-label');
+      const feedbackBox = document.getElementById('submission-feedback');
+      const feedbackText = document.getElementById('submission-feedback-text');
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const emailVal = (emailInput.value || '').trim();
+          const msgVal = (messageInput.value || '').trim();
+          const emailValid = !emailVal || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+          const msgValid = msgVal.length > 0;
+
+          if (emailError) emailError.classList.toggle('hidden', emailValid);
+          if (messageError) messageError.classList.toggle('hidden', msgValid);
+
+          if (!emailValid || !msgValid) {
+            if (feedbackBox && feedbackText) {
+              feedbackBox.classList.remove('hidden');
+              feedbackBox.classList.add('flex');
+              feedbackText.textContent = 'Please review the highlighted fields above before submitting.';
+            }
+            return;
+          }
+
+          if (sendBtnLabel) sendBtnLabel.textContent = 'Sending...';
+          setTimeout(() => {
+            if (sendBtnLabel) sendBtnLabel.textContent = 'Send Message';
+            if (feedbackBox && feedbackText) {
+              feedbackBox.classList.remove('hidden');
+              feedbackBox.classList.add('flex');
+              feedbackText.textContent = 'Message submitted and stored for institutional review.';
+            }
+          }, 350);
+        });
+      }
+    
+      const pauseMarqueeBtn = document.getElementById('pause-marquee-btn');
+      const pauseMarqueeLabel = document.getElementById('pause-marquee-label');
+      let marqueePaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (pauseMarqueeBtn && pauseMarqueeLabel) {
+        if (marqueePaused) {
+          document.body.classList.add('marquee-paused');
+          pauseMarqueeBtn.setAttribute('aria-pressed', 'true');
+          pauseMarqueeLabel.textContent = 'Resume Brand Signature';
+        }
+        pauseMarqueeBtn.addEventListener('click', () => {
+          marqueePaused = !marqueePaused;
+          document.body.classList.toggle('marquee-paused', marqueePaused);
+          pauseMarqueeBtn.setAttribute('aria-pressed', String(marqueePaused));
+          pauseMarqueeLabel.textContent = marqueePaused ? 'Resume Brand Signature' : 'Pause Brand Signature';
+        });
+      }
+    });
+  </script>
+
+
+</body></html>

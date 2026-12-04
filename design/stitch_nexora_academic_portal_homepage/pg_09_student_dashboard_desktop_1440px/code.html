@@ -1,0 +1,446 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXORA — Student Portal | Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'muted-gold': '#BDA477',
+        'muted-gold-hover': '#D1B98C',
+        'antique-bronze': '#8C7354',
+        'soft-sand': '#DED5C6',
+        'graphite': '#292927',
+        'light-background': '#F4EFE6',
+        'light-surface': '#FFFCF7',
+        'light-surface-alt': '#DED5C6',
+        'light-on-background': '#191917',
+        'light-on-surface': '#191917',
+        'light-muted': '#625C52',
+        'light-border-decorative': '#DED5C6',
+        'light-border-control': '#857C6D',
+        'light-primary': '#191917',
+        'light-on-primary': '#F4EFE6',
+        'light-primary-hover': '#363630',
+        'light-accent-text': '#70552F',
+        'light-success': '#286348',
+        'light-warning': '#785009',
+        'light-error': '#A52F35',
+        'light-info': '#345C86',
+        'light-disabled-surface': '#E7E0D5',
+        'light-disabled-text': '#625C52',
+        'dark-background': '#191917',
+        'dark-surface': '#292927',
+        'dark-surface-alt': '#222220',
+        'dark-on-background': '#F4EFE6',
+        'dark-on-surface': '#F4EFE6',
+        'dark-muted': '#BDB8AE',
+        'dark-border-decorative': '#3C3C37',
+        'dark-border-control': '#85857D',
+        'dark-primary': '#BDA477',
+        'dark-on-primary': '#191917',
+        'dark-primary-hover': '#D1B98C',
+        'dark-accent-text': '#BDA477',
+        'dark-success': '#80C7A5',
+        'dark-warning': '#E7B965',
+        'dark-error': '#FF9B9B',
+        'dark-info': '#9EC3EA',
+        'dark-disabled-surface': '#363633',
+        'dark-disabled-text': '#BDB8AE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        '0': '0px',
+        '1': '4px',
+        '2': '8px',
+        '3': '12px',
+        '4': '16px',
+        '5': '20px',
+        '6': '24px',
+        '8': '32px',
+        '10': '40px',
+        '12': '48px',
+        '14': '56px',
+        '16': '64px',
+        '18': '72px',
+        '20': '80px',
+        '24': '96px',
+        '30': '120px',
+        '35': '140px',
+      },
+      fontFamily: {
+        'hero': ['"Cormorant Garamond"', 'sans-serif'],
+        'h1': ['"Cormorant Garamond"', 'sans-serif'],
+        'h2': ['"Cormorant Garamond"', 'sans-serif'],
+        'h3': ['"Cormorant Garamond"', 'sans-serif'],
+        'h4': ['"Cormorant Garamond"', 'sans-serif'],
+        'lead': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'small': ['"Manrope"', 'sans-serif'],
+        'eyebrow': ['"Manrope"', 'sans-serif'],
+        'button': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'hero': ['96px', { lineHeight: '96px', letterSpacing: '-1.92px', fontWeight: '500' }],
+        'hero-mobile': ['32px', { lineHeight: '35px', letterSpacing: '-0.64px', fontWeight: '500' }],
+        'h1': ['64px', { lineHeight: '69px', letterSpacing: '-1.28px', fontWeight: '600' }],
+        'h1-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.64px', fontWeight: '600' }],
+        'h2': ['48px', { lineHeight: '54px', letterSpacing: '-0.96px', fontWeight: '600' }],
+        'h2-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.64px', fontWeight: '600' }],
+        'h3': ['32px', { lineHeight: '38px', letterSpacing: '-0.32px', fontWeight: '600' }],
+        'h4': ['24px', { lineHeight: '31px', letterSpacing: '-0.24px', fontWeight: '600' }],
+        'lead': ['18px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '400' }],
+        'body': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'small': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'eyebrow': ['12px', { lineHeight: '18px', letterSpacing: '0.96px', fontWeight: '600' }],
+        'button': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'homepage-entrance': '1200ms',
+        'reveal': '600ms',
+        'page-transition': '300ms',
+        'hover': '250ms',
+        'button-press': '150ms',
+      },
+      transitionDelay: {
+        'homepage-entrance': '0ms',
+        'reveal': '0ms',
+        'page-transition': '0ms',
+        'hover': '0ms',
+        'button-press': '0ms',
+      },
+      transitionTimingFunction: {
+        'homepage-entrance': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'reveal': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'page-transition': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'button-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .nexora-wordmark {
+      letter-spacing: 0.16em;
+    }
+    .nexora-sidebar {
+      width: 248px;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased selection:bg-light-surface selection:text-light-on-background">
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Student Sidebar (SHELL-S: 248px desktop, #222220, Dashboard active) -->
+    <aside class="hidden lg:flex flex-col nexora-sidebar shrink-0 bg-dark-background border-r border-dark-border-decorative p-4">
+      <!-- Sidebar Logo (Monogram + Wordmark) -->
+      <a href="#dashboard" class="inline-flex items-center gap-3 px-3 min-h-[48px] mb-6 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-dark-accent-text" aria-label="NEXORA Student Portal">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M4 23V5L13.5 19.5V5M14.5 23V8.5L24 23V5" stroke="#F4EFE6" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"></path>
+          <line x1="4" y1="25.5" x2="24" y2="25.5" stroke="#BDA477" stroke-width="1.25"></line>
+        </svg>
+        <span class="font-button text-button nexora-wordmark uppercase text-dark-on-background" data-design-text-token="button">NEXORA</span>
+      </a>
+
+      <!-- Navigation Order: Dashboard, My Courses, Profile -->
+      <nav aria-label="Student Portal Navigation" class="flex flex-col gap-1">
+        <a href="#dashboard" aria-current="page" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm bg-dark-primary/15 border-l-2 border-dark-primary text-dark-accent-text font-button text-button">
+          <i data-lucide="layout-dashboard" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="#my-courses" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted hover:text-dark-on-background hover:bg-dark-surface transition-colors duration-hover font-button text-button">
+          <i data-lucide="book-open" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          <span>My Courses</span>
+        </a>
+        <a href="#profile" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted hover:text-dark-on-background hover:bg-dark-surface transition-colors duration-hover font-button text-button">
+          <i data-lucide="user" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          <span>Profile</span>
+        </a>
+      </nav>
+
+      <!-- Log Out anchored at bottom -->
+      <div class="mt-auto pt-4 border-t border-dark-border-decorative">
+        <a href="#logout" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted hover:text-dark-on-background hover:bg-dark-surface transition-colors duration-hover font-button text-button">
+          <i data-lucide="log-out" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          <span>Log Out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Mobile Navigation Drawer (below 1024px) -->
+    <div id="portal-mobile-drawer" class="hidden fixed inset-0 z-50 lg:hidden">
+      <div id="portal-drawer-backdrop" class="absolute inset-0 bg-dark-background/80"></div>
+      <aside class="relative nexora-sidebar min-h-[1024px] bg-dark-background border-r border-dark-border-decorative p-4 flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="flex items-center justify-between mb-6">
+          <span class="font-button text-button nexora-wordmark uppercase text-dark-on-background">NEXORA</span>
+          <button id="portal-drawer-close" type="button" aria-label="Close navigation menu" class="w-11 h-11 inline-flex items-center justify-center rounded border border-dark-border-decorative text-dark-on-background">
+            <i data-lucide="x" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+          </button>
+        </div>
+        <nav aria-label="Mobile Student Navigation" class="flex flex-col gap-1">
+          <a href="#dashboard" aria-current="page" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm bg-dark-primary/15 border-l-2 border-dark-primary text-dark-accent-text font-button text-button">
+            <i data-lucide="layout-dashboard" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span>Dashboard</span>
+          </a>
+          <a href="#my-courses" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted font-button text-button">
+            <i data-lucide="book-open" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span>My Courses</span>
+          </a>
+          <a href="#profile" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted font-button text-button">
+            <i data-lucide="user" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span>Profile</span>
+          </a>
+        </nav>
+        <div class="mt-auto pt-4 border-t border-dark-border-decorative">
+          <a href="#logout" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted font-button text-button">
+            <i data-lucide="log-out" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span>Log Out</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Right Main Shell (Topbar + Main Workspace) -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- 2. Topbar (64px high: Page context left, Student identity & profile access right) -->
+      <header class="h-16 bg-light-background border-b border-light-border-decorative px-5 md:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button id="portal-drawer-open" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded border border-light-border-decorative bg-light-surface text-light-on-surface">
+            <i data-lucide="menu" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+          </button>
+          <h1 class="font-body text-h4 font-bold text-light-on-background">Dashboard</h1>
+        </div>
+
+        <a href="#profile" class="inline-flex items-center gap-3 min-h-[44px] px-3 rounded hover:bg-light-surface transition-colors duration-hover focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+          <span class="hidden sm:inline font-small text-small text-light-muted" data-design-text-token="small">Clara Vance (Fictional Student)</span>
+          <span class="w-8 h-8 rounded-full bg-light-surface border border-light-border-control flex items-center justify-center font-small text-small font-semibold text-light-accent-text">CV</span>
+        </a>
+      </header>
+
+      <!-- Main Workspace (#191917, 32px desktop padding, 24px tablet, 20px mobile) -->
+      <main id="dashboard" class="flex-1 p-5 md:p-6 lg:p-8 flex flex-col gap-8">
+
+        <!-- 3. Welcome Section (Full-width Graphite panel, 20px radius, greeting + CTA left, concentric gold geometry right) -->
+        <section class="bg-light-surface rounded-lg border border-light-border-decorative p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-9 flex flex-col items-start gap-4">
+            <span class="font-eyebrow text-eyebrow uppercase text-light-accent-text" data-design-text-token="eyebrow">STUDENT WORKSPACE</span>
+            <h2 class="font-h3 text-h3 text-light-on-background text-balance">Welcome back, Clara</h2>
+            <p class="font-body text-body text-light-muted max-w-prose text-pretty" data-design-text-token="body">
+              Resume your active reading materials or explore additional courses across the NEXORA catalog.
+            </p>
+            <a href="#explore-courses" data-component-id="button-primary-light" data-component-type="button" data-component-variant="primary" class="mt-1 inline-flex items-center justify-center min-h-[48px] px-6 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover active:scale-[0.98] transition-colors duration-button-press ease-button-press focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+              <span class="font-button text-button" data-design-text-token="button">Explore Courses</span>
+            </a>
+          </div>
+
+          <div class="hidden lg:flex lg:col-span-3 justify-end items-center" aria-hidden="true">
+            <div class="relative w-32 h-32 flex items-center justify-center">
+              <div class="absolute inset-0 rounded-full border border-light-border-decorative"></div>
+              <div class="absolute inset-4 rounded-full border border-light-accent-text/40"></div>
+              <div class="absolute inset-8 rounded-full border border-light-accent-text/25"></div>
+              <div class="w-2 h-2 rounded-full bg-light-primary"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Learning Overview (Two equal summary cards: Confirmed Enrolled Count & Approved Personal Progress Summary) -->
+        <section aria-label="Learning Overview" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <article class="bg-light-surface rounded-md border border-light-border-decorative p-6 flex items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <span class="font-small text-small text-light-muted" data-design-text-token="small">Enrolled Courses (Fictional Record)</span>
+              <p class="font-body text-h3 font-bold text-light-on-background tabular-nums">3</p>
+            </div>
+            <div class="w-12 h-12 rounded-md border border-light-border-decorative bg-light-background flex items-center justify-center shrink-0">
+              <i data-lucide="book-open" class="w-5 h-5 text-light-accent-text" stroke-width="1.75" aria-hidden="true"></i>
+            </div>
+          </article>
+
+          <article class="bg-light-surface rounded-md border border-light-border-decorative p-6 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-4">
+              <span class="font-small text-small text-light-muted" data-design-text-token="small">Personal Progress Summary (Fictional)</span>
+              <span class="font-body text-h4 font-bold text-light-on-background tabular-nums">42%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-alt overflow-hidden" role="progressbar" aria-valuenow="42" aria-valuemin="0" aria-valuemax="100" aria-label="Overall course progress">
+              <div class="h-full bg-muted-gold rounded-full w-5/12 transition-transform duration-300"></div>
+            </div>
+            <p class="font-small text-small text-light-muted" data-design-text-token="small">5 of 12 completable units marked complete</p>
+          </article>
+        </section>
+
+        <!-- 5. Continue Learning (Horizontal enrolled-course cards: thumbnail left, title/progress center, Continue Learning right) -->
+        <section class="flex flex-col gap-4">
+          <h2 class="font-body text-h4 font-bold text-light-on-background">Continue Learning</h2>
+
+          <div class="flex flex-col gap-4">
+            <article class="bg-light-surface rounded-md border border-light-border-decorative p-4 md:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+              <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 flex-1 w-full">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC4FrHQjPK67jwV_wrBvX8sACGnJ4EwiYEudqYnZsb7Lp1CYy8Hf8-CU9f1vH_RxMwwPf47SyRM-WkDLGiiU86VBjz0OeiTpm2ciR0ItFe6RFVnu8OxTlMvTvnmIiZyWdYtz7IG2C8Y5Hp-sO-PFPlhLQWWpTlK84qWYRWMyov-X0DlVP8IadgkhVzisW7cf0KaPkSYgh_w2VjJ4rIuiS7hsfo-iyWby4CacvOVIKvO50MzCMgO6Lm__034RuT8KSaV-g" alt="Spatial Poetics course thumbnail" class="w-full sm:w-40 aspect-video object-cover rounded-sm border border-light-border-decorative shrink-0">
+                <div class="flex flex-col gap-2 flex-1 w-full">
+                  <span class="font-eyebrow text-eyebrow uppercase text-light-accent-text" data-design-text-token="eyebrow">ARCHITECTURE</span>
+                  <h3 class="font-body text-body font-semibold text-light-on-background">Spatial Poetics</h3>
+                  <div class="flex items-center gap-3">
+                    <div class="flex-1 max-w-xs h-1.5 rounded-full bg-light-surface-alt overflow-hidden" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Spatial Poetics progress">
+                      <div class="h-full bg-muted-gold rounded-full w-3/5"></div>
+                    </div>
+                    <span class="font-small text-small text-light-muted tabular-nums" data-design-text-token="small">60%</span>
+                  </div>
+                </div>
+              </div>
+
+              <a href="#learn-spatial-poetics" class="w-full md:w-auto inline-flex items-center justify-center min-h-[44px] px-5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover font-button text-button shrink-0 transition-colors duration-button-press">
+                <span data-design-text-token="button">Continue Learning</span>
+              </a>
+            </article>
+          </div>
+        </section>
+
+        <!-- 6. My Enrolled Courses Preview (H2 left, View My Courses right, up to 3 CARD-02 cards) -->
+        <section class="flex flex-col gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <h2 class="font-body text-h4 font-bold text-light-on-background">My Enrolled Courses</h2>
+            <a href="#my-courses" class="inline-flex items-center gap-2 min-h-[44px] font-button text-button text-light-accent-text hover:underline">
+              <span data-design-text-token="button">View My Courses</span>
+              <i data-lucide="arrow-right" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 items-stretch">
+
+            <!-- CARD-02: Course 1 -->
+            <article class="bg-light-surface rounded-md border border-light-border-decorative overflow-hidden h-full flex flex-col justify-between">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC4FrHQjPK67jwV_wrBvX8sACGnJ4EwiYEudqYnZsb7Lp1CYy8Hf8-CU9f1vH_RxMwwPf47SyRM-WkDLGiiU86VBjz0OeiTpm2ciR0ItFe6RFVnu8OxTlMvTvnmIiZyWdYtz7IG2C8Y5Hp-sO-PFPlhLQWWpTlK84qWYRWMyov-X0DlVP8IadgkhVzisW7cf0KaPkSYgh_w2VjJ4rIuiS7hsfo-iyWby4CacvOVIKvO50MzCMgO6Lm__034RuT8KSaV-g" alt="Spatial Poetics course thumbnail" class="w-full aspect-video object-cover border-b border-light-border-decorative">
+                <div class="p-6 flex flex-col gap-3">
+                  <span class="font-eyebrow text-eyebrow uppercase text-light-accent-text" data-design-text-token="eyebrow">Architecture</span>
+                  <h3 class="font-body text-body font-semibold text-light-on-background">Spatial Poetics</h3>
+                  <p class="font-small text-small text-light-muted" data-design-text-token="small">Dr. Elena Vance · 8 Weeks</p>
+                </div>
+              </div>
+              <div class="px-6 pb-6 flex flex-col gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-small text-small text-light-muted" data-design-text-token="small">Progress</span>
+                    <span class="font-small text-small text-light-on-background tabular-nums" data-design-text-token="small">60%</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-light-background overflow-hidden">
+                    <div class="h-full bg-muted-gold rounded-full w-3/5"></div>
+                  </div>
+                </div>
+                <a href="#learn-spatial-poetics" class="inline-flex items-center justify-center min-h-[44px] w-full px-5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover font-button text-button transition-colors duration-button-press">
+                  <span data-design-text-token="button">Continue Learning</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- CARD-02: Course 2 -->
+            <article class="bg-light-surface rounded-md border border-light-border-decorative overflow-hidden h-full flex flex-col justify-between">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBlMDPAEdQl01q0gZ_dQQ57wHBIpIXCQ9VoD-PeVhfn87tdXi6mtIp6eveCXP2oUQoJMRgf8P61wC6Wtn4OsKA4jPGebBbK1pFyTpbVtcQnjPXP7e84T7AC5i4UMpGQqY7l0QMNMMiCSZXZ3W9oIzWyW54iFM6ZdkRfeqW91G0H4EEMYbz-nX9CnQfDG1gl4Bae8kgBOnX3kbl-HE23N2TsO0o0G4p9YiSX6vR00SNNMgX-PFlNUvKhufXsYgAsoqA6Mw" alt="Editorial Grids course thumbnail" class="w-full aspect-video object-cover border-b border-light-border-decorative">
+                <div class="p-6 flex flex-col gap-3">
+                  <span class="font-eyebrow text-eyebrow uppercase text-light-accent-text" data-design-text-token="eyebrow">Design Theory</span>
+                  <h3 class="font-body text-body font-semibold text-light-on-background">Editorial Grids</h3>
+                  <p class="font-small text-small text-light-muted" data-design-text-token="small">Prof. Julian Mercer · 6 Weeks</p>
+                </div>
+              </div>
+              <div class="px-6 pb-6 flex flex-col gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-small text-small text-light-muted" data-design-text-token="small">Progress</span>
+                    <span class="font-small text-small text-light-on-background tabular-nums" data-design-text-token="small">33%</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-light-background overflow-hidden">
+                    <div class="h-full bg-muted-gold rounded-full w-1/3"></div>
+                  </div>
+                </div>
+                <a href="#learn-editorial-grids" class="inline-flex items-center justify-center min-h-[44px] w-full px-5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover font-button text-button transition-colors duration-button-press">
+                  <span data-design-text-token="button">Continue Learning</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- CARD-02: Course 3 -->
+            <article class="bg-light-surface rounded-md border border-light-border-decorative overflow-hidden h-full flex flex-col justify-between">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCIWy_1ZAC174xJMkZfTBqOfNd0gQKpGHdW5RqXOhZhdoHztY9_8MOme7HTK5jvApQa-qCVA2WssH_hzQtH9Z5Dv2kQpqrbfMQJEAVmEylBTeAx92IH6RcRr4_VS7uinD7F2o-De_WaiLIzmNg1TaL66qRhRF5k9XCGVRGrDK58xX9Xc9Awzqm6kOBAHaQohV_XYsjMFhs2nIH8TI0d6bISAqsInUa6p6KVQsguejVmxHVNEDlKPsXdy--htD96GKppQ" alt="Ethics of Attention course thumbnail" class="w-full aspect-video object-cover border-b border-light-border-decorative">
+                <div class="p-6 flex flex-col gap-3">
+                  <span class="font-eyebrow text-eyebrow uppercase text-light-accent-text" data-design-text-token="eyebrow">Philosophy</span>
+                  <h3 class="font-body text-body font-semibold text-light-on-background">Ethics of Attention</h3>
+                  <p class="font-small text-small text-light-muted" data-design-text-token="small">Dr. Sora Takahashi · 10 Weeks</p>
+                </div>
+              </div>
+              <div class="px-6 pb-6 flex flex-col gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-small text-small text-light-muted" data-design-text-token="small">Progress</span>
+                    <span class="font-small text-small text-light-on-background tabular-nums" data-design-text-token="small">25%</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-light-background overflow-hidden">
+                    <div class="h-full bg-muted-gold rounded-full w-1/4"></div>
+                  </div>
+                </div>
+                <a href="#learn-ethics-of-attention" class="inline-flex items-center justify-center min-h-[44px] w-full px-5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover font-button text-button transition-colors duration-button-press">
+                  <span data-design-text-token="button">Continue Learning</span>
+                </a>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- 7. Conditional Empty / Error State (Hidden when enrolled records exist) -->
+        <section id="portal-feedback" class="hidden bg-light-surface rounded-md border border-light-border-decorative p-8 text-center flex-col items-center gap-4">
+          <i data-lucide="book-open" class="w-8 h-8 text-light-accent-text" stroke-width="1.75" aria-hidden="true"></i>
+          <h2 class="font-body text-h4 font-bold text-light-on-background">No enrolled courses</h2>
+          <p class="font-body text-body text-light-muted max-w-md" data-design-text-token="body">
+            You have not enrolled in any courses yet. Browse the catalog to begin studying.
+          </p>
+          <a href="#explore-courses" class="inline-flex items-center justify-center min-h-[44px] px-6 rounded bg-light-primary text-light-on-primary font-button text-button">
+            <span data-design-text-token="button">Explore Courses</span>
+          </a>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      const openBtn = document.getElementById('portal-drawer-open');
+      const closeBtn = document.getElementById('portal-drawer-close');
+      const backdrop = document.getElementById('portal-drawer-backdrop');
+      const drawer = document.getElementById('portal-mobile-drawer');
+
+      function setDrawer(open) {
+        if (!drawer) return;
+        drawer.classList.toggle('hidden', !open);
+      }
+
+      if (openBtn) openBtn.addEventListener('click', () => setDrawer(true));
+      if (closeBtn) closeBtn.addEventListener('click', () => setDrawer(false));
+      if (backdrop) backdrop.addEventListener('click', () => setDrawer(false));
+    });
+  </script>
+
+
+</body></html>

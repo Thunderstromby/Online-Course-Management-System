@@ -1,0 +1,508 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXORA — The Art of Learning | Spatial Poetics (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'muted-gold': '#BDA477',
+        'muted-gold-hover': '#D1B98C',
+        'antique-bronze': '#8C7354',
+        'soft-sand': '#DED5C6',
+        'graphite': '#292927',
+        'light-background': '#F4EFE6',
+        'light-surface': '#FFFCF7',
+        'light-surface-alt': '#DED5C6',
+        'light-on-background': '#191917',
+        'light-on-surface': '#191917',
+        'light-muted': '#625C52',
+        'light-border-decorative': '#DED5C6',
+        'light-border-control': '#857C6D',
+        'light-primary': '#191917',
+        'light-on-primary': '#F4EFE6',
+        'light-primary-hover': '#363630',
+        'light-accent-text': '#70552F',
+        'light-success': '#286348',
+        'light-warning': '#785009',
+        'light-error': '#A52F35',
+        'light-info': '#345C86',
+        'light-disabled-surface': '#E7E0D5',
+        'light-disabled-text': '#625C52',
+        'dark-background': '#191917',
+        'dark-surface': '#292927',
+        'dark-surface-alt': '#222220',
+        'dark-on-background': '#F4EFE6',
+        'dark-on-surface': '#F4EFE6',
+        'dark-muted': '#BDB8AE',
+        'dark-border-decorative': '#3C3C37',
+        'dark-border-control': '#85857D',
+        'dark-primary': '#BDA477',
+        'dark-on-primary': '#191917',
+        'dark-primary-hover': '#D1B98C',
+        'dark-accent-text': '#BDA477',
+        'dark-success': '#80C7A5',
+        'dark-warning': '#E7B965',
+        'dark-error': '#FF9B9B',
+        'dark-info': '#9EC3EA',
+        'dark-disabled-surface': '#363633',
+        'dark-disabled-text': '#BDB8AE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        '0': '0px',
+        '1': '4px',
+        '2': '8px',
+        '3': '12px',
+        '4': '16px',
+        '5': '20px',
+        '6': '24px',
+        '8': '32px',
+        '10': '40px',
+        '12': '48px',
+        '14': '56px',
+        '16': '64px',
+        '18': '72px',
+        '20': '80px',
+        '24': '96px',
+        '30': '120px',
+        '35': '140px',
+      },
+      fontFamily: {
+        'hero': ['"Cormorant Garamond"', 'sans-serif'],
+        'h1': ['"Cormorant Garamond"', 'sans-serif'],
+        'h2': ['"Cormorant Garamond"', 'sans-serif'],
+        'h3': ['"Cormorant Garamond"', 'sans-serif'],
+        'h4': ['"Cormorant Garamond"', 'sans-serif'],
+        'lead': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'small': ['"Manrope"', 'sans-serif'],
+        'eyebrow': ['"Manrope"', 'sans-serif'],
+        'button': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'hero': ['96px', { lineHeight: '96px', letterSpacing: '-1.92px', fontWeight: '500' }],
+        'hero-mobile': ['32px', { lineHeight: '35px', letterSpacing: '-0.64px', fontWeight: '500' }],
+        'h1': ['64px', { lineHeight: '69px', letterSpacing: '-1.28px', fontWeight: '600' }],
+        'h1-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.64px', fontWeight: '600' }],
+        'h2': ['48px', { lineHeight: '54px', letterSpacing: '-0.96px', fontWeight: '600' }],
+        'h2-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.64px', fontWeight: '600' }],
+        'h3': ['32px', { lineHeight: '38px', letterSpacing: '-0.32px', fontWeight: '600' }],
+        'h4': ['24px', { lineHeight: '31px', letterSpacing: '-0.24px', fontWeight: '600' }],
+        'lead': ['18px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '400' }],
+        'body': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'small': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'eyebrow': ['12px', { lineHeight: '18px', letterSpacing: '0.96px', fontWeight: '600' }],
+        'button': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'homepage-entrance': '1200ms',
+        'reveal': '600ms',
+        'page-transition': '300ms',
+        'hover': '250ms',
+        'button-press': '150ms',
+      },
+      transitionDelay: {
+        'homepage-entrance': '0ms',
+        'reveal': '0ms',
+        'page-transition': '0ms',
+        'hover': '0ms',
+        'button-press': '0ms',
+      },
+      transitionTimingFunction: {
+        'homepage-entrance': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'reveal': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'page-transition': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'button-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .nexora-wordmark {
+      letter-spacing: 0.16em;
+    }
+      .nexora-signature-text {
+      font-family: "Manrope", sans-serif;
+      font-weight: 700;
+      font-size: 40px;
+      line-height: 1;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    @media (min-width: 640px) {
+      .nexora-signature-text {
+        font-size: 58px;
+      }
+    }
+    @media (min-width: 1024px) {
+      .nexora-signature-text {
+        font-size: 76px;
+      }
+    }
+    .nexora-signature-solid {
+      background: linear-gradient(135deg, #F6F7F8 0%, #C8CCD0 28%, #8F949A 52%, #E2E5E8 76%, #6B7076 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .nexora-signature-outline {
+      color: transparent;
+      -webkit-text-stroke: 1.25px #B5BAC0;
+    }
+    @keyframes nexoraMarquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .nexora-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: nexoraMarquee 35s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .nexora-marquee-track {
+        animation: none !important;
+        transform: none !important;
+      }
+    }
+    body.effects-paused .nexora-marquee-track,
+    body.marquee-paused .nexora-marquee-track {
+      animation-play-state: paused !important;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Mobile Navbar (NAV-01, Courses selected) -->
+    <header class="sticky top-0 z-40 h-16 bg-light-background border-b border-light-border-decorative">
+      <div class="h-full px-5 flex items-center justify-between">
+        <a href="#home" class="inline-flex items-center gap-3 min-h-[44px]" aria-label="NEXORA Home">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M4 23V5L13.5 19.5V5M14.5 23V8.5L24 23V5" stroke="#191917" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"></path>
+            <line x1="4" y1="25.5" x2="24" y2="25.5" stroke="#8C7354" stroke-width="1.25"></line>
+          </svg>
+          <span class="font-button text-button nexora-wordmark uppercase text-light-on-background" data-design-text-token="button">NEXORA</span>
+        </a>
+
+        <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu" class="inline-flex items-center justify-center w-11 h-11 rounded border border-light-border-decorative bg-light-surface text-light-on-surface">
+          <i data-lucide="menu" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div id="mobile-nav-drawer" class="hidden bg-light-background border-b border-light-border-decorative px-5 py-6">
+        <nav aria-label="Mobile Navigation" class="flex flex-col gap-4">
+          <a href="#home" class="font-body text-body text-light-muted pl-3 py-1">Home</a>
+          <a href="#about" class="font-body text-body text-light-muted pl-3 py-1">About</a>
+          <a href="#courses" aria-current="page" class="font-body text-body font-semibold text-light-on-background border-l-2 border-antique-bronze pl-3 py-1">Courses</a>
+          <a href="#contact" class="font-body text-body text-light-muted pl-3 py-1">Contact</a>
+          <div class="pt-4 mt-2 border-t border-light-border-decorative flex flex-col gap-3">
+            <a href="#login" class="inline-flex items-center justify-center min-h-[44px] px-6 rounded border border-light-border-control font-button text-button text-light-on-background">Login</a>
+            <a href="#register" class="inline-flex items-center justify-center min-h-[44px] px-6 rounded bg-light-primary text-light-on-primary font-button text-button">Get Started</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- 2. Back Navigation (24px top spacing) -->
+      <div class="bg-light-background px-5 pt-6">
+        <a href="#courses" class="inline-flex items-center gap-2 min-h-[44px] font-button text-button text-light-muted">
+          <i data-lucide="arrow-left" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+          <span data-design-text-token="button">Back to Courses</span>
+        </a>
+      </div>
+
+      <!-- 3. Course Hero (HERO-04 Mobile: stacked) -->
+      <section class="bg-light-background px-5 pt-4 pb-8 flex flex-col gap-6">
+        <div class="flex flex-col gap-3">
+          <span class="font-eyebrow text-eyebrow uppercase text-light-accent-text" data-design-text-token="eyebrow">ARCHITECTURE</span>
+          <h1 class="font-h1 text-h1-mobile text-light-on-background text-balance" data-design-text-token="h1-mobile">Spatial Poetics</h1>
+          <p class="font-body text-body text-light-muted text-pretty" data-design-text-token="body">
+            An architectural inquiry into natural light, structural proportion, and quiet civic form.
+          </p>
+          <div class="pt-3 border-t border-light-border-decorative flex flex-wrap items-center gap-x-6 gap-y-2">
+            <div class="flex items-center gap-2">
+              <i data-lucide="user" class="w-4 h-4 text-light-accent-text" stroke-width="1.75" aria-hidden="true"></i>
+              <span class="font-small text-small text-light-on-background" data-design-text-token="small">Dr. Elena Vance (Fictional Record)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="clock" class="w-4 h-4 text-light-accent-text" stroke-width="1.75" aria-hidden="true"></i>
+              <span class="font-small text-small text-light-muted tabular-nums" data-design-text-token="small">8 Weeks</span>
+            </div>
+          </div>
+        </div>
+
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAXiN9BKSRmtViRZlK2XOyWaMew9hKclYxcnQ0Zh4cPG_bdwhoLLwBLYvNEd0bdataJ9jOeGRJPJPRbZE-b1OwKaJ3PEol5sdrP2wxhBUU_iRKL6mgMCdJ8dTh1jCUnq2AhtdNQpD8gOQBIeBeEFmNuvsN4a-u-lsB1ei-_tzFKl6mwCZV0fu-HQjqm0UvPWSsLR7ZJ9KsxtCKPunwT7O6jjZXFnHe4eYhTSRAqzP7PEGHV2nIeelFhfO05kzaTKYbt-Q" alt="Minimalist travertine architectural gallery interior bathed in warm daylight" class="w-full aspect-video object-cover rounded-md border border-light-border-decorative">
+      </section>
+
+      <!-- 4. Course Information and Enrollment Panel (Soft Sand, 12px radius) -->
+      <section class="bg-light-background px-5 pb-10 flex flex-col gap-4">
+        <div class="bg-light-surface-alt rounded-md border border-light-border-decorative p-5 flex flex-col gap-4">
+          <span class="font-eyebrow text-eyebrow uppercase text-light-accent-text" data-design-text-token="eyebrow">COURSE ENROLLMENT</span>
+          <p id="enrollment-state-badge" class="font-small text-small text-light-muted" data-design-text-token="small">
+            Status: Visitor (Authentication Required)
+          </p>
+          <p class="font-body text-body text-light-on-background text-pretty" data-design-text-token="body">
+            Authenticated eligible students enroll instantly without payment or administrator approval.
+          </p>
+
+          <div class="flex flex-col gap-2">
+            <label for="role-state-select" class="font-small text-small text-light-muted" data-design-text-token="small">Preview role state:</label>
+            <select id="role-state-select" class="w-full min-h-[44px] px-3 rounded bg-light-surface border border-light-border-control font-small text-small text-light-on-surface">
+              <option value="visitor">Visitor (Unauthenticated)</option>
+              <option value="eligible">Eligible Student</option>
+              <option value="enrolled">Enrolled Student</option>
+              <option value="admin">Administrator</option>
+            </select>
+          </div>
+
+          <button id="enrollment-cta-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center min-h-[48px] px-6 rounded bg-light-primary text-light-on-primary font-button text-button">
+            <span id="enrollment-cta-label" data-design-text-token="button">Login to Enroll</span>
+          </button>
+          <p id="admin-notice" class="hidden font-small text-small text-light-muted" data-design-text-token="small">
+            Not applicable — student enrollment controls are unavailable for administrators.
+          </p>
+        </div>
+
+        <!-- 7. Enrollment Feedback Area -->
+        <div id="enrollment-feedback" role="status" aria-live="polite" class="hidden rounded-md border p-4 flex-col gap-3 bg-light-surface border-light-border-decorative">
+          <div class="flex items-start gap-3">
+            <i data-lucide="check-circle" class="w-5 h-5 text-light-success shrink-0 mt-0.5" stroke-width="1.75" aria-hidden="true"></i>
+            <p id="feedback-message" class="font-small text-small text-light-on-surface" data-design-text-token="small"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Course Overview -->
+      <section class="bg-light-background px-5 py-10 border-t border-light-border-decorative flex flex-col gap-4">
+        <span class="font-eyebrow text-eyebrow uppercase text-light-accent-text" data-design-text-token="eyebrow">COURSE OVERVIEW</span>
+        <h2 class="font-h2 text-h2-mobile text-light-on-background text-balance" data-design-text-token="h2-mobile">Course overview</h2>
+        <div class="w-12 h-px bg-antique-bronze" aria-hidden="true"></div>
+        <p class="font-body text-body text-light-muted text-pretty" data-design-text-token="body">
+          Spatial Poetics examines how architectural proportion, natural daylight, and material restraint shape human attention. Drawing from classical civic libraries and contemporary gallery spaces, the course traces how built environments invite quiet intellectual focus.
+        </p>
+        <p class="font-body text-body text-light-muted text-pretty" data-design-text-token="body">
+          Across eight weeks of structured reading, enrolled students study primary architectural treatises alongside curated spatial case studies. All educational content is organized into direct PDF documents and written study notes accessible once enrolled.
+        </p>
+      </section>
+
+      <!-- 6. Learning Materials Overview (PDF and Text blocks stacked) -->
+      <section class="bg-light-background px-5 pb-14 flex flex-col gap-5">
+        <span class="font-eyebrow text-eyebrow uppercase text-light-accent-text" data-design-text-token="eyebrow">STUDY RESOURCES</span>
+        <h2 class="font-h3 text-h3 text-light-on-background text-balance" data-design-text-token="h3">Learning materials overview</h2>
+
+        <article class="p-5 rounded-md border border-light-border-decorative bg-light-surface flex flex-col gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded border border-light-border-decorative bg-light-background flex items-center justify-center shrink-0">
+              <i data-lucide="file-text" class="w-5 h-5 text-light-accent-text" stroke-width="1.75" aria-hidden="true"></i>
+            </div>
+            <h3 class="font-h4 text-h4 text-light-on-background" data-design-text-token="h4">PDF Materials</h3>
+          </div>
+          <p class="font-body text-body text-light-muted" data-design-text-token="body">
+            4 primary architectural monographs and annotated drawing folios are prepared for this course.
+          </p>
+          <div class="pt-3 border-t border-light-border-decorative flex items-center gap-2">
+            <i data-lucide="lock" class="w-4 h-4 text-light-muted shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span class="font-small text-small text-light-muted" data-design-text-token="small">Restricted to enrolled students and authorized administrators.</span>
+          </div>
+        </article>
+
+        <article class="p-5 rounded-md border border-light-border-decorative bg-light-surface flex flex-col gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded border border-light-border-decorative bg-light-background flex items-center justify-center shrink-0">
+              <i data-lucide="book-open" class="w-5 h-5 text-light-accent-text" stroke-width="1.75" aria-hidden="true"></i>
+            </div>
+            <h3 class="font-h4 text-h4 text-light-on-background" data-design-text-token="h4">Text Materials</h3>
+          </div>
+          <p class="font-body text-body text-light-muted" data-design-text-token="body">
+            6 structured written essays and seminar study notes are included in the reading sequence.
+          </p>
+          <div class="pt-3 border-t border-light-border-decorative flex items-center gap-2">
+            <i data-lucide="lock" class="w-4 h-4 text-light-muted shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span class="font-small text-small text-light-muted" data-design-text-token="small">Full text is available only after confirmed student enrollment.</span>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- 8. Public Footer (FTR-01) -->
+    <footer id="contact" class="bg-dark-background text-dark-on-background border-t border-dark-border-decorative px-5 pt-12 pb-8 flex flex-col gap-8">
+      <div class="flex flex-col gap-3">
+        <a href="#home" class="inline-flex items-center gap-3 w-fit" aria-label="NEXORA Home">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M4 23V5L13.5 19.5V5M14.5 23V8.5L24 23V5" stroke="#F4EFE6" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"></path>
+            <line x1="4" y1="25.5" x2="24" y2="25.5" stroke="#BDA477" stroke-width="1.25"></line>
+          </svg>
+          <span class="font-button text-button nexora-wordmark uppercase text-dark-on-background" data-design-text-token="button">NEXORA</span>
+        </a>
+        <p class="font-small text-small text-dark-muted" data-design-text-token="small">
+          The art of learning. An organized space to discover and pursue knowledge.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <span class="font-eyebrow text-eyebrow uppercase text-dark-accent-text" data-design-text-token="eyebrow">Explore</span>
+        <ul class="flex flex-col gap-2">
+          <li><a href="#home" class="font-small text-small text-dark-muted" data-design-text-token="small">Home</a></li>
+          <li><a href="#about" class="font-small text-small text-dark-muted" data-design-text-token="small">About</a></li>
+          <li><a href="#courses" class="font-small text-small text-dark-muted" data-design-text-token="small">Courses</a></li>
+          <li><a href="#contact" class="font-small text-small text-dark-muted" data-design-text-token="small">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <span class="font-eyebrow text-eyebrow uppercase text-dark-accent-text" data-design-text-token="eyebrow">Access</span>
+        <ul class="flex flex-col gap-2">
+          <li><a href="#student-login" class="font-small text-small text-dark-muted" data-design-text-token="small">Student Login</a></li>
+          <li><a href="#admin-login" class="font-small text-small text-dark-muted" data-design-text-token="small">Administrator Login (Proposed)</a></li>
+        </ul>
+      </div>
+
+      <div class="pt-6 border-t border-dark-border-decorative">
+        <p class="font-small text-small text-dark-muted" data-design-text-token="small">© NEXORA</p>
+          <button id="pause-marquee-btn" type="button" aria-pressed="false" class="inline-flex items-center gap-2 min-h-[44px] px-4 rounded border border-dark-border-decorative text-dark-muted hover:text-dark-on-background transition-colors duration-hover focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-dark-accent-text">
+            <span id="pause-marquee-label" class="font-small text-small" data-design-text-token="small">Pause Brand Signature</span>
+          </button>
+      </div>
+    </footer>
+
+    <!-- Animated Brand Signature Marquee Below Footer -->
+    <div class="bg-dark-background border-t border-dark-border-decorative py-2.5 overflow-hidden select-none" aria-hidden="true">
+      <div class="nexora-marquee-track items-center">
+        <div class="flex items-center gap-10 px-5">
+          <span class="nexora-signature-text nexora-signature-solid">NEXORA</span>
+          <span class="nexora-signature-text nexora-signature-outline">NEXORA</span>
+          <span class="nexora-signature-text nexora-signature-solid">NEXORA</span>
+          <span class="nexora-signature-text nexora-signature-outline">NEXORA</span>
+        </div>
+        <div class="flex items-center gap-10 px-5">
+          <span class="nexora-signature-text nexora-signature-solid">NEXORA</span>
+          <span class="nexora-signature-text nexora-signature-outline">NEXORA</span>
+          <span class="nexora-signature-text nexora-signature-solid">NEXORA</span>
+          <span class="nexora-signature-text nexora-signature-outline">NEXORA</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      const menuBtn = document.getElementById('mobile-menu-toggle');
+      const drawer = document.getElementById('mobile-nav-drawer');
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', () => {
+          const isOpen = !drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden', isOpen);
+          menuBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+      }
+
+      const roleSelect = document.getElementById('role-state-select');
+      const stateBadge = document.getElementById('enrollment-state-badge');
+      const ctaBtn = document.getElementById('enrollment-cta-btn');
+      const ctaLabel = document.getElementById('enrollment-cta-label');
+      const adminNotice = document.getElementById('admin-notice');
+      const feedbackBox = document.getElementById('enrollment-feedback');
+      const feedbackMsg = document.getElementById('feedback-message');
+
+      function updateRoleUI(role) {
+        if (!ctaBtn || !ctaLabel || !stateBadge || !adminNotice || !feedbackBox) return;
+        feedbackBox.classList.add('hidden');
+        feedbackBox.classList.remove('flex');
+
+        if (role === 'visitor') {
+          stateBadge.textContent = 'Status: Visitor (Authentication Required)';
+          ctaBtn.classList.remove('hidden');
+          adminNotice.classList.add('hidden');
+          ctaLabel.textContent = 'Login to Enroll';
+        } else if (role === 'eligible') {
+          stateBadge.textContent = 'Status: Eligible Student (Not Enrolled)';
+          ctaBtn.classList.remove('hidden');
+          adminNotice.classList.add('hidden');
+          ctaLabel.textContent = 'Enroll Now';
+        } else if (role === 'enrolled') {
+          stateBadge.textContent = 'Status: Enrolled Student';
+          ctaBtn.classList.remove('hidden');
+          adminNotice.classList.add('hidden');
+          ctaLabel.textContent = 'Continue Learning';
+        } else if (role === 'admin') {
+          stateBadge.textContent = 'Status: Administrator (Read-Only Public View)';
+          ctaBtn.classList.add('hidden');
+          adminNotice.classList.remove('hidden');
+        }
+      }
+
+      if (roleSelect) {
+        roleSelect.addEventListener('change', (e) => updateRoleUI(e.target.value));
+      }
+
+      if (ctaBtn) {
+        ctaBtn.addEventListener('click', () => {
+          const role = roleSelect ? roleSelect.value : 'visitor';
+          if (role === 'visitor') {
+            feedbackBox.classList.remove('hidden');
+            feedbackBox.classList.add('flex');
+            feedbackMsg.textContent = 'Student authentication is required before enrolling in this course.';
+          } else if (role === 'eligible') {
+            ctaLabel.textContent = 'Enrolling...';
+            setTimeout(() => {
+              if (roleSelect) roleSelect.value = 'enrolled';
+              updateRoleUI('enrolled');
+              feedbackBox.classList.remove('hidden');
+              feedbackBox.classList.add('flex');
+              feedbackMsg.textContent = 'Enrollment confirmed. Spatial Poetics has been added to your student dashboard.';
+            }, 350);
+          } else if (role === 'enrolled') {
+            feedbackBox.classList.remove('hidden');
+            feedbackBox.classList.add('flex');
+            feedbackMsg.textContent = 'Opening authorized study materials in your student workspace.';
+          }
+        });
+      }
+    
+      const pauseMarqueeBtn = document.getElementById('pause-marquee-btn');
+      const pauseMarqueeLabel = document.getElementById('pause-marquee-label');
+      let marqueePaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (pauseMarqueeBtn && pauseMarqueeLabel) {
+        if (marqueePaused) {
+          document.body.classList.add('marquee-paused');
+          pauseMarqueeBtn.setAttribute('aria-pressed', 'true');
+          pauseMarqueeLabel.textContent = 'Resume Brand Signature';
+        }
+        pauseMarqueeBtn.addEventListener('click', () => {
+          marqueePaused = !marqueePaused;
+          document.body.classList.toggle('marquee-paused', marqueePaused);
+          pauseMarqueeBtn.setAttribute('aria-pressed', String(marqueePaused));
+          pauseMarqueeLabel.textContent = marqueePaused ? 'Resume Brand Signature' : 'Pause Brand Signature';
+        });
+      }
+    });
+  </script>
+
+
+</body></html>

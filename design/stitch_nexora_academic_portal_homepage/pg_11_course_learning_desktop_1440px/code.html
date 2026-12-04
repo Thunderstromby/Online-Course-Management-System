@@ -1,0 +1,501 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXORA — Student Portal | Spatial Poetics</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'muted-gold': '#BDA477',
+        'muted-gold-hover': '#D1B98C',
+        'antique-bronze': '#8C7354',
+        'soft-sand': '#DED5C6',
+        'graphite': '#292927',
+        'light-background': '#F4EFE6',
+        'light-surface': '#FFFCF7',
+        'light-surface-alt': '#DED5C6',
+        'light-on-background': '#191917',
+        'light-on-surface': '#191917',
+        'light-muted': '#625C52',
+        'light-border-decorative': '#DED5C6',
+        'light-border-control': '#857C6D',
+        'light-primary': '#191917',
+        'light-on-primary': '#F4EFE6',
+        'light-primary-hover': '#363630',
+        'light-accent-text': '#70552F',
+        'light-success': '#286348',
+        'light-warning': '#785009',
+        'light-error': '#A52F35',
+        'light-info': '#345C86',
+        'light-disabled-surface': '#E7E0D5',
+        'light-disabled-text': '#625C52',
+        'dark-background': '#191917',
+        'dark-surface': '#292927',
+        'dark-surface-alt': '#222220',
+        'dark-on-background': '#F4EFE6',
+        'dark-on-surface': '#F4EFE6',
+        'dark-muted': '#BDB8AE',
+        'dark-border-decorative': '#3C3C37',
+        'dark-border-control': '#85857D',
+        'dark-primary': '#BDA477',
+        'dark-on-primary': '#191917',
+        'dark-primary-hover': '#D1B98C',
+        'dark-accent-text': '#BDA477',
+        'dark-success': '#80C7A5',
+        'dark-warning': '#E7B965',
+        'dark-error': '#FF9B9B',
+        'dark-info': '#9EC3EA',
+        'dark-disabled-surface': '#363633',
+        'dark-disabled-text': '#BDB8AE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        '0': '0px',
+        '1': '4px',
+        '2': '8px',
+        '3': '12px',
+        '4': '16px',
+        '5': '20px',
+        '6': '24px',
+        '8': '32px',
+        '10': '40px',
+        '12': '48px',
+        '14': '56px',
+        '16': '64px',
+        '18': '72px',
+        '20': '80px',
+        '24': '96px',
+        '30': '120px',
+        '35': '140px',
+      },
+      fontFamily: {
+        'hero': ['"Cormorant Garamond"', 'sans-serif'],
+        'h1': ['"Cormorant Garamond"', 'sans-serif'],
+        'h2': ['"Cormorant Garamond"', 'sans-serif'],
+        'h3': ['"Cormorant Garamond"', 'sans-serif'],
+        'h4': ['"Cormorant Garamond"', 'sans-serif'],
+        'lead': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'small': ['"Manrope"', 'sans-serif'],
+        'eyebrow': ['"Manrope"', 'sans-serif'],
+        'button': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'hero': ['96px', { lineHeight: '96px', letterSpacing: '-1.92px', fontWeight: '500' }],
+        'hero-mobile': ['32px', { lineHeight: '35px', letterSpacing: '-0.64px', fontWeight: '500' }],
+        'h1': ['64px', { lineHeight: '69px', letterSpacing: '-1.28px', fontWeight: '600' }],
+        'h1-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.64px', fontWeight: '600' }],
+        'h2': ['48px', { lineHeight: '54px', letterSpacing: '-0.96px', fontWeight: '600' }],
+        'h2-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.64px', fontWeight: '600' }],
+        'h3': ['32px', { lineHeight: '38px', letterSpacing: '-0.32px', fontWeight: '600' }],
+        'h4': ['24px', { lineHeight: '31px', letterSpacing: '-0.24px', fontWeight: '600' }],
+        'lead': ['18px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '400' }],
+        'body': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'small': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'eyebrow': ['12px', { lineHeight: '18px', letterSpacing: '0.96px', fontWeight: '600' }],
+        'button': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'homepage-entrance': '1200ms',
+        'reveal': '600ms',
+        'page-transition': '300ms',
+        'hover': '250ms',
+        'button-press': '150ms',
+      },
+      transitionDelay: {
+        'homepage-entrance': '0ms',
+        'reveal': '0ms',
+        'page-transition': '0ms',
+        'hover': '0ms',
+        'button-press': '0ms',
+      },
+      transitionTimingFunction: {
+        'homepage-entrance': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'reveal': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'page-transition': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'button-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .nexora-wordmark {
+      letter-spacing: 0.16em;
+    }
+    .nexora-sidebar {
+      width: 248px;
+    }
+    .nexora-reader-prose {
+      line-height: 1.7;
+      max-width: 72ch;
+    }
+    .nexora-material-nav {
+      width: 100%;
+    }
+    @media (min-width: 1024px) {
+      .nexora-material-nav {
+        width: 220px;
+      }
+    }
+    @media (min-width: 1280px) {
+      .nexora-material-nav {
+        width: 260px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased selection:bg-light-surface selection:text-light-on-background">
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Student Sidebar (SHELL-S: 248px desktop, #222220, My Courses selected) -->
+    <aside class="hidden lg:flex flex-col nexora-sidebar shrink-0 bg-dark-background border-r border-dark-border-decorative p-4">
+      <a href="#dashboard" class="inline-flex items-center gap-3 px-3 min-h-[48px] mb-6 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-dark-accent-text" aria-label="NEXORA Student Portal">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M4 23V5L13.5 19.5V5M14.5 23V8.5L24 23V5" stroke="#F4EFE6" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"></path>
+          <line x1="4" y1="25.5" x2="24" y2="25.5" stroke="#BDA477" stroke-width="1.25"></line>
+        </svg>
+        <span class="font-button text-button nexora-wordmark uppercase text-dark-on-background" data-design-text-token="button">NEXORA</span>
+      </a>
+
+      <nav aria-label="Student Portal Navigation" class="flex flex-col gap-1">
+        <a href="#dashboard" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted hover:text-dark-on-background hover:bg-dark-surface transition-colors duration-hover font-button text-button">
+          <i data-lucide="layout-dashboard" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="#my-courses" aria-current="page" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm bg-dark-primary/15 border-l-2 border-dark-primary text-dark-accent-text font-button text-button">
+          <i data-lucide="book-open" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          <span>My Courses</span>
+        </a>
+        <a href="#profile" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted hover:text-dark-on-background hover:bg-dark-surface transition-colors duration-hover font-button text-button">
+          <i data-lucide="user" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          <span>Profile</span>
+        </a>
+      </nav>
+
+      <div class="mt-auto pt-4 border-t border-dark-border-decorative">
+        <a href="#logout" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted hover:text-dark-on-background hover:bg-dark-surface transition-colors duration-hover font-button text-button">
+          <i data-lucide="log-out" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          <span>Log Out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Mobile Navigation Drawer (below 1024px) -->
+    <div id="portal-mobile-drawer" class="hidden fixed inset-0 z-50 lg:hidden">
+      <div id="portal-drawer-backdrop" class="absolute inset-0 bg-dark-background/80"></div>
+      <aside class="relative nexora-sidebar min-h-[1024px] bg-dark-background border-r border-dark-border-decorative p-4 flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="flex items-center justify-between mb-6">
+          <span class="font-button text-button nexora-wordmark uppercase text-dark-on-background">NEXORA</span>
+          <button id="portal-drawer-close" type="button" aria-label="Close navigation menu" class="w-11 h-11 inline-flex items-center justify-center rounded border border-dark-border-decorative text-dark-on-background">
+            <i data-lucide="x" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+          </button>
+        </div>
+        <nav aria-label="Mobile Student Navigation" class="flex flex-col gap-1">
+          <a href="#dashboard" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted font-button text-button">
+            <i data-lucide="layout-dashboard" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span>Dashboard</span>
+          </a>
+          <a href="#my-courses" aria-current="page" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm bg-dark-primary/15 border-l-2 border-dark-primary text-dark-accent-text font-button text-button">
+            <i data-lucide="book-open" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span>My Courses</span>
+          </a>
+          <a href="#profile" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted font-button text-button">
+            <i data-lucide="user" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span>Profile</span>
+          </a>
+        </nav>
+        <div class="mt-auto pt-4 border-t border-dark-border-decorative">
+          <a href="#logout" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted font-button text-button">
+            <i data-lucide="log-out" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span>Log Out</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Right Main Shell -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- 2. Topbar (64px: Course Learning title left, Back to My Courses right) -->
+      <header class="h-16 bg-light-background border-b border-light-border-decorative px-5 md:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button id="portal-drawer-open" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded border border-light-border-decorative bg-light-surface text-light-on-surface">
+            <i data-lucide="menu" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+          </button>
+          <span class="font-body text-h4 font-bold text-light-on-background">Course Learning</span>
+        </div>
+
+        <a href="#my-courses" class="inline-flex items-center gap-2 min-h-[44px] px-3 rounded font-button text-button text-light-muted hover:text-light-on-background transition-colors duration-hover focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+          <i data-lucide="arrow-left" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+          <span data-design-text-token="button">Back to My Courses</span>
+        </a>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 p-5 md:p-6 lg:p-8 flex flex-col gap-6">
+
+        <!-- 3. Course Learning Header (Title, instructor, confirmed progress + 8px gold progress bar) -->
+        <section class="bg-light-surface rounded-md border border-light-border-decorative p-5 lg:p-6 flex flex-col gap-4">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <span class="font-eyebrow text-eyebrow uppercase text-light-accent-text" data-design-text-token="eyebrow">ARCHITECTURE</span>
+              <h1 class="font-h3 text-h3 text-light-on-background">Spatial Poetics</h1>
+              <p class="font-small text-small text-light-muted" data-design-text-token="small">Dr. Elena Vance (Fictional Record)</p>
+            </div>
+
+            <div class="flex flex-col md:items-end gap-1">
+              <span id="course-progress-label" class="font-body text-h4 font-bold text-light-on-background tabular-nums">60%</span>
+              <span id="course-units-label" class="font-small text-small text-light-muted tabular-nums" data-design-text-token="small">3 of 5 materials completed (Proposed Unit Structure)</span>
+            </div>
+          </div>
+
+          <div class="w-full h-2 rounded-full bg-light-surface-alt overflow-hidden" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Course completion progress">
+            <div id="course-progress-bar" class="h-full bg-muted-gold rounded-full transition-transform duration-300" style="width: 60%;"></div>
+          </div>
+        </section>
+
+        <!-- 4 & 5. Material Navigation (left 220-260px) + Quiet Ivory Reader (right flexible) -->
+        <div class="flex flex-col lg:flex-row gap-6 items-start">
+
+          <!-- 4. Learning Material Navigation (CARD-04 rows) -->
+          <aside aria-label="Learning Materials" class="lg:shrink-0 nexora-material-nav bg-light-surface rounded-md border border-light-border-decorative p-4 flex flex-col gap-3">
+            <span class="font-eyebrow text-eyebrow uppercase text-light-accent-text px-2" data-design-text-token="eyebrow">COURSE MATERIALS</span>
+
+            <div id="material-list" class="flex flex-col gap-1.5">
+              <!-- Material 1 (Completed Text) -->
+              <button type="button" data-material-btn data-id="m1" data-type="text" data-title="I. Light as Structural Measure" data-completed="true" class="w-full text-left flex items-center justify-between gap-3 min-h-[48px] px-3 py-2 rounded-sm text-light-muted hover:bg-light-background hover:text-light-on-background transition-colors duration-hover">
+                <span class="flex items-center gap-2.5 min-w-0">
+                  <i data-lucide="book-open" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+                  <span class="font-small text-small truncate" data-design-text-token="small">I. Light as Measure</span>
+                </span>
+                <i data-lucide="check-circle" data-status-icon class="w-4 h-4 text-light-success shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+              </button>
+
+              <!-- Material 2 (Completed PDF) -->
+              <button type="button" data-material-btn data-id="m2" data-type="pdf" data-title="II. Travertine &amp; Daylight Folio" data-completed="true" class="w-full text-left flex items-center justify-between gap-3 min-h-[48px] px-3 py-2 rounded-sm text-light-muted hover:bg-light-background hover:text-light-on-background transition-colors duration-hover">
+                <span class="flex items-center gap-2.5 min-w-0">
+                  <i data-lucide="file-text" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+                  <span class="font-small text-small truncate" data-design-text-token="small">II. Daylight Folio</span>
+                </span>
+                <i data-lucide="check-circle" data-status-icon class="w-4 h-4 text-light-success shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+              </button>
+
+              <!-- Material 3 (Completed Text) -->
+              <button type="button" data-material-btn data-id="m3" data-type="text" data-title="III. Proportion in Civic Rooms" data-completed="true" class="w-full text-left flex items-center justify-between gap-3 min-h-[48px] px-3 py-2 rounded-sm text-light-muted hover:bg-light-background hover:text-light-on-background transition-colors duration-hover">
+                <span class="flex items-center gap-2.5 min-w-0">
+                  <i data-lucide="book-open" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+                  <span class="font-small text-small truncate" data-design-text-token="small">III. Civic Rooms</span>
+                </span>
+                <i data-lucide="check-circle" data-status-icon class="w-4 h-4 text-light-success shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+              </button>
+
+              <!-- Material 4 (Active, Incomplete Text) -->
+              <button type="button" data-material-btn data-id="m4" data-type="text" data-title="IV. Silence &amp; Acoustic Restraint" data-completed="false" aria-current="true" class="w-full text-left flex items-center justify-between gap-3 min-h-[48px] px-3 py-2 rounded-sm bg-light-primary/10 border-l-2 border-light-primary text-light-on-background">
+                <span class="flex items-center gap-2.5 min-w-0">
+                  <i data-lucide="book-open" class="w-4 h-4 text-light-accent-text shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+                  <span class="font-small text-small font-semibold truncate">IV. Acoustic Restraint</span>
+                </span>
+                <i data-lucide="circle" data-status-icon class="w-4 h-4 text-light-muted shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+              </button>
+
+              <!-- Material 5 (Incomplete PDF) -->
+              <button type="button" data-material-btn data-id="m5" data-type="pdf" data-title="V. Cloister &amp; Threshold Drawings" data-completed="false" class="w-full text-left flex items-center justify-between gap-3 min-h-[48px] px-3 py-2 rounded-sm text-light-muted hover:bg-light-background hover:text-light-on-background transition-colors duration-hover">
+                <span class="flex items-center gap-2.5 min-w-0">
+                  <i data-lucide="file-text" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+                  <span class="font-small text-small truncate" data-design-text-token="small">V. Threshold PDF</span>
+                </span>
+                <i data-lucide="circle" data-status-icon class="w-4 h-4 text-light-muted shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+              </button>
+            </div>
+          </aside>
+
+          <!-- 5 & 6. Right Flexible Region: Quiet Ivory Reader + Completion Controls -->
+          <div class="flex-1 w-full flex flex-col gap-5 min-w-0">
+
+            <!-- Quiet Ivory Reading Surface (12px radius, 32px padding, Manrope 16-18px, 1.7 line height, max 75ch) -->
+            <article class="bg-light-background text-light-on-background rounded-md border border-light-border-decorative p-6 lg:p-8 flex flex-col gap-6">
+              <div class="pb-4 border-b border-light-border-decorative flex flex-col gap-2">
+                <span id="reader-type-eyebrow" class="font-eyebrow text-eyebrow uppercase text-light-accent-text" data-design-text-token="eyebrow">TEXT MATERIAL</span>
+                <h2 id="reader-title" class="font-body text-h3 font-bold text-light-on-background text-balance">IV. Silence &amp; Acoustic Restraint</h2>
+              </div>
+
+              <!-- Text Learning Content -->
+              <div id="reader-text-body" class="nexora-reader-prose flex flex-col gap-5 font-lead text-lead text-light-on-background">
+                <p>
+                  Architectural silence is rarely the mere absence of sound; rather, it is a calibrated relationship between surface mass, room volume, and the cadence of natural light. When a reading hall is proportioned with restraint, ambient noise dissipates before it can fracture concentration.
+                </p>
+                <p>
+                  In classical timber and limestone libraries, thick plaster walls and recessed window bays absorb harsh reflections while framing distant sky light. The threshold between public corridor and study chamber acts as an acoustic filter, signaling to the mind that inquiry may proceed without haste.
+                </p>
+                <p>
+                  Observe how material transitions—from honed stone underfoot to matte lime plaster overhead—establish a quiet visual rhythm. Every architectural surface participates in sustaining attention over hours of reading.
+                </p>
+              </div>
+
+              <!-- Authorized PDF Access Area (shown when a PDF material is selected) -->
+              <div id="reader-pdf-body" class="hidden flex-col gap-5">
+                <div class="p-6 rounded-md border border-light-border-decorative bg-light-surface flex flex-col gap-4">
+                  <div class="flex items-center gap-3">
+                    <i data-lucide="file-text" class="w-6 h-6 text-light-accent-text shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+                    <h3 class="font-body text-h4 font-bold text-light-on-surface">Authorized PDF Material</h3>
+                  </div>
+                  <p class="font-body text-body text-light-muted nexora-reader-prose" data-design-text-token="body">
+                    This PDF monograph is restricted to enrolled students and authorized administrators. Browser-based viewing or authorized file downloading controls will appear here once the institution finalizes its PDF access policy.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- 6. Completion Controls (Directly below reader) -->
+            <div class="bg-light-surface rounded-md border border-light-border-decorative p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div class="flex items-center gap-2.5">
+                <i id="completion-status-icon" data-lucide="clock" class="w-5 h-5 text-light-accent-text shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+                <span id="completion-status-text" class="font-small text-small text-light-on-background" data-design-text-token="small">Status: In Progress</span>
+              </div>
+
+              <div class="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <button id="mark-complete-btn" type="button" data-component-id="button-primary-light" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover active:scale-[0.98] transition-colors duration-button-press ease-button-press shrink-0 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+                  <span id="mark-complete-label" class="font-button text-button" data-design-text-token="button">Mark as Complete</span>
+                </button>
+                <button id="next-material-btn" type="button" class="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 rounded border border-light-border-control text-light-on-background hover:bg-light-background font-button text-button shrink-0 transition-colors duration-button-press">
+                  <span data-design-text-token="button">Continue Learning</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- 7. Conditional Learning Feedback Area -->
+            <div id="learning-feedback" role="status" aria-live="polite" class="hidden rounded-md border border-light-border-decorative bg-light-surface p-4 items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <i data-lucide="check-circle" class="w-5 h-5 text-light-success shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+                <p id="learning-feedback-text" class="font-small text-small text-light-on-background" data-design-text-token="small"></p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      const openBtn = document.getElementById('portal-drawer-open');
+      const closeBtn = document.getElementById('portal-drawer-close');
+      const backdrop = document.getElementById('portal-drawer-backdrop');
+      const drawer = document.getElementById('portal-mobile-drawer');
+
+      function setDrawer(open) {
+        if (!drawer) return;
+        drawer.classList.toggle('hidden', !open);
+      }
+
+      if (openBtn) openBtn.addEventListener('click', () => setDrawer(true));
+      if (closeBtn) closeBtn.addEventListener('click', () => setDrawer(false));
+      if (backdrop) backdrop.addEventListener('click', () => setDrawer(false));
+
+      const materialBtns = Array.from(document.querySelectorAll('[data-material-btn]'));
+      const readerType = document.getElementById('reader-type-eyebrow');
+      const readerTitle = document.getElementById('reader-title');
+      const textBody = document.getElementById('reader-text-body');
+      const pdfBody = document.getElementById('reader-pdf-body');
+      const statusText = document.getElementById('completion-status-text');
+      const completeBtn = document.getElementById('mark-complete-btn');
+      const completeLabel = document.getElementById('mark-complete-label');
+      const nextBtn = document.getElementById('next-material-btn');
+      const progressBar = document.getElementById('course-progress-bar');
+      const progressLabel = document.getElementById('course-progress-label');
+      const unitsLabel = document.getElementById('course-units-label');
+      const feedbackBox = document.getElementById('learning-feedback');
+      const feedbackText = document.getElementById('learning-feedback-text');
+
+      let activeBtn = materialBtns[3]; // m4 active initially
+
+      function updateProgressSummary() {
+        const done = materialBtns.filter((b) => b.dataset.completed === 'true').length;
+        const total = materialBtns.length;
+        const pct = Math.round((done / total) * 100);
+        if (progressBar) progressBar.style.width = `${pct}%`;
+        if (progressLabel) progressLabel.textContent = `${pct}%`;
+        if (unitsLabel) unitsLabel.textContent = `${done} of ${total} materials completed (Proposed Unit Structure)`;
+      }
+
+      function selectMaterial(btn) {
+        activeBtn = btn;
+        materialBtns.forEach((b) => {
+          const isCurrent = b === btn;
+          b.setAttribute('aria-current', isCurrent ? 'true' : 'false');
+          b.classList.toggle('bg-light-primary/10', isCurrent);
+          b.classList.toggle('border-l-2', isCurrent);
+          b.classList.toggle('border-light-primary', isCurrent);
+          b.classList.toggle('text-light-on-background', isCurrent);
+          b.classList.toggle('text-light-muted', !isCurrent);
+        });
+
+        const isPdf = btn.dataset.type === 'pdf';
+        if (readerType) readerType.textContent = isPdf ? 'PDF MATERIAL' : 'TEXT MATERIAL';
+        if (readerTitle) readerTitle.textContent = btn.dataset.title || '';
+        if (textBody) textBody.classList.toggle('hidden', isPdf);
+        if (pdfBody) {
+          pdfBody.classList.toggle('hidden', !isPdf);
+          pdfBody.classList.toggle('flex', isPdf);
+        }
+
+        const isDone = btn.dataset.completed === 'true';
+        if (statusText) statusText.textContent = isDone ? 'Status: Completed' : 'Status: In Progress';
+        if (completeLabel) completeLabel.textContent = isDone ? 'Completed' : 'Mark as Complete';
+        if (completeBtn) completeBtn.disabled = isDone;
+      }
+
+      materialBtns.forEach((btn) => {
+        btn.addEventListener('click', () => selectMaterial(btn));
+      });
+
+      if (completeBtn) {
+        completeBtn.addEventListener('click', () => {
+          if (!activeBtn || activeBtn.dataset.completed === 'true') return;
+          activeBtn.dataset.completed = 'true';
+          selectMaterial(activeBtn);
+          updateProgressSummary();
+          if (feedbackBox && feedbackText) {
+            feedbackBox.classList.remove('hidden');
+            feedbackBox.classList.add('flex');
+            feedbackText.textContent = 'Completion saved for this learning unit.';
+          }
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          const idx = materialBtns.indexOf(activeBtn);
+          const next = materialBtns[(idx + 1) % materialBtns.length];
+          if (next) selectMaterial(next);
+        });
+      }
+    });
+  </script>
+
+
+</body></html>

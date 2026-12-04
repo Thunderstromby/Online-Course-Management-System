@@ -1,0 +1,454 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXORA — Administration | Add Course (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'muted-gold': '#BDA477',
+        'muted-gold-hover': '#D1B98C',
+        'antique-bronze': '#8C7354',
+        'soft-sand': '#DED5C6',
+        'graphite': '#292927',
+        'light-background': '#F4EFE6',
+        'light-surface': '#FFFCF7',
+        'light-surface-alt': '#DED5C6',
+        'light-on-background': '#191917',
+        'light-on-surface': '#191917',
+        'light-muted': '#625C52',
+        'light-border-decorative': '#DED5C6',
+        'light-border-control': '#857C6D',
+        'light-primary': '#191917',
+        'light-on-primary': '#F4EFE6',
+        'light-primary-hover': '#363630',
+        'light-accent-text': '#70552F',
+        'light-success': '#286348',
+        'light-warning': '#785009',
+        'light-error': '#A52F35',
+        'light-info': '#345C86',
+        'light-disabled-surface': '#E7E0D5',
+        'light-disabled-text': '#625C52',
+        'dark-background': '#191917',
+        'dark-surface': '#292927',
+        'dark-surface-alt': '#222220',
+        'dark-on-background': '#F4EFE6',
+        'dark-on-surface': '#F4EFE6',
+        'dark-muted': '#BDB8AE',
+        'dark-border-decorative': '#3C3C37',
+        'dark-border-control': '#85857D',
+        'dark-primary': '#BDA477',
+        'dark-on-primary': '#191917',
+        'dark-primary-hover': '#D1B98C',
+        'dark-accent-text': '#BDA477',
+        'dark-success': '#80C7A5',
+        'dark-warning': '#E7B965',
+        'dark-error': '#FF9B9B',
+        'dark-info': '#9EC3EA',
+        'dark-disabled-surface': '#363633',
+        'dark-disabled-text': '#BDB8AE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        '0': '0px',
+        '1': '4px',
+        '2': '8px',
+        '3': '12px',
+        '4': '16px',
+        '5': '20px',
+        '6': '24px',
+        '8': '32px',
+        '10': '40px',
+        '12': '48px',
+        '14': '56px',
+        '16': '64px',
+        '18': '72px',
+        '20': '80px',
+        '24': '96px',
+        '30': '120px',
+        '35': '140px',
+      },
+      fontFamily: {
+        'hero': ['"Cormorant Garamond"', 'sans-serif'],
+        'h1': ['"Cormorant Garamond"', 'sans-serif'],
+        'h2': ['"Cormorant Garamond"', 'sans-serif'],
+        'h3': ['"Cormorant Garamond"', 'sans-serif'],
+        'h4': ['"Cormorant Garamond"', 'sans-serif'],
+        'lead': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'small': ['"Manrope"', 'sans-serif'],
+        'eyebrow': ['"Manrope"', 'sans-serif'],
+        'button': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'hero': ['96px', { lineHeight: '96px', letterSpacing: '-1.92px', fontWeight: '500' }],
+        'hero-mobile': ['32px', { lineHeight: '35px', letterSpacing: '-0.64px', fontWeight: '500' }],
+        'h1': ['64px', { lineHeight: '69px', letterSpacing: '-1.28px', fontWeight: '600' }],
+        'h1-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.64px', fontWeight: '600' }],
+        'h2': ['48px', { lineHeight: '54px', letterSpacing: '-0.96px', fontWeight: '600' }],
+        'h2-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.64px', fontWeight: '600' }],
+        'h3': ['32px', { lineHeight: '38px', letterSpacing: '-0.32px', fontWeight: '600' }],
+        'h4': ['24px', { lineHeight: '31px', letterSpacing: '-0.24px', fontWeight: '600' }],
+        'lead': ['18px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '400' }],
+        'body': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'small': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'eyebrow': ['12px', { lineHeight: '18px', letterSpacing: '0.96px', fontWeight: '600' }],
+        'button': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'homepage-entrance': '1200ms',
+        'reveal': '600ms',
+        'page-transition': '300ms',
+        'hover': '250ms',
+        'button-press': '150ms',
+      },
+      transitionDelay: {
+        'homepage-entrance': '0ms',
+        'reveal': '0ms',
+        'page-transition': '0ms',
+        'hover': '0ms',
+        'button-press': '0ms',
+      },
+      transitionTimingFunction: {
+        'homepage-entrance': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'reveal': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'page-transition': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'button-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .nexora-wordmark {
+      letter-spacing: 0.16em;
+    }
+    .nexora-sidebar {
+      width: 248px;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased selection:bg-light-surface selection:text-light-on-background">
+
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Navigation Drawer (SHELL-A, Courses selected) -->
+    <div id="portal-mobile-drawer" class="hidden fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Administrator Navigation">
+      <div id="portal-drawer-backdrop" class="absolute inset-0 bg-dark-background/80"></div>
+      <aside class="relative nexora-sidebar min-h-[884px] bg-dark-background border-r border-dark-border-decorative p-4 flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-button text-button nexora-wordmark uppercase text-dark-on-background" data-design-text-token="button">NEXORA</span>
+          <button id="portal-drawer-close" type="button" aria-label="Close navigation menu" class="w-11 h-11 inline-flex items-center justify-center rounded border border-dark-border-decorative text-dark-on-background">
+            <i data-lucide="x" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="mb-5">
+          <span class="font-eyebrow text-eyebrow uppercase text-dark-muted" data-design-text-token="eyebrow">ADMINISTRATION</span>
+        </div>
+        <nav aria-label="Mobile Administrator Navigation" class="flex flex-col gap-1">
+          <a href="#overview" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted font-button text-button">
+            <i data-lucide="layout-dashboard" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="button">Overview</span>
+          </a>
+          <a href="#courses" aria-current="page" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm bg-dark-primary/15 border-l-2 border-dark-primary text-dark-accent-text font-button text-button">
+            <i data-lucide="book-open" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="button">Courses</span>
+          </a>
+          <a href="#students" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted font-button text-button">
+            <i data-lucide="users" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="button">Students</span>
+          </a>
+          <a href="#enrollments" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted font-button text-button">
+            <i data-lucide="clipboard-list" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="button">Enrollments</span>
+          </a>
+          <a href="#messages" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted font-button text-button">
+            <i data-lucide="mail" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="button">Messages</span>
+          </a>
+        </nav>
+        <div class="mt-auto pt-4 border-t border-dark-border-decorative">
+          <a href="#logout" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted font-button text-button">
+            <i data-lucide="log-out" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="button">Log Out</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+
+    <!-- 2. Topbar (64px high) -->
+    <header class="h-16 bg-light-background border-b border-light-border-decorative px-5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <button id="portal-drawer-open" type="button" aria-label="Open navigation menu" class="inline-flex items-center justify-center w-11 h-11 rounded border border-light-border-decorative bg-light-surface text-light-on-surface">
+          <i data-lucide="menu" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+        </button>
+        <span class="font-body text-h4 font-bold text-light-on-background">Add Course</span>
+      </div>
+
+      <span class="w-9 h-9 rounded-full bg-light-surface border border-light-border-control flex items-center justify-center font-small text-small font-semibold text-light-accent-text" aria-label="Dr. Arthur Pendelton (Fictional Admin)">AP</span>
+    </header>
+
+    <!-- Main Workspace (20px mobile padding) -->
+    <main id="add-course" class="flex-1 p-5 flex flex-col gap-6">
+
+      <!-- 3. Page Header -->
+      <section class="flex flex-col items-start gap-2">
+        <a href="#courses" class="inline-flex items-center gap-2 min-h-[44px] font-button text-button text-light-accent-text">
+          <i data-lucide="arrow-left" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+          <span data-design-text-token="button">Back to Course Management</span>
+        </a>
+        <h1 class="font-body text-h4 font-bold text-light-on-background">Create New Course</h1>
+      </section>
+
+      <form id="add-course-form" novalidate class="flex flex-col gap-6">
+
+        <!-- 4. Basic Course Information (One column on mobile) -->
+        <section aria-labelledby="basic-info-heading" class="bg-light-surface rounded-md border border-light-border-decorative p-5 flex flex-col gap-5">
+          <h2 id="basic-info-heading" class="font-body text-body font-semibold text-light-on-background">Basic Course Information</h2>
+
+          <div class="flex flex-col gap-2">
+            <label for="course-title" class="font-small text-small font-semibold text-light-on-background" data-design-text-token="button">Course Title</label>
+            <input id="course-title" name="title" type="text" required placeholder="e.g. Architectural Drawing" class="w-full h-12 px-4 rounded border border-light-border-control bg-light-background text-light-on-background placeholder:text-light-muted font-body text-body">
+            <p id="error-title" class="hidden font-small text-small text-light-error" data-design-text-token="small"></p>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label for="course-description" class="font-small text-small font-semibold text-light-on-background" data-design-text-token="button">Course Description</label>
+            <textarea id="course-description" name="description" required placeholder="Provide a concise academic overview." class="w-full min-h-[160px] p-4 rounded border border-light-border-control bg-light-background text-light-on-background placeholder:text-light-muted font-body text-body"></textarea>
+            <p id="error-description" class="hidden font-small text-small text-light-error" data-design-text-token="small"></p>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label for="course-category" class="font-small text-small font-semibold text-light-on-background" data-design-text-token="button">Category</label>
+            <select id="course-category" name="category" required class="w-full h-12 px-4 rounded border border-light-border-control bg-light-background text-light-on-background font-body text-body">
+              <option value>Select an approved category</option>
+              <option value="Architecture">Architecture</option>
+              <option value="Design Systems">Design Systems</option>
+              <option value="Philosophy">Philosophy</option>
+              <option value="Art History">Art History</option>
+              <option value="Literature">Literature</option>
+            </select>
+            <p id="error-category" class="hidden font-small text-small text-light-error" data-design-text-token="small"></p>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label for="course-instructor" class="font-small text-small font-semibold text-light-on-background" data-design-text-token="button">Instructor Name</label>
+            <input id="course-instructor" name="instructor" type="text" required placeholder="e.g. Dr. Elena Vance (Fictional)" class="w-full h-12 px-4 rounded border border-light-border-control bg-light-background text-light-on-background placeholder:text-light-muted font-body text-body">
+            <p id="error-instructor" class="hidden font-small text-small text-light-error" data-design-text-token="small"></p>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label for="course-duration" class="font-small text-small font-semibold text-light-on-background" data-design-text-token="button">Course Duration</label>
+            <input id="course-duration" name="duration" type="text" required placeholder="e.g. 8 Weeks" class="w-full h-12 px-4 rounded border border-light-border-control bg-light-background text-light-on-background placeholder:text-light-muted font-body text-body">
+            <p class="font-small text-small text-light-muted" data-design-text-token="small">Duration format pending finalization.</p>
+            <p id="error-duration" class="hidden font-small text-small text-light-error" data-design-text-token="small"></p>
+          </div>
+        </section>
+
+        <!-- 5. Course Thumbnail Section -->
+        <section aria-labelledby="thumbnail-heading" class="bg-light-surface rounded-md border border-light-border-decorative p-5 flex flex-col gap-4">
+          <h2 id="thumbnail-heading" class="font-body text-body font-semibold text-light-on-background">Course Thumbnail</h2>
+
+          <div class="flex flex-col gap-2">
+            <label for="course-thumbnail" class="font-small text-small font-semibold text-light-on-background" data-design-text-token="button">Approved Thumbnail Asset (AS-05 / AS-08)</label>
+            <select id="course-thumbnail" name="thumbnail" class="w-full h-12 px-4 rounded border border-light-border-control bg-light-background text-light-on-background font-body text-body">
+              <option value="../../images/course_architecture_light.jpg">Architectural Light &amp; Form (AS-05)</option>
+              <option value="../../images/course_typography_press.jpg">Typographic Press &amp; Grid (AS-05)</option>
+              <option value="../../images/course_philosophy_library.jpg">Philosophical Library (AS-05)</option>
+              <option value>None — Use Branded Placeholder (AS-08)</option>
+            </select>
+          </div>
+
+          <div class="w-full max-w-[320px] aspect-video rounded-sm border border-light-border-decorative overflow-hidden bg-light-background flex items-center justify-center">
+            <img id="thumbnail-preview-img" src="https://lh3.googleusercontent.com/aida/ALJJyrC4FrHQjPK67jwV_wrBvX8sACGnJ4EwiYEudqYnZsb7Lp1CYy8Hf8-CU9f1vH_RxMwwPf47SyRM-WkDLGiiU86VBjz0OeiTpm2ciR0ItFe6RFVnu8OxTlMvTvnmIiZyWdYtz7IG2C8Y5Hp-sO-PFPlhLQWWpTlK84qWYRWMyov-X0DlVP8IadgkhVzisW7cf0KaPkSYgh_w2VjJ4rIuiS7hsfo-iyWby4CacvOVIKvO50MzCMgO6Lm__034RuT8KSaV-g" alt="Selected course thumbnail preview" class="w-full h-full object-cover">
+            <div id="thumbnail-placeholder" class="hidden flex-col items-center justify-center gap-2 p-4 text-center">
+              <i data-lucide="book-open" class="w-6 h-6 text-light-accent-text" stroke-width="1.75" aria-hidden="true"></i>
+              <span class="font-eyebrow text-eyebrow uppercase text-light-muted" data-design-text-token="eyebrow">AS-08 BRANDED PLACEHOLDER</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Form Actions -->
+        <section class="flex flex-col gap-4">
+          <div id="form-validation-summary" class="hidden rounded-md border border-light-error/40 bg-light-surface p-4 items-start gap-3" role="alert">
+            <i data-lucide="alert-circle" class="w-5 h-5 text-light-error shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <p id="form-validation-detail" class="font-small text-small text-light-on-background" data-design-text-token="small"></p>
+          </div>
+
+          <div class="flex flex-col-reverse gap-3">
+            <a href="#courses" class="w-full inline-flex items-center justify-center min-h-[48px] px-6 rounded border border-light-border-control text-light-on-background font-button text-button">Cancel</a>
+            <button id="create-course-btn" type="submit" class="w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded bg-light-primary text-light-on-primary font-button text-button">
+              <i id="create-spinner" data-lucide="loader-2" class="hidden w-4 h-4 animate-spin" stroke-width="1.75" aria-hidden="true"></i>
+              <span id="create-btn-label" data-design-text-token="button">Create Course</span>
+            </button>
+          </div>
+        </section>
+
+      </form>
+
+      <!-- 7. Creation Feedback Area — Conditional -->
+      <section aria-labelledby="creation-feedback-heading" class="bg-light-surface rounded-md border border-light-border-decorative p-5 flex flex-col gap-4">
+        <h2 id="creation-feedback-heading" class="font-body text-body font-semibold text-light-on-background">Creation Feedback (Conditional States)</h2>
+        <div class="grid grid-cols-2 gap-2" role="group" aria-label="Creation state preview">
+          <button type="button" data-creation-state="idle" aria-pressed="true" class="min-h-[44px] px-3 rounded border border-light-accent-text bg-light-primary/10 text-light-accent-text font-button text-button">Ready</button>
+          <button type="button" data-creation-state="saving" aria-pressed="false" class="min-h-[44px] px-3 rounded border border-light-border-control text-light-muted font-button text-button">Saving</button>
+          <button type="button" data-creation-state="success" aria-pressed="false" class="min-h-[44px] px-3 rounded border border-light-border-control text-light-muted font-button text-button">Created</button>
+          <button type="button" data-creation-state="error" aria-pressed="false" class="min-h-[44px] px-3 rounded border border-light-border-control text-light-muted font-button text-button">Failed</button>
+        </div>
+
+        <div id="creation-status-box" class="hidden rounded border p-4 flex-col items-start gap-3" role="status">
+          <span id="creation-status-text" class="font-small text-small text-light-on-background" data-design-text-token="small"></span>
+          <a id="manage-materials-cta" href="#manage-materials" class="hidden w-full items-center justify-center min-h-[44px] px-5 rounded bg-light-primary text-light-on-primary font-button text-button">
+            <span data-design-text-token="button">Manage Learning Materials</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+
+    (function () {
+      var drawer = document.getElementById('portal-mobile-drawer');
+      var openBtn = document.getElementById('portal-drawer-open');
+      var closeBtn = document.getElementById('portal-drawer-close');
+      var backdrop = document.getElementById('portal-drawer-backdrop');
+
+      if (openBtn) openBtn.addEventListener('click', function () {
+        drawer.classList.remove('hidden');
+        if (closeBtn) closeBtn.focus();
+      });
+      function closeDrawer() {
+        drawer.classList.add('hidden');
+        if (openBtn) openBtn.focus();
+      }
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      if (backdrop) backdrop.addEventListener('click', closeDrawer);
+
+      var thumbSelect = document.getElementById('course-thumbnail');
+      var previewImg = document.getElementById('thumbnail-preview-img');
+      var placeholder = document.getElementById('thumbnail-placeholder');
+      if (thumbSelect) {
+        thumbSelect.addEventListener('change', function () {
+          var val = thumbSelect.value;
+          if (!val) {
+            previewImg.classList.add('hidden');
+            placeholder.classList.remove('hidden');
+            placeholder.classList.add('flex');
+          } else {
+            previewImg.src = val;
+            previewImg.classList.remove('hidden');
+            placeholder.classList.add('hidden');
+            placeholder.classList.remove('flex');
+          }
+        });
+      }
+
+      var stateBtns = document.querySelectorAll('[data-creation-state]');
+      var statusBox = document.getElementById('creation-status-box');
+      var statusText = document.getElementById('creation-status-text');
+      var materialsCta = document.getElementById('manage-materials-cta');
+      var createSpinner = document.getElementById('create-spinner');
+      var createBtnLabel = document.getElementById('create-btn-label');
+
+      function applyCreationState(mode) {
+        stateBtns.forEach(function (btn) {
+          var active = btn.getAttribute('data-creation-state') === mode;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.className = active
+            ? 'min-h-[44px] px-3 rounded border border-light-accent-text bg-light-primary/10 text-light-accent-text font-button text-button'
+            : 'min-h-[44px] px-3 rounded border border-light-border-control text-light-muted font-button text-button';
+        });
+
+        createSpinner.classList.add('hidden');
+        createBtnLabel.textContent = 'Create Course';
+        materialsCta.classList.add('hidden');
+        materialsCta.classList.remove('inline-flex');
+
+        if (mode === 'idle') {
+          statusBox.classList.add('hidden');
+          statusBox.classList.remove('flex');
+        } else if (mode === 'saving') {
+          createSpinner.classList.remove('hidden');
+          createBtnLabel.textContent = 'Creating Course…';
+          statusBox.className = 'flex rounded border border-light-border-decorative bg-light-background p-4 flex-col items-start gap-3';
+          statusText.textContent = 'Saving course record to institutional storage…';
+        } else if (mode === 'success') {
+          statusBox.className = 'flex rounded border border-light-success/40 bg-light-background p-4 flex-col items-start gap-3';
+          statusText.textContent = 'Course created and saved.';
+          materialsCta.classList.remove('hidden');
+          materialsCta.classList.add('inline-flex');
+        } else if (mode === 'error') {
+          statusBox.className = 'flex rounded border border-light-error/40 bg-light-background p-4 flex-col items-start gap-3';
+          statusText.textContent = 'Unable to create course. Inputs preserved.';
+        }
+      }
+
+      stateBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyCreationState(btn.getAttribute('data-creation-state'));
+        });
+      });
+
+      var form = document.getElementById('add-course-form');
+      var summary = document.getElementById('form-validation-summary');
+      var summaryDetail = document.getElementById('form-validation-detail');
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var missing = [];
+          var fields = [
+            { id: 'course-title', errId: 'error-title', label: 'Course Title' },
+            { id: 'course-description', errId: 'error-description', label: 'Course Description' },
+            { id: 'course-category', errId: 'error-category', label: 'Category' },
+            { id: 'course-instructor', errId: 'error-instructor', label: 'Instructor Name' },
+            { id: 'course-duration', errId: 'error-duration', label: 'Course Duration' }
+          ];
+          fields.forEach(function (f) {
+            var el = document.getElementById(f.id);
+            var errEl = document.getElementById(f.errId);
+            if (!el || !el.value.trim()) {
+              missing.push(f.label);
+              if (errEl) {
+                errEl.textContent = f.label + ' is required.';
+                errEl.classList.remove('hidden');
+              }
+            } else if (errEl) {
+              errEl.classList.add('hidden');
+            }
+          });
+          if (missing.length > 0) {
+            summaryDetail.textContent = 'Missing fields: ' + missing.join(', ') + '.';
+            summary.classList.remove('hidden');
+            summary.classList.add('flex');
+          } else {
+            summary.classList.add('hidden');
+            summary.classList.remove('flex');
+            applyCreationState('success');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

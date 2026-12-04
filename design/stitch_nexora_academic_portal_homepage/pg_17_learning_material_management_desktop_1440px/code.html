@@ -1,0 +1,550 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXORA — Administration | Learning Materials</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'muted-gold': '#BDA477',
+        'muted-gold-hover': '#D1B98C',
+        'antique-bronze': '#8C7354',
+        'soft-sand': '#DED5C6',
+        'graphite': '#292927',
+        'light-background': '#F4EFE6',
+        'light-surface': '#FFFCF7',
+        'light-surface-alt': '#DED5C6',
+        'light-on-background': '#191917',
+        'light-on-surface': '#191917',
+        'light-muted': '#625C52',
+        'light-border-decorative': '#DED5C6',
+        'light-border-control': '#857C6D',
+        'light-primary': '#191917',
+        'light-on-primary': '#F4EFE6',
+        'light-primary-hover': '#363630',
+        'light-accent-text': '#70552F',
+        'light-success': '#286348',
+        'light-warning': '#785009',
+        'light-error': '#A52F35',
+        'light-info': '#345C86',
+        'light-disabled-surface': '#E7E0D5',
+        'light-disabled-text': '#625C52',
+        'dark-background': '#191917',
+        'dark-surface': '#292927',
+        'dark-surface-alt': '#222220',
+        'dark-on-background': '#F4EFE6',
+        'dark-on-surface': '#F4EFE6',
+        'dark-muted': '#BDB8AE',
+        'dark-border-decorative': '#3C3C37',
+        'dark-border-control': '#85857D',
+        'dark-primary': '#BDA477',
+        'dark-on-primary': '#191917',
+        'dark-primary-hover': '#D1B98C',
+        'dark-accent-text': '#BDA477',
+        'dark-success': '#80C7A5',
+        'dark-warning': '#E7B965',
+        'dark-error': '#FF9B9B',
+        'dark-info': '#9EC3EA',
+        'dark-disabled-surface': '#363633',
+        'dark-disabled-text': '#BDB8AE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        '0': '0px',
+        '1': '4px',
+        '2': '8px',
+        '3': '12px',
+        '4': '16px',
+        '5': '20px',
+        '6': '24px',
+        '8': '32px',
+        '10': '40px',
+        '12': '48px',
+        '14': '56px',
+        '16': '64px',
+        '18': '72px',
+        '20': '80px',
+        '24': '96px',
+        '30': '120px',
+        '35': '140px',
+      },
+      fontFamily: {
+        'hero': ['"Cormorant Garamond"', 'sans-serif'],
+        'h1': ['"Cormorant Garamond"', 'sans-serif'],
+        'h2': ['"Cormorant Garamond"', 'sans-serif'],
+        'h3': ['"Cormorant Garamond"', 'sans-serif'],
+        'h4': ['"Cormorant Garamond"', 'sans-serif'],
+        'lead': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'small': ['"Manrope"', 'sans-serif'],
+        'eyebrow': ['"Manrope"', 'sans-serif'],
+        'button': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'hero': ['96px', { lineHeight: '96px', letterSpacing: '-1.92px', fontWeight: '500' }],
+        'hero-mobile': ['32px', { lineHeight: '35px', letterSpacing: '-0.64px', fontWeight: '500' }],
+        'h1': ['64px', { lineHeight: '69px', letterSpacing: '-1.28px', fontWeight: '600' }],
+        'h1-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.64px', fontWeight: '600' }],
+        'h2': ['48px', { lineHeight: '54px', letterSpacing: '-0.96px', fontWeight: '600' }],
+        'h2-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.64px', fontWeight: '600' }],
+        'h3': ['32px', { lineHeight: '38px', letterSpacing: '-0.32px', fontWeight: '600' }],
+        'h4': ['24px', { lineHeight: '31px', letterSpacing: '-0.24px', fontWeight: '600' }],
+        'lead': ['18px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '400' }],
+        'body': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'small': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'eyebrow': ['12px', { lineHeight: '18px', letterSpacing: '0.96px', fontWeight: '600' }],
+        'button': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'homepage-entrance': '1200ms',
+        'reveal': '600ms',
+        'page-transition': '300ms',
+        'hover': '250ms',
+        'button-press': '150ms',
+      },
+      transitionDelay: {
+        'homepage-entrance': '0ms',
+        'reveal': '0ms',
+        'page-transition': '0ms',
+        'hover': '0ms',
+        'button-press': '0ms',
+      },
+      transitionTimingFunction: {
+        'homepage-entrance': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'reveal': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'page-transition': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'button-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .nexora-wordmark {
+      letter-spacing: 0.16em;
+    }
+    .nexora-sidebar {
+      width: 248px;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased selection:bg-light-surface selection:text-light-on-background">
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Administrator Sidebar (SHELL-A: 248px desktop, #222220, Courses selected) -->
+    <aside class="hidden lg:flex flex-col nexora-sidebar shrink-0 bg-dark-background border-r border-dark-border-decorative p-4">
+      <a href="#overview" class="inline-flex items-center gap-3 px-3 min-h-[48px] mb-2 rounded focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-dark-accent-text" aria-label="NEXORA Administration">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M4 23V5L13.5 19.5V5M14.5 23V8.5L24 23V5" stroke="#F4EFE6" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"></path>
+          <line x1="4" y1="25.5" x2="24" y2="25.5" stroke="#BDA477" stroke-width="1.25"></line>
+        </svg>
+        <span class="font-button text-button nexora-wordmark uppercase text-dark-on-background" data-design-text-token="button">NEXORA</span>
+      </a>
+      <div class="px-3 mb-5">
+        <span class="font-eyebrow text-eyebrow uppercase text-dark-muted" data-design-text-token="eyebrow">ADMINISTRATION</span>
+      </div>
+
+      <nav aria-label="Administrator Portal Navigation" class="flex flex-col gap-1">
+        <a href="#overview" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted hover:text-dark-on-background hover:bg-dark-surface transition-colors duration-hover font-button text-button focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-dark-accent-text">
+          <i data-lucide="layout-dashboard" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          <span data-design-text-token="button">Overview</span>
+        </a>
+        <a href="#courses" aria-current="page" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm bg-dark-primary/15 border-l-2 border-dark-primary text-dark-accent-text font-button text-button focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-dark-accent-text">
+          <i data-lucide="book-open" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          <span data-design-text-token="button">Courses</span>
+        </a>
+        <a href="#students" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted hover:text-dark-on-background hover:bg-dark-surface transition-colors duration-hover font-button text-button focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-dark-accent-text">
+          <i data-lucide="users" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          <span data-design-text-token="button">Students</span>
+        </a>
+        <a href="#enrollments" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted hover:text-dark-on-background hover:bg-dark-surface transition-colors duration-hover font-button text-button focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-dark-accent-text">
+          <i data-lucide="clipboard-list" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          <span data-design-text-token="button">Enrollments</span>
+        </a>
+        <a href="#messages" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted hover:text-dark-on-background hover:bg-dark-surface transition-colors duration-hover font-button text-button focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-dark-accent-text">
+          <i data-lucide="mail" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          <span data-design-text-token="button">Messages</span>
+        </a>
+      </nav>
+
+      <div class="mt-auto pt-4 border-t border-dark-border-decorative">
+        <a href="#logout" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted hover:text-dark-on-background hover:bg-dark-surface transition-colors duration-hover font-button text-button focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-dark-accent-text">
+          <i data-lucide="log-out" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          <span data-design-text-token="button">Log Out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Mobile Navigation Drawer (below 1024px) -->
+    <div id="portal-mobile-drawer" class="hidden fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Administrator Navigation">
+      <div id="portal-drawer-backdrop" class="absolute inset-0 bg-dark-background/80"></div>
+      <aside class="relative nexora-sidebar min-h-[1024px] bg-dark-background border-r border-dark-border-decorative p-4 flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-button text-button nexora-wordmark uppercase text-dark-on-background" data-design-text-token="button">NEXORA</span>
+          <button id="portal-drawer-close" type="button" aria-label="Close navigation menu" class="w-11 h-11 inline-flex items-center justify-center rounded border border-dark-border-decorative text-dark-on-background">
+            <i data-lucide="x" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="mb-5">
+          <span class="font-eyebrow text-eyebrow uppercase text-dark-muted" data-design-text-token="eyebrow">ADMINISTRATION</span>
+        </div>
+        <nav aria-label="Mobile Administrator Navigation" class="flex flex-col gap-1">
+          <a href="#overview" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted font-button text-button">
+            <i data-lucide="layout-dashboard" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="button">Overview</span>
+          </a>
+          <a href="#courses" aria-current="page" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm bg-dark-primary/15 border-l-2 border-dark-primary text-dark-accent-text font-button text-button">
+            <i data-lucide="book-open" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="button">Courses</span>
+          </a>
+          <a href="#students" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted font-button text-button">
+            <i data-lucide="users" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="button">Students</span>
+          </a>
+          <a href="#enrollments" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted font-button text-button">
+            <i data-lucide="clipboard-list" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="button">Enrollments</span>
+          </a>
+          <a href="#messages" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted font-button text-button">
+            <i data-lucide="mail" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="button">Messages</span>
+          </a>
+        </nav>
+        <div class="mt-auto pt-4 border-t border-dark-border-decorative">
+          <a href="#logout" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted font-button text-button">
+            <i data-lucide="log-out" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="button">Log Out</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Right Main Shell (Topbar + Main Workspace) -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- 2. Topbar (64px high: Learning Materials title left, Administrator identity right) -->
+      <header class="h-16 bg-light-background border-b border-light-border-decorative px-5 md:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button id="portal-drawer-open" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded border border-light-border-decorative bg-light-surface text-light-on-surface">
+            <i data-lucide="menu" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+          </button>
+          <span class="font-body text-h4 font-bold text-light-on-background">Learning Materials</span>
+        </div>
+
+        <div class="inline-flex items-center gap-3 min-h-[44px] px-2">
+          <div class="hidden sm:flex flex-col items-end">
+            <span class="font-small text-small text-light-on-background font-semibold" data-design-text-token="button">Dr. Arthur Pendelton (Fictional Admin)</span>
+            <span class="font-eyebrow text-eyebrow uppercase text-light-muted" data-design-text-token="eyebrow">Institutional Administrator</span>
+          </div>
+          <span class="w-9 h-9 rounded-full bg-light-surface border border-light-border-control flex items-center justify-center font-small text-small font-semibold text-light-accent-text" aria-hidden="true">AP</span>
+        </div>
+      </header>
+
+      <!-- Main Workspace (#191917, 32px desktop padding) -->
+      <main id="learning-materials" class="flex-1 p-5 md:p-6 lg:p-8 flex flex-col gap-8">
+
+        <!-- 3. Page Header -->
+        <section class="flex flex-col items-start gap-2">
+          <a href="#courses" class="inline-flex items-center gap-2 min-h-[44px] font-button text-button text-light-accent-text hover:underline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+            <i data-lucide="arrow-left" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="button">Back to Course Management</span>
+          </a>
+          <h1 class="font-body text-h3 font-bold text-light-on-background">Manage Learning Materials</h1>
+          <p class="font-body text-lead text-light-muted" data-design-text-token="lead">Spatial Poetics</p>
+        </section>
+
+        <!-- 4. Existing Learning Materials (Full-width graphite panel, CARD-04 stable rows, no deletion control) -->
+        <section aria-labelledby="existing-materials-heading" class="bg-light-surface rounded-md border border-light-border-decorative p-6 flex flex-col gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 id="existing-materials-heading" class="font-body text-h4 font-bold text-light-on-background">Existing Learning Materials</h2>
+              <p class="font-small text-small text-light-muted" data-design-text-token="small">
+                PDF and text resources associated with this course. Individual material deletion awaits final retention rules.
+              </p>
+            </div>
+          </div>
+
+          <!-- Material Rows -->
+          <div id="materials-list" class="divide-y divide-dark-border-decorative border border-light-border-decorative rounded-md bg-light-background">
+            <!-- PDF Material Row -->
+            <div class="p-4 md:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-md border border-light-border-decorative bg-light-surface flex items-center justify-center shrink-0">
+                  <i data-lucide="file-text" class="w-5 h-5 text-light-accent-text" stroke-width="1.75" aria-hidden="true"></i>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <span class="font-eyebrow text-eyebrow uppercase text-light-accent-text" data-design-text-token="eyebrow">PDF DOCUMENT</span>
+                  <p class="font-body text-body font-semibold text-light-on-background">Spatial Poetics — Architectural Monograph (Fictional Material)</p>
+                  <p class="font-small text-small text-light-muted" data-design-text-token="small">File reference: spatial-poetics-monograph.pdf · Title subject to approval</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 shrink-0">
+                <a href="#view-pdf" class="inline-flex items-center justify-center min-h-[44px] px-4 rounded border border-light-border-control text-light-on-background hover:bg-light-surface font-button text-button focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+                  <span data-design-text-token="button">View Material</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Text Material Row -->
+            <div class="p-4 md:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-md border border-light-border-decorative bg-light-surface flex items-center justify-center shrink-0">
+                  <i data-lucide="align-left" class="w-5 h-5 text-light-accent-text" stroke-width="1.75" aria-hidden="true"></i>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <span class="font-eyebrow text-eyebrow uppercase text-light-accent-text" data-design-text-token="eyebrow">TEXT MATERIAL</span>
+                  <p class="font-body text-body font-semibold text-light-on-background">Seminar Reading Notes: Proportion &amp; Light (Fictional Material)</p>
+                  <p class="font-small text-small text-light-muted" data-design-text-token="small">Stored text reading · Title subject to approval</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 shrink-0">
+                <a href="#view-text" class="inline-flex items-center justify-center min-h-[44px] px-4 rounded border border-light-border-control text-light-on-background hover:bg-light-surface font-button text-button focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+                  <span data-design-text-token="button">View Material</span>
+                </a>
+                <a href="#text-material-section" class="inline-flex items-center justify-center min-h-[44px] px-4 rounded border border-light-accent-text text-light-accent-text hover:bg-light-primary/10 font-button text-button focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+                  <span data-design-text-token="button">Edit Text</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Empty Materials State -->
+          <div id="materials-empty-state" class="hidden p-8 rounded-md border border-light-border-decorative bg-light-background flex-col items-center text-center gap-2">
+            <i data-lucide="folder-open" class="w-6 h-6 text-light-accent-text" stroke-width="1.75" aria-hidden="true"></i>
+            <p class="font-body text-body font-semibold text-light-on-background">No learning materials attached</p>
+            <p class="font-small text-small text-light-muted max-w-md" data-design-text-token="small">Upload a PDF document or save a text learning material below to populate this course.</p>
+          </div>
+        </section>
+
+        <!-- 5. PDF Upload Section -->
+        <section aria-labelledby="pdf-upload-heading" class="bg-light-surface rounded-md border border-light-border-decorative p-6 flex flex-col gap-5">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-md border border-light-border-decorative bg-light-background flex items-center justify-center shrink-0">
+              <i data-lucide="upload" class="w-5 h-5 text-light-accent-text" stroke-width="1.75" aria-hidden="true"></i>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h2 id="pdf-upload-heading" class="font-body text-h4 font-bold text-light-on-background">Upload PDF Material</h2>
+              <p class="font-small text-small text-light-muted" data-design-text-token="small">
+                Accepted format: Valid PDF (.pdf). Non-PDF, empty, or corrupted files are rejected. Maximum file size: pending approval.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 rounded-md border border-light-border-control bg-light-background">
+            <div class="flex flex-col gap-1">
+              <label for="pdf-file-input" class="font-small text-small font-semibold text-light-on-background" data-design-text-token="button">Select PDF File</label>
+              <span id="pdf-selected-filename" class="font-small text-small text-light-muted" data-design-text-token="small">No file selected</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <label for="pdf-file-input" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded border border-light-border-control text-light-on-background hover:bg-light-surface cursor-pointer font-button text-button">
+                <span data-design-text-token="button">Choose PDF</span>
+              </label>
+              <input id="pdf-file-input" type="file" accept=".pdf,application/pdf" class="sr-only">
+              <button id="upload-pdf-btn" type="button" class="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover font-button text-button focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+                <span data-design-text-token="button">Upload PDF</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Upload Progress & Validation Feedback -->
+          <div id="pdf-feedback-box" class="hidden rounded border p-4 flex-col gap-3" role="status">
+            <div class="flex items-center justify-between gap-3">
+              <span id="pdf-feedback-text" class="font-small text-small text-light-on-background" data-design-text-token="small"></span>
+              <button id="pdf-retry-btn" type="button" class="hidden min-h-[44px] px-4 rounded bg-light-primary text-light-on-primary font-button text-button">Retry</button>
+            </div>
+            <div id="pdf-progress-track" class="hidden w-full h-2 rounded-full bg-light-surface-alt overflow-hidden" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100" aria-label="PDF upload progress">
+              <div class="h-full bg-muted-gold rounded-full w-2/3"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Text Material Section (Standard accessible multiline input min-h-[240px], no rich-text toolbar) -->
+        <section id="text-material-section" aria-labelledby="text-material-heading" class="bg-light-surface rounded-md border border-light-border-decorative p-6 flex flex-col gap-5">
+          <div class="flex flex-col gap-1">
+            <h2 id="text-material-heading" class="font-body text-h4 font-bold text-light-on-background">Text Learning Material</h2>
+            <p class="font-small text-small text-light-muted" data-design-text-token="small">
+              Author or update plain-text reading content associated with this course.
+            </p>
+          </div>
+
+          <form id="text-material-form" novalidate class="flex flex-col gap-5">
+            <div class="flex flex-col gap-2">
+              <label for="text-material-title" class="font-small text-small font-semibold text-light-on-background" data-design-text-token="button">Material Title (Subject to approval)</label>
+              <input id="text-material-title" type="text" value="Seminar Reading Notes: Proportion &amp; Light" class="w-full h-12 px-4 rounded border border-light-border-control bg-light-background text-light-on-background font-body text-body focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <label for="text-material-body" class="font-small text-small font-semibold text-light-on-background" data-design-text-token="button">Text Content</label>
+              <textarea id="text-material-body" required class="w-full min-h-[240px] p-4 rounded border border-light-border-control bg-light-background text-light-on-background font-body text-body focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">Architectural space reveals its proportion through the measured passage of light across stone, timber, and quiet threshold surfaces. In this seminar reading, examine how restraint in ornament directs attention to structural rhythm and silence.</textarea>
+              <p id="text-material-error" class="hidden font-small text-small text-light-error" data-design-text-token="small"></p>
+            </div>
+
+            <div id="text-feedback-box" class="hidden rounded border p-4 items-center justify-between gap-4" role="status">
+              <span id="text-feedback-text" class="font-small text-small text-light-on-background" data-design-text-token="small"></span>
+            </div>
+
+            <div class="flex justify-end">
+              <button type="submit" class="inline-flex items-center justify-center min-h-[48px] px-6 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover active:scale-[0.98] font-button text-button transition-colors duration-button-press focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+                <span data-design-text-token="button">Save Text Material</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- 7. Material Feedback Area — Conditional State Preview -->
+        <section aria-labelledby="material-feedback-heading" class="bg-light-surface rounded-md border border-light-border-decorative p-6 flex flex-col gap-4">
+          <div class="flex flex-col gap-1">
+            <h2 id="material-feedback-heading" class="font-body text-body font-semibold text-light-on-background">Material Feedback (Conditional States)</h2>
+            <p class="font-small text-small text-light-muted" data-design-text-token="small">
+              Preview empty materials, PDF upload progress, invalid PDF, interrupted upload, and text update failure states.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Material state preview">
+            <button type="button" data-mat-state="ready" aria-pressed="true" class="min-h-[44px] px-3 rounded border border-light-accent-text bg-light-primary/10 text-light-accent-text font-button text-button">Ready</button>
+            <button type="button" data-mat-state="empty" aria-pressed="false" class="min-h-[44px] px-3 rounded border border-light-border-control text-light-muted font-button text-button">No Materials</button>
+            <button type="button" data-mat-state="uploading" aria-pressed="false" class="min-h-[44px] px-3 rounded border border-light-border-control text-light-muted font-button text-button">Uploading</button>
+            <button type="button" data-mat-state="upload-success" aria-pressed="false" class="min-h-[44px] px-3 rounded border border-light-border-control text-light-muted font-button text-button">Upload Success</button>
+            <button type="button" data-mat-state="invalid-pdf" aria-pressed="false" class="min-h-[44px] px-3 rounded border border-light-border-control text-light-muted font-button text-button">Invalid PDF</button>
+            <button type="button" data-mat-state="interrupted" aria-pressed="false" class="min-h-[44px] px-3 rounded border border-light-border-control text-light-muted font-button text-button">Interrupted</button>
+            <button type="button" data-mat-state="text-error" aria-pressed="false" class="min-h-[44px] px-3 rounded border border-light-border-control text-light-muted font-button text-button">Text Failed</button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+
+    (function () {
+      var drawer = document.getElementById('portal-mobile-drawer');
+      var openBtn = document.getElementById('portal-drawer-open');
+      var closeBtn = document.getElementById('portal-drawer-close');
+      var backdrop = document.getElementById('portal-drawer-backdrop');
+
+      if (openBtn) openBtn.addEventListener('click', function () {
+        drawer.classList.remove('hidden');
+        if (closeBtn) closeBtn.focus();
+      });
+      function closeDrawer() {
+        drawer.classList.add('hidden');
+        if (openBtn) openBtn.focus();
+      }
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      if (backdrop) backdrop.addEventListener('click', closeDrawer);
+
+      var fileInput = document.getElementById('pdf-file-input');
+      var fileLabel = document.getElementById('pdf-selected-filename');
+      if (fileInput) {
+        fileInput.addEventListener('change', function () {
+          var f = fileInput.files && fileInput.files[0];
+          fileLabel.textContent = f ? f.name : 'No file selected';
+        });
+      }
+
+      var materialsList = document.getElementById('materials-list');
+      var materialsEmpty = document.getElementById('materials-empty-state');
+      var pdfBox = document.getElementById('pdf-feedback-box');
+      var pdfText = document.getElementById('pdf-feedback-text');
+      var pdfProgress = document.getElementById('pdf-progress-track');
+      var pdfRetry = document.getElementById('pdf-retry-btn');
+      var textBox = document.getElementById('text-feedback-box');
+      var textFeedback = document.getElementById('text-feedback-text');
+      var matBtns = document.querySelectorAll('[data-mat-state]');
+
+      function applyMatState(mode) {
+        matBtns.forEach(function (btn) {
+          var active = btn.getAttribute('data-mat-state') === mode;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.className = active
+            ? 'min-h-[44px] px-3 rounded border border-light-accent-text bg-light-primary/10 text-light-accent-text font-button text-button'
+            : 'min-h-[44px] px-3 rounded border border-light-border-control text-light-muted font-button text-button';
+        });
+
+        materialsList.classList.toggle('hidden', mode === 'empty');
+        if (mode === 'empty') {
+          materialsEmpty.classList.remove('hidden');
+          materialsEmpty.classList.add('flex');
+        } else {
+          materialsEmpty.classList.add('hidden');
+          materialsEmpty.classList.remove('flex');
+        }
+
+        pdfBox.classList.add('hidden');
+        pdfBox.classList.remove('flex');
+        pdfProgress.classList.add('hidden');
+        pdfRetry.classList.add('hidden');
+        textBox.classList.add('hidden');
+        textBox.classList.remove('flex');
+
+        if (mode === 'uploading') {
+          pdfBox.className = 'flex rounded border border-light-border-decorative bg-light-background p-4 flex-col gap-3';
+          pdfText.textContent = 'Uploading PDF material…';
+          pdfProgress.classList.remove('hidden');
+        } else if (mode === 'upload-success') {
+          pdfBox.className = 'flex rounded border border-light-success/40 bg-light-background p-4 flex-col gap-3';
+          pdfText.textContent = 'PDF material uploaded and validated.';
+        } else if (mode === 'invalid-pdf') {
+          pdfBox.className = 'flex rounded border border-light-error/40 bg-light-background p-4 flex-col gap-3';
+          pdfText.textContent = 'Invalid PDF file. Only valid, non-empty PDF documents are accepted.';
+        } else if (mode === 'interrupted') {
+          pdfBox.className = 'flex rounded border border-light-error/40 bg-light-background p-4 flex-col gap-3';
+          pdfText.textContent = 'Upload interrupted before completion. No incomplete reference was saved.';
+          pdfRetry.classList.remove('hidden');
+        } else if (mode === 'text-error') {
+          textBox.className = 'flex rounded border border-light-error/40 bg-light-background p-4 items-center justify-between gap-4';
+          textFeedback.textContent = 'Unable to save text material. Your edits have been preserved.';
+        }
+      }
+
+      matBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyMatState(btn.getAttribute('data-mat-state'));
+        });
+      });
+
+      if (pdfRetry) {
+        pdfRetry.addEventListener('click', function () {
+          applyMatState('uploading');
+        });
+      }
+
+      var textForm = document.getElementById('text-material-form');
+      var textBody = document.getElementById('text-material-body');
+      var textErr = document.getElementById('text-material-error');
+      if (textForm) {
+        textForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!textBody.value.trim()) {
+            textErr.textContent = 'Text content cannot be empty.';
+            textErr.classList.remove('hidden');
+            return;
+          }
+          textErr.classList.add('hidden');
+          textBox.className = 'flex rounded border border-light-success/40 bg-light-background p-4 items-center justify-between gap-4';
+          textFeedback.textContent = 'Text learning material saved.';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXORA — Administrator Portal | Administrator Access (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'muted-gold': '#BDA477',
+        'muted-gold-hover': '#D1B98C',
+        'antique-bronze': '#8C7354',
+        'soft-sand': '#DED5C6',
+        'graphite': '#292927',
+        'light-background': '#F4EFE6',
+        'light-surface': '#FFFCF7',
+        'light-surface-alt': '#DED5C6',
+        'light-on-background': '#191917',
+        'light-on-surface': '#191917',
+        'light-muted': '#625C52',
+        'light-border-decorative': '#DED5C6',
+        'light-border-control': '#857C6D',
+        'light-primary': '#191917',
+        'light-on-primary': '#F4EFE6',
+        'light-primary-hover': '#363630',
+        'light-accent-text': '#70552F',
+        'light-success': '#286348',
+        'light-warning': '#785009',
+        'light-error': '#A52F35',
+        'light-info': '#345C86',
+        'light-disabled-surface': '#E7E0D5',
+        'light-disabled-text': '#625C52',
+        'dark-background': '#191917',
+        'dark-surface': '#292927',
+        'dark-surface-alt': '#222220',
+        'dark-on-background': '#F4EFE6',
+        'dark-on-surface': '#F4EFE6',
+        'dark-muted': '#BDB8AE',
+        'dark-border-decorative': '#3C3C37',
+        'dark-border-control': '#85857D',
+        'dark-primary': '#BDA477',
+        'dark-on-primary': '#191917',
+        'dark-primary-hover': '#D1B98C',
+        'dark-accent-text': '#BDA477',
+        'dark-success': '#80C7A5',
+        'dark-warning': '#E7B965',
+        'dark-error': '#FF9B9B',
+        'dark-info': '#9EC3EA',
+        'dark-disabled-surface': '#363633',
+        'dark-disabled-text': '#BDB8AE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        '0': '0px',
+        '1': '4px',
+        '2': '8px',
+        '3': '12px',
+        '4': '16px',
+        '5': '20px',
+        '6': '24px',
+        '8': '32px',
+        '10': '40px',
+        '12': '48px',
+        '14': '56px',
+        '16': '64px',
+        '18': '72px',
+        '20': '80px',
+        '24': '96px',
+        '30': '120px',
+        '35': '140px',
+      },
+      fontFamily: {
+        'hero': ['"Cormorant Garamond"', 'sans-serif'],
+        'h1': ['"Cormorant Garamond"', 'sans-serif'],
+        'h2': ['"Cormorant Garamond"', 'sans-serif'],
+        'h3': ['"Cormorant Garamond"', 'sans-serif'],
+        'h4': ['"Cormorant Garamond"', 'sans-serif'],
+        'lead': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'small': ['"Manrope"', 'sans-serif'],
+        'eyebrow': ['"Manrope"', 'sans-serif'],
+        'button': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'hero': ['96px', { lineHeight: '96px', letterSpacing: '-1.92px', fontWeight: '500' }],
+        'hero-mobile': ['32px', { lineHeight: '35px', letterSpacing: '-0.64px', fontWeight: '500' }],
+        'h1': ['64px', { lineHeight: '69px', letterSpacing: '-1.28px', fontWeight: '600' }],
+        'h1-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.64px', fontWeight: '600' }],
+        'h2': ['48px', { lineHeight: '54px', letterSpacing: '-0.96px', fontWeight: '600' }],
+        'h2-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.64px', fontWeight: '600' }],
+        'h3': ['32px', { lineHeight: '38px', letterSpacing: '-0.32px', fontWeight: '600' }],
+        'h4': ['24px', { lineHeight: '31px', letterSpacing: '-0.24px', fontWeight: '600' }],
+        'lead': ['18px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '400' }],
+        'body': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'small': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'eyebrow': ['12px', { lineHeight: '18px', letterSpacing: '0.96px', fontWeight: '600' }],
+        'button': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'homepage-entrance': '1200ms',
+        'reveal': '600ms',
+        'page-transition': '300ms',
+        'hover': '250ms',
+        'button-press': '150ms',
+      },
+      transitionDelay: {
+        'homepage-entrance': '0ms',
+        'reveal': '0ms',
+        'page-transition': '0ms',
+        'hover': '0ms',
+        'button-press': '0ms',
+      },
+      transitionTimingFunction: {
+        'homepage-entrance': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'reveal': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'page-transition': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'button-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .nexora-wordmark {
+      letter-spacing: 0.16em;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased selection:bg-light-surface-alt selection:text-light-on-background">
+
+  <div class="min-h-[884px] flex flex-col bg-light-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Authentication Header (AUTH-02 Mobile: 64px, Warm Ivory) -->
+    <header class="h-16 bg-light-background border-b border-light-border-decorative">
+      <div class="h-full px-5 flex items-center justify-between gap-4">
+        <a href="#home" class="inline-flex items-center gap-3 min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text" aria-label="NEXORA Home">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M4 23V5L13.5 19.5V5M14.5 23V8.5L24 23V5" stroke="#191917" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"></path>
+            <line x1="4" y1="25.5" x2="24" y2="25.5" stroke="#BDA477" stroke-width="1.25"></line>
+          </svg>
+          <span class="font-button text-button nexora-wordmark uppercase text-light-on-background" data-design-text-token="button">NEXORA</span>
+        </a>
+
+        <a href="#home" class="inline-flex items-center gap-1.5 min-h-[44px] px-2 rounded font-button text-button text-light-muted hover:text-light-on-background focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+          <i data-lucide="arrow-left" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+          <span data-design-text-token="button">Back to Home</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- 2, 3 & 4. Centered Administrative Login Heading + Cream Login Panel -->
+    <main class="flex-1 px-5 py-10 flex items-center justify-center">
+      <div class="w-full max-w-[480px] flex flex-col gap-6">
+
+        <div class="text-center flex flex-col items-center gap-3">
+          <div class="inline-flex items-center gap-3 px-4 py-2 rounded border border-light-border-decorative bg-light-surface shadow-sm">
+            <svg width="20" height="20" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <path d="M4 23V5L13.5 19.5V5M14.5 23V8.5L24 23V5" stroke="#191917" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"></path>
+              <line x1="4" y1="25.5" x2="24" y2="25.5" stroke="#BDA477" stroke-width="1.25"></line>
+            </svg>
+            <i data-lucide="shield-check" class="w-5 h-5 text-light-accent-text" stroke-width="1.75" aria-hidden="true"></i>
+          </div>
+
+          <span class="font-eyebrow text-eyebrow uppercase text-light-accent-text" data-design-text-token="eyebrow">Administrator Portal</span>
+          <span class="w-10 h-px bg-muted-gold" aria-hidden="true"></span>
+          <h1 class="font-h2 text-h2-mobile text-light-on-background text-balance">Administrator Access</h1>
+          <p class="font-small text-small text-light-muted text-pretty" data-design-text-token="small">
+            Authorized institutional personnel only. Public registration is not available.
+          </p>
+        </div>
+
+        <form id="admin-login-form" novalidate class="bg-light-surface border border-light-border-decorative rounded-md p-5 shadow-sm flex flex-col gap-5">
+          <div class="flex flex-col gap-2">
+            <label for="admin-identifier" class="font-small text-small font-semibold text-light-on-surface" data-design-text-token="button">
+              Account Identifier
+            </label>
+            <input id="admin-identifier" name="identifier" type="text" autocomplete="username" required placeholder="Enter approved identifier" class="w-full min-h-[48px] px-4 rounded bg-light-background border border-light-border-control font-body text-body text-light-on-background placeholder:text-light-muted focus:border-light-accent-text focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+            <p id="admin-identifier-error" class="hidden font-small text-small text-light-error" data-design-text-token="small">
+              Please enter your approved administrator identifier.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label for="admin-password" class="font-small text-small font-semibold text-light-on-surface" data-design-text-token="button">
+              Password
+            </label>
+            <div class="relative">
+              <input id="admin-password" name="password" type="password" autocomplete="current-password" required placeholder="Enter password" class="w-full min-h-[48px] pl-4 pr-12 rounded bg-light-background border border-light-border-control font-body text-body text-light-on-background placeholder:text-light-muted focus:border-light-accent-text focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+              <button id="toggle-password-btn" type="button" aria-label="Show password" class="absolute right-1 top-1/2 -translate-y-1/2 w-11 h-11 inline-flex items-center justify-center rounded text-light-muted hover:text-light-on-background focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+                <i data-lucide="eye" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p id="admin-password-error" class="hidden font-small text-small text-light-error" data-design-text-token="small">
+              Please enter your password.
+            </p>
+          </div>
+
+          <button id="admin-submit-btn" type="submit" data-component-id="button-primary-light" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center min-h-[48px] px-6 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover active:scale-[0.98] transition-colors duration-button-press ease-button-press font-button text-button focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+            <span id="admin-btn-label" data-design-text-token="button">Access Dashboard</span>
+          </button>
+
+          <div id="admin-auth-feedback" role="status" aria-live="polite" class="hidden rounded-md border border-light-border-decorative bg-light-background p-4 items-start gap-3">
+            <i data-lucide="alert-circle" class="w-5 h-5 text-light-error shrink-0 mt-0.5" stroke-width="1.75" aria-hidden="true"></i>
+            <p id="admin-auth-feedback-text" class="font-small text-small text-light-on-background" data-design-text-token="small"></p>
+          </div>
+        </form>
+
+      </div>
+    </main>
+
+    <!-- 5. Minimal Footer -->
+    <footer class="bg-light-background border-t border-light-border-decorative py-6 text-center">
+      <p class="font-small text-small text-light-muted" data-design-text-token="small">© NEXORA</p>
+    </footer>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      const toggleBtn = document.getElementById('toggle-password-btn');
+      const passwordInput = document.getElementById('admin-password');
+      if (toggleBtn && passwordInput) {
+        toggleBtn.addEventListener('click', () => {
+          const isPassword = passwordInput.type === 'password';
+          passwordInput.type = isPassword ? 'text' : 'password';
+          toggleBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        });
+      }
+
+      const form = document.getElementById('admin-login-form');
+      const idInput = document.getElementById('admin-identifier');
+      const idError = document.getElementById('admin-identifier-error');
+      const passwordError = document.getElementById('admin-password-error');
+      const btnLabel = document.getElementById('admin-btn-label');
+      const feedbackBox = document.getElementById('admin-auth-feedback');
+      const feedbackText = document.getElementById('admin-auth-feedback-text');
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const idVal = (idInput.value || '').trim();
+          const passVal = passwordInput.value || '';
+
+          const idValid = idVal.length > 0;
+          const passValid = passVal.length > 0;
+
+          if (idError) idError.classList.toggle('hidden', idValid);
+          if (passwordError) passwordError.classList.toggle('hidden', passValid);
+
+          if (!idValid || !passValid) {
+            if (feedbackBox && feedbackText) {
+              feedbackBox.classList.remove('hidden');
+              feedbackBox.classList.add('flex');
+              feedbackText.textContent = 'Please enter your administrator account identifier and password.';
+            }
+            return;
+          }
+
+          if (btnLabel) btnLabel.textContent = 'Authenticating...';
+          setTimeout(() => {
+            if (btnLabel) btnLabel.textContent = 'Access Dashboard';
+            if (feedbackBox && feedbackText) {
+              feedbackBox.classList.remove('hidden');
+              feedbackBox.classList.add('flex');
+              feedbackText.textContent = 'Server-side administrator verification is required before granting portal access.';
+            }
+          }, 350);
+        });
+      }
+    });
+  </script>
+
+
+</body></html>

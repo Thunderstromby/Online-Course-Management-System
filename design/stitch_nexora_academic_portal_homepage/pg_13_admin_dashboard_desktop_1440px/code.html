@@ -1,0 +1,622 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXORA — Administration | Overview</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'muted-gold': '#BDA477',
+        'muted-gold-hover': '#D1B98C',
+        'antique-bronze': '#8C7354',
+        'soft-sand': '#DED5C6',
+        'graphite': '#292927',
+        'light-background': '#F4EFE6',
+        'light-surface': '#FFFCF7',
+        'light-surface-alt': '#DED5C6',
+        'light-on-background': '#191917',
+        'light-on-surface': '#191917',
+        'light-muted': '#625C52',
+        'light-border-decorative': '#DED5C6',
+        'light-border-control': '#857C6D',
+        'light-primary': '#191917',
+        'light-on-primary': '#F4EFE6',
+        'light-primary-hover': '#363630',
+        'light-accent-text': '#70552F',
+        'light-success': '#286348',
+        'light-warning': '#785009',
+        'light-error': '#A52F35',
+        'light-info': '#345C86',
+        'light-disabled-surface': '#E7E0D5',
+        'light-disabled-text': '#625C52',
+        'dark-background': '#191917',
+        'dark-surface': '#292927',
+        'dark-surface-alt': '#222220',
+        'dark-on-background': '#F4EFE6',
+        'dark-on-surface': '#F4EFE6',
+        'dark-muted': '#BDB8AE',
+        'dark-border-decorative': '#3C3C37',
+        'dark-border-control': '#85857D',
+        'dark-primary': '#BDA477',
+        'dark-on-primary': '#191917',
+        'dark-primary-hover': '#D1B98C',
+        'dark-accent-text': '#BDA477',
+        'dark-success': '#80C7A5',
+        'dark-warning': '#E7B965',
+        'dark-error': '#FF9B9B',
+        'dark-info': '#9EC3EA',
+        'dark-disabled-surface': '#363633',
+        'dark-disabled-text': '#BDB8AE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        '0': '0px',
+        '1': '4px',
+        '2': '8px',
+        '3': '12px',
+        '4': '16px',
+        '5': '20px',
+        '6': '24px',
+        '8': '32px',
+        '10': '40px',
+        '12': '48px',
+        '14': '56px',
+        '16': '64px',
+        '18': '72px',
+        '20': '80px',
+        '24': '96px',
+        '30': '120px',
+        '35': '140px',
+      },
+      fontFamily: {
+        'hero': ['"Cormorant Garamond"', 'sans-serif'],
+        'h1': ['"Cormorant Garamond"', 'sans-serif'],
+        'h2': ['"Cormorant Garamond"', 'sans-serif'],
+        'h3': ['"Cormorant Garamond"', 'sans-serif'],
+        'h4': ['"Cormorant Garamond"', 'sans-serif'],
+        'lead': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'small': ['"Manrope"', 'sans-serif'],
+        'eyebrow': ['"Manrope"', 'sans-serif'],
+        'button': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'hero': ['96px', { lineHeight: '96px', letterSpacing: '-1.92px', fontWeight: '500' }],
+        'hero-mobile': ['32px', { lineHeight: '35px', letterSpacing: '-0.64px', fontWeight: '500' }],
+        'h1': ['64px', { lineHeight: '69px', letterSpacing: '-1.28px', fontWeight: '600' }],
+        'h1-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.64px', fontWeight: '600' }],
+        'h2': ['48px', { lineHeight: '54px', letterSpacing: '-0.96px', fontWeight: '600' }],
+        'h2-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.64px', fontWeight: '600' }],
+        'h3': ['32px', { lineHeight: '38px', letterSpacing: '-0.32px', fontWeight: '600' }],
+        'h4': ['24px', { lineHeight: '31px', letterSpacing: '-0.24px', fontWeight: '600' }],
+        'lead': ['18px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '400' }],
+        'body': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'small': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'eyebrow': ['12px', { lineHeight: '18px', letterSpacing: '0.96px', fontWeight: '600' }],
+        'button': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'homepage-entrance': '1200ms',
+        'reveal': '600ms',
+        'page-transition': '300ms',
+        'hover': '250ms',
+        'button-press': '150ms',
+      },
+      transitionDelay: {
+        'homepage-entrance': '0ms',
+        'reveal': '0ms',
+        'page-transition': '0ms',
+        'hover': '0ms',
+        'button-press': '0ms',
+      },
+      transitionTimingFunction: {
+        'homepage-entrance': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'reveal': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'page-transition': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'button-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .nexora-wordmark {
+      letter-spacing: 0.16em;
+    }
+    .nexora-sidebar {
+      width: 248px;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased selection:bg-light-surface selection:text-light-on-background">
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Administrator Sidebar (SHELL-A: 248px desktop, #222220, Overview selected) -->
+    <aside class="hidden lg:flex flex-col nexora-sidebar shrink-0 bg-dark-background border-r border-dark-border-decorative p-4">
+      <!-- Sidebar Logo (Monogram + Wordmark) -->
+      <a href="#overview" class="inline-flex items-center gap-3 px-3 min-h-[48px] mb-2 rounded focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-dark-accent-text" aria-label="NEXORA Administration">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M4 23V5L13.5 19.5V5M14.5 23V8.5L24 23V5" stroke="#F4EFE6" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"></path>
+          <line x1="4" y1="25.5" x2="24" y2="25.5" stroke="#BDA477" stroke-width="1.25"></line>
+        </svg>
+        <span class="font-button text-button nexora-wordmark uppercase text-dark-on-background" data-design-text-token="button">NEXORA</span>
+      </a>
+      <div class="px-3 mb-5">
+        <span class="font-eyebrow text-eyebrow uppercase text-dark-muted" data-design-text-token="eyebrow">ADMINISTRATION</span>
+      </div>
+
+      <!-- Navigation Order (SHELL-A): Overview, Courses, Students, Enrollments, Messages -->
+      <nav aria-label="Administrator Portal Navigation" class="flex flex-col gap-1">
+        <a href="#overview" aria-current="page" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm bg-dark-primary/15 border-l-2 border-dark-primary text-dark-accent-text font-button text-button focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-dark-accent-text">
+          <i data-lucide="layout-dashboard" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          <span data-design-text-token="button">Overview</span>
+        </a>
+        <a href="#courses" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted hover:text-dark-on-background hover:bg-dark-surface transition-colors duration-hover font-button text-button focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-dark-accent-text">
+          <i data-lucide="book-open" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          <span data-design-text-token="button">Courses</span>
+        </a>
+        <a href="#students" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted hover:text-dark-on-background hover:bg-dark-surface transition-colors duration-hover font-button text-button focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-dark-accent-text">
+          <i data-lucide="users" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          <span data-design-text-token="button">Students</span>
+        </a>
+        <a href="#enrollments" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted hover:text-dark-on-background hover:bg-dark-surface transition-colors duration-hover font-button text-button focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-dark-accent-text">
+          <i data-lucide="clipboard-list" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          <span data-design-text-token="button">Enrollments</span>
+        </a>
+        <a href="#messages" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted hover:text-dark-on-background hover:bg-dark-surface transition-colors duration-hover font-button text-button focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-dark-accent-text">
+          <i data-lucide="mail" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          <span data-design-text-token="button">Messages</span>
+        </a>
+      </nav>
+
+      <!-- Log Out anchored at bottom -->
+      <div class="mt-auto pt-4 border-t border-dark-border-decorative">
+        <a href="#logout" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted hover:text-dark-on-background hover:bg-dark-surface transition-colors duration-hover font-button text-button focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-dark-accent-text">
+          <i data-lucide="log-out" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          <span data-design-text-token="button">Log Out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Mobile Navigation Drawer (below 1024px) -->
+    <div id="portal-mobile-drawer" class="hidden fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Administrator Navigation">
+      <div id="portal-drawer-backdrop" class="absolute inset-0 bg-dark-background/80"></div>
+      <aside class="relative nexora-sidebar min-h-[1024px] bg-dark-background border-r border-dark-border-decorative p-4 flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-button text-button nexora-wordmark uppercase text-dark-on-background" data-design-text-token="button">NEXORA</span>
+          <button id="portal-drawer-close" type="button" aria-label="Close navigation menu" class="w-11 h-11 inline-flex items-center justify-center rounded border border-dark-border-decorative text-dark-on-background focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-dark-accent-text">
+            <i data-lucide="x" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="mb-5">
+          <span class="font-eyebrow text-eyebrow uppercase text-dark-muted" data-design-text-token="eyebrow">ADMINISTRATION</span>
+        </div>
+        <nav aria-label="Mobile Administrator Navigation" class="flex flex-col gap-1">
+          <a href="#overview" aria-current="page" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm bg-dark-primary/15 border-l-2 border-dark-primary text-dark-accent-text font-button text-button">
+            <i data-lucide="layout-dashboard" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="button">Overview</span>
+          </a>
+          <a href="#courses" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted font-button text-button">
+            <i data-lucide="book-open" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="button">Courses</span>
+          </a>
+          <a href="#students" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted font-button text-button">
+            <i data-lucide="users" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="button">Students</span>
+          </a>
+          <a href="#enrollments" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted font-button text-button">
+            <i data-lucide="clipboard-list" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="button">Enrollments</span>
+          </a>
+          <a href="#messages" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted font-button text-button">
+            <i data-lucide="mail" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="button">Messages</span>
+          </a>
+        </nav>
+        <div class="mt-auto pt-4 border-t border-dark-border-decorative">
+          <a href="#logout" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted font-button text-button">
+            <i data-lucide="log-out" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="button">Log Out</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Right Main Shell (Topbar + Main Workspace) -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- 2. Topbar (64px high: Administration heading left, Administrator identity right) -->
+      <header class="h-16 bg-light-background border-b border-light-border-decorative px-5 md:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button id="portal-drawer-open" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded border border-light-border-decorative bg-light-surface text-light-on-surface focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+            <i data-lucide="menu" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+          </button>
+          <span class="font-body text-h4 font-bold text-light-on-background">Administration</span>
+        </div>
+
+        <div class="inline-flex items-center gap-3 min-h-[44px] px-2">
+          <div class="hidden sm:flex flex-col items-end">
+            <span class="font-small text-small text-light-on-background font-semibold" data-design-text-token="button">Dr. Arthur Pendelton (Fictional Admin)</span>
+            <span class="font-eyebrow text-eyebrow uppercase text-light-muted" data-design-text-token="eyebrow">Institutional Administrator</span>
+          </div>
+          <span class="w-9 h-9 rounded-full bg-light-surface border border-light-border-control flex items-center justify-center font-small text-small font-semibold text-light-accent-text" aria-hidden="true">AP</span>
+        </div>
+      </header>
+
+      <!-- Main Workspace (#191917, 32px desktop padding, 24px tablet, 20px mobile) -->
+      <main id="overview" class="flex-1 p-5 md:p-6 lg:p-8 flex flex-col gap-8">
+
+        <!-- 3. Dashboard Welcome Section (H1 Platform Overview, administrator greeting, subtle static geometric rules in right background) -->
+        <section class="relative overflow-hidden bg-light-surface rounded-lg border border-light-border-decorative p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-9 flex flex-col items-start gap-3">
+            <span class="font-eyebrow text-eyebrow uppercase text-light-accent-text" data-design-text-token="eyebrow">INSTITUTIONAL CONTROL</span>
+            <h1 class="font-body text-h3 font-bold text-light-on-background text-balance">Platform Overview</h1>
+            <p class="font-body text-body text-light-muted max-w-prose text-pretty" data-design-text-token="body">
+              Welcome, Dr. Arthur Pendelton (Fictional Administrator). Review persistent institutional counts and navigate directly to course, student, enrollment, and message management.
+            </p>
+          </div>
+
+          <!-- Subtle static architectural geometric rules (2D static artwork) -->
+          <div class="hidden lg:flex lg:col-span-3 justify-end items-center pointer-events-none" aria-hidden="true">
+            <div class="relative w-36 h-36 flex items-center justify-center">
+              <div class="absolute inset-0 rounded-full border border-light-border-decorative"></div>
+              <div class="absolute inset-4 rounded-full border border-light-accent-text/30"></div>
+              <div class="absolute inset-8 rounded-full border border-light-border-decorative"></div>
+              <div class="w-full h-px bg-dark-border-decorative"></div>
+              <div class="h-full w-px bg-dark-border-decorative absolute"></div>
+              <div class="w-2 h-2 rounded-full bg-light-primary"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Overview Statistics (CARD-03: 5 proposed metrics arranged 3 on first row, 2 on second row) -->
+        <section aria-labelledby="stats-heading" class="flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 id="stats-heading" class="font-body text-h4 font-bold text-light-on-background">Overview Statistics</h2>
+              <p class="font-small text-small text-light-muted" data-design-text-token="small">
+                Proposed metrics derived from persistent records — subject to final institutional approval.
+              </p>
+            </div>
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-light-surface border border-light-border-decorative font-eyebrow text-eyebrow uppercase text-light-accent-text" data-design-text-token="eyebrow">
+              Proposed · Pending Approval
+            </span>
+          </div>
+
+          <div id="stats-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6 items-stretch">
+
+            <!-- Metric 1: Total Courses (Row 1, Col 1) -->
+            <article data-stat-card data-target="12" data-label="Total Courses" class="lg:col-span-2 bg-light-surface rounded-md border border-light-border-decorative p-6 flex flex-col justify-between gap-4 h-full">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex flex-col gap-1">
+                  <span class="font-small text-small font-semibold text-light-muted" data-design-text-token="button">Total Courses</span>
+                  <span class="font-eyebrow text-eyebrow uppercase text-light-muted" data-design-text-token="eyebrow">Fictional Placeholder</span>
+                </div>
+                <div class="w-10 h-10 rounded-md border border-light-border-decorative bg-light-background flex items-center justify-center shrink-0">
+                  <i data-lucide="book-open" class="w-5 h-5 text-light-accent-text" stroke-width="1.75" aria-hidden="true"></i>
+                </div>
+              </div>
+              <div data-stat-display class="flex items-baseline justify-between gap-2">
+                <p data-stat-value class="font-body text-h3 font-bold text-light-on-background tabular-nums">12</p>
+                <span data-stat-status class="font-small text-small text-light-muted" data-design-text-token="small">Course records</span>
+              </div>
+              <div data-stat-skeleton class="hidden flex-col gap-2" aria-hidden="true">
+                <div class="h-8 w-20 rounded bg-light-disabled-surface animate-pulse"></div>
+                <div class="h-4 w-28 rounded bg-light-disabled-surface animate-pulse"></div>
+              </div>
+            </article>
+
+            <!-- Metric 2: Total Students (Row 1, Col 2) -->
+            <article data-stat-card data-target="148" data-label="Total Students" class="lg:col-span-2 bg-light-surface rounded-md border border-light-border-decorative p-6 flex flex-col justify-between gap-4 h-full">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex flex-col gap-1">
+                  <span class="font-small text-small font-semibold text-light-muted" data-design-text-token="button">Total Students</span>
+                  <span class="font-eyebrow text-eyebrow uppercase text-light-muted" data-design-text-token="eyebrow">Fictional Placeholder</span>
+                </div>
+                <div class="w-10 h-10 rounded-md border border-light-border-decorative bg-light-background flex items-center justify-center shrink-0">
+                  <i data-lucide="users" class="w-5 h-5 text-light-accent-text" stroke-width="1.75" aria-hidden="true"></i>
+                </div>
+              </div>
+              <div data-stat-display class="flex items-baseline justify-between gap-2">
+                <p data-stat-value class="font-body text-h3 font-bold text-light-on-background tabular-nums">148</p>
+                <span data-stat-status class="font-small text-small text-light-muted" data-design-text-token="small">Student accounts</span>
+              </div>
+              <div data-stat-skeleton class="hidden flex-col gap-2" aria-hidden="true">
+                <div class="h-8 w-20 rounded bg-light-disabled-surface animate-pulse"></div>
+                <div class="h-4 w-28 rounded bg-light-disabled-surface animate-pulse"></div>
+              </div>
+            </article>
+
+            <!-- Metric 3: Total Enrollments (Row 1, Col 3) -->
+            <article data-stat-card data-target="312" data-label="Total Enrollments" class="lg:col-span-2 bg-light-surface rounded-md border border-light-border-decorative p-6 flex flex-col justify-between gap-4 h-full">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex flex-col gap-1">
+                  <span class="font-small text-small font-semibold text-light-muted" data-design-text-token="button">Total Enrollments</span>
+                  <span class="font-eyebrow text-eyebrow uppercase text-light-muted" data-design-text-token="eyebrow">Fictional Placeholder</span>
+                </div>
+                <div class="w-10 h-10 rounded-md border border-light-border-decorative bg-light-background flex items-center justify-center shrink-0">
+                  <i data-lucide="clipboard-list" class="w-5 h-5 text-light-accent-text" stroke-width="1.75" aria-hidden="true"></i>
+                </div>
+              </div>
+              <div data-stat-display class="flex items-baseline justify-between gap-2">
+                <p data-stat-value class="font-body text-h3 font-bold text-light-on-background tabular-nums">312</p>
+                <span data-stat-status class="font-small text-small text-light-muted" data-design-text-token="small">Enrollment records</span>
+              </div>
+              <div data-stat-skeleton class="hidden flex-col gap-2" aria-hidden="true">
+                <div class="h-8 w-20 rounded bg-light-disabled-surface animate-pulse"></div>
+                <div class="h-4 w-28 rounded bg-light-disabled-surface animate-pulse"></div>
+              </div>
+            </article>
+
+            <!-- Metric 4: Active Students (Row 2, Col 1) -->
+            <article data-stat-card data-target="134" data-label="Active Students" class="lg:col-span-3 bg-light-surface rounded-md border border-light-border-decorative p-6 flex flex-col justify-between gap-4 h-full">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex flex-col gap-1">
+                  <span class="font-small text-small font-semibold text-light-muted" data-design-text-token="button">Active Students</span>
+                  <span class="font-eyebrow text-eyebrow uppercase text-light-muted" data-design-text-token="eyebrow">Fictional Placeholder</span>
+                </div>
+                <div class="w-10 h-10 rounded-md border border-light-border-decorative bg-light-background flex items-center justify-center shrink-0">
+                  <i data-lucide="user-check" class="w-5 h-5 text-light-accent-text" stroke-width="1.75" aria-hidden="true"></i>
+                </div>
+              </div>
+              <div data-stat-display class="flex items-baseline justify-between gap-2">
+                <p data-stat-value class="font-body text-h3 font-bold text-light-on-background tabular-nums">134</p>
+                <span data-stat-status class="font-small text-small text-light-muted" data-design-text-token="small">Non-deactivated accounts</span>
+              </div>
+              <div data-stat-skeleton class="hidden flex-col gap-2" aria-hidden="true">
+                <div class="h-8 w-20 rounded bg-light-disabled-surface animate-pulse"></div>
+                <div class="h-4 w-32 rounded bg-light-disabled-surface animate-pulse"></div>
+              </div>
+            </article>
+
+            <!-- Metric 5: Unread Messages (Row 2, Col 2) -->
+            <article data-stat-card data-target="7" data-label="Unread Messages" class="lg:col-span-3 bg-light-surface rounded-md border border-light-border-decorative p-6 flex flex-col justify-between gap-4 h-full">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex flex-col gap-1">
+                  <span class="font-small text-small font-semibold text-light-muted" data-design-text-token="button">Unread Messages</span>
+                  <span class="font-eyebrow text-eyebrow uppercase text-light-muted" data-design-text-token="eyebrow">Fictional Placeholder</span>
+                </div>
+                <div class="w-10 h-10 rounded-md border border-light-border-decorative bg-light-background flex items-center justify-center shrink-0">
+                  <i data-lucide="mail" class="w-5 h-5 text-light-accent-text" stroke-width="1.75" aria-hidden="true"></i>
+                </div>
+              </div>
+              <div data-stat-display class="flex items-baseline justify-between gap-2">
+                <p data-stat-value class="font-body text-h3 font-bold text-light-on-background tabular-nums">7</p>
+                <span data-stat-status class="font-small text-small text-light-muted" data-design-text-token="small">Stored inquiries unread</span>
+              </div>
+              <div data-stat-skeleton class="hidden flex-col gap-2" aria-hidden="true">
+                <div class="h-8 w-20 rounded bg-light-disabled-surface animate-pulse"></div>
+                <div class="h-4 w-32 rounded bg-light-disabled-surface animate-pulse"></div>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- 5. Quick Management Actions (CARD-05: Add Course filled gold; others graphite with gold outline icons) -->
+        <section aria-labelledby="quick-actions-heading" class="flex flex-col gap-4">
+          <h2 id="quick-actions-heading" class="font-body text-h4 font-bold text-light-on-background">Quick Management Actions</h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
+            <!-- Add Course: Only filled gold quick-action card -->
+            <a href="#add-course" class="min-h-[64px] rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-hover active:scale-[0.98] p-5 flex items-center justify-between gap-4 transition-colors duration-button-press focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+              <div class="flex items-center gap-3">
+                <i data-lucide="plus-circle" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+                <span class="font-button text-button" data-design-text-token="button">Add Course</span>
+              </div>
+              <i data-lucide="arrow-right" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            </a>
+
+            <!-- Manage Courses -->
+            <a href="#courses" class="min-h-[64px] rounded-md bg-light-surface border border-light-border-decorative hover:border-light-accent-text text-light-on-background p-5 flex items-center justify-between gap-4 transition-colors duration-hover focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+              <div class="flex items-center gap-3">
+                <i data-lucide="book-open" class="w-5 h-5 text-light-accent-text shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+                <span class="font-button text-button" data-design-text-token="button">Manage Courses</span>
+              </div>
+              <i data-lucide="arrow-right" class="w-5 h-5 text-light-muted shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            </a>
+
+            <!-- Manage Students -->
+            <a href="#students" class="min-h-[64px] rounded-md bg-light-surface border border-light-border-decorative hover:border-light-accent-text text-light-on-background p-5 flex items-center justify-between gap-4 transition-colors duration-hover focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+              <div class="flex items-center gap-3">
+                <i data-lucide="users" class="w-5 h-5 text-light-accent-text shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+                <span class="font-button text-button" data-design-text-token="button">Manage Students</span>
+              </div>
+              <i data-lucide="arrow-right" class="w-5 h-5 text-light-muted shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            </a>
+
+            <!-- View Enrollments -->
+            <a href="#enrollments" class="min-h-[64px] rounded-md bg-light-surface border border-light-border-decorative hover:border-light-accent-text text-light-on-background p-5 flex items-center justify-between gap-4 transition-colors duration-hover focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+              <div class="flex items-center gap-3">
+                <i data-lucide="clipboard-list" class="w-5 h-5 text-light-accent-text shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+                <span class="font-button text-button" data-design-text-token="button">View Enrollments</span>
+              </div>
+              <i data-lucide="arrow-right" class="w-5 h-5 text-light-muted shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            </a>
+
+            <!-- View Messages -->
+            <a href="#messages" class="min-h-[64px] rounded-md bg-light-surface border border-light-border-decorative hover:border-light-accent-text text-light-on-background p-5 flex items-center justify-between gap-4 transition-colors duration-hover focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+              <div class="flex items-center gap-3">
+                <i data-lucide="mail" class="w-5 h-5 text-light-accent-text shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+                <span class="font-button text-button" data-design-text-token="button">View Messages</span>
+              </div>
+              <i data-lucide="arrow-right" class="w-5 h-5 text-light-muted shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            </a>
+          </div>
+        </section>
+
+        <!-- 6. Statistics Feedback Area — Conditional (Loading, Unavailable, Valid zero-value, Retry) -->
+        <section aria-labelledby="feedback-heading" class="bg-light-surface rounded-md border border-light-border-decorative p-6 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <h2 id="feedback-heading" class="font-body text-body font-semibold text-light-on-background">Statistics Feedback (Conditional States)</h2>
+              <p class="font-small text-small text-light-muted" data-design-text-token="small">
+                Inspect how Overview Statistics respond to loading, valid zero-value records, and retrieval failures.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Statistics state preview">
+              <button type="button" data-state-btn="loaded" aria-pressed="true" class="min-h-[44px] px-4 rounded border border-light-accent-text bg-light-primary/10 text-light-accent-text font-button text-button focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+                Confirmed (Fictional)
+              </button>
+              <button type="button" data-state-btn="loading" aria-pressed="false" class="min-h-[44px] px-4 rounded border border-light-border-control text-light-muted hover:text-light-on-background font-button text-button focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+                Loading
+              </button>
+              <button type="button" data-state-btn="zero" aria-pressed="false" class="min-h-[44px] px-4 rounded border border-light-border-control text-light-muted hover:text-light-on-background font-button text-button focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+                Zero Values
+              </button>
+              <button type="button" data-state-btn="unavailable" aria-pressed="false" class="min-h-[44px] px-4 rounded border border-light-border-control text-light-muted hover:text-light-on-background font-button text-button focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+                Unavailable
+              </button>
+            </div>
+          </div>
+
+          <div id="stats-error-banner" class="hidden rounded border border-light-error/40 bg-light-background p-4 flex-wrap items-center justify-between gap-4" role="alert">
+            <div class="flex items-center gap-3">
+              <i data-lucide="alert-circle" class="w-5 h-5 text-light-error shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+              <span class="font-small text-small text-light-on-background" data-design-text-token="small">Unable to load overview statistics from persistent records. Unavailable values display an em dash.</span>
+            </div>
+            <button id="stats-retry-btn" type="button" class="min-h-[44px] px-5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover font-button text-button focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+              Retry
+            </button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+
+    (function () {
+      var drawer = document.getElementById('portal-mobile-drawer');
+      var openBtn = document.getElementById('portal-drawer-open');
+      var closeBtn = document.getElementById('portal-drawer-close');
+      var backdrop = document.getElementById('portal-drawer-backdrop');
+
+      function openDrawer() {
+        if (!drawer) return;
+        drawer.classList.remove('hidden');
+        if (closeBtn) closeBtn.focus();
+      }
+      function closeDrawer() {
+        if (!drawer) return;
+        drawer.classList.add('hidden');
+        if (openBtn) openBtn.focus();
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openDrawer);
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      if (backdrop) backdrop.addEventListener('click', closeDrawer);
+
+      var cards = document.querySelectorAll('[data-stat-card]');
+      var stateBtns = document.querySelectorAll('[data-state-btn]');
+      var errorBanner = document.getElementById('stats-error-banner');
+      var retryBtn = document.getElementById('stats-retry-btn');
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function animateCounter(el, target) {
+        if (reducedMotion || target === 0) {
+          el.textContent = String(target);
+          return;
+        }
+        var duration = 800;
+        var start = null;
+        function step(ts) {
+          if (!start) start = ts;
+          var progress = Math.min((ts - start) / duration, 1);
+          var eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = String(Math.round(target * eased));
+          if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      function applyState(mode) {
+        stateBtns.forEach(function (btn) {
+          var active = btn.getAttribute('data-state-btn') === mode;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          if (active) {
+            btn.className = 'min-h-[44px] px-4 rounded border border-light-accent-text bg-light-primary/10 text-light-accent-text font-button text-button focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text';
+          } else {
+            btn.className = 'min-h-[44px] px-4 rounded border border-light-border-control text-light-muted hover:text-light-on-background font-button text-button focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text';
+          }
+        });
+
+        if (errorBanner) {
+          if (mode === 'unavailable') {
+            errorBanner.classList.remove('hidden');
+            errorBanner.classList.add('flex');
+          } else {
+            errorBanner.classList.add('hidden');
+            errorBanner.classList.remove('flex');
+          }
+        }
+
+        cards.forEach(function (card) {
+          var display = card.querySelector('[data-stat-display]');
+          var skeleton = card.querySelector('[data-stat-skeleton]');
+          var valEl = card.querySelector('[data-stat-value]');
+          var statusEl = card.querySelector('[data-stat-status]');
+          var target = parseInt(card.getAttribute('data-target') || '0', 10);
+
+          if (mode === 'loading') {
+            if (display) display.classList.add('hidden');
+            if (skeleton) {
+              skeleton.classList.remove('hidden');
+              skeleton.classList.add('flex');
+            }
+          } else {
+            if (skeleton) {
+              skeleton.classList.add('hidden');
+              skeleton.classList.remove('flex');
+            }
+            if (display) display.classList.remove('hidden');
+
+            if (mode === 'unavailable') {
+              if (valEl) valEl.textContent = '—';
+              if (statusEl) statusEl.textContent = 'Unavailable';
+            } else if (mode === 'zero') {
+              if (valEl) valEl.textContent = '0';
+              if (statusEl) statusEl.textContent = 'No records yet';
+            } else {
+              if (valEl) animateCounter(valEl, target);
+              if (statusEl) statusEl.textContent = 'Confirmed placeholder';
+            }
+          }
+        });
+      }
+
+      stateBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyState(btn.getAttribute('data-state-btn'));
+        });
+      });
+
+      if (retryBtn) {
+        retryBtn.addEventListener('click', function () {
+          applyState('loaded');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

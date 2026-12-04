@@ -1,0 +1,684 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXORA — Administration | Contact Messages</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'muted-gold': '#BDA477',
+        'muted-gold-hover': '#D1B98C',
+        'antique-bronze': '#8C7354',
+        'soft-sand': '#DED5C6',
+        'graphite': '#292927',
+        'light-background': '#F4EFE6',
+        'light-surface': '#FFFCF7',
+        'light-surface-alt': '#DED5C6',
+        'light-on-background': '#191917',
+        'light-on-surface': '#191917',
+        'light-muted': '#625C52',
+        'light-border-decorative': '#DED5C6',
+        'light-border-control': '#857C6D',
+        'light-primary': '#191917',
+        'light-on-primary': '#F4EFE6',
+        'light-primary-hover': '#363630',
+        'light-accent-text': '#70552F',
+        'light-success': '#286348',
+        'light-warning': '#785009',
+        'light-error': '#A52F35',
+        'light-info': '#345C86',
+        'light-disabled-surface': '#E7E0D5',
+        'light-disabled-text': '#625C52',
+        'dark-background': '#191917',
+        'dark-surface': '#292927',
+        'dark-surface-alt': '#222220',
+        'dark-on-background': '#F4EFE6',
+        'dark-on-surface': '#F4EFE6',
+        'dark-muted': '#BDB8AE',
+        'dark-border-decorative': '#3C3C37',
+        'dark-border-control': '#85857D',
+        'dark-primary': '#BDA477',
+        'dark-on-primary': '#191917',
+        'dark-primary-hover': '#D1B98C',
+        'dark-accent-text': '#BDA477',
+        'dark-success': '#80C7A5',
+        'dark-warning': '#E7B965',
+        'dark-error': '#FF9B9B',
+        'dark-info': '#9EC3EA',
+        'dark-disabled-surface': '#363633',
+        'dark-disabled-text': '#BDB8AE',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        '0': '0px',
+        '1': '4px',
+        '2': '8px',
+        '3': '12px',
+        '4': '16px',
+        '5': '20px',
+        '6': '24px',
+        '8': '32px',
+        '10': '40px',
+        '12': '48px',
+        '14': '56px',
+        '16': '64px',
+        '18': '72px',
+        '20': '80px',
+        '24': '96px',
+        '30': '120px',
+        '35': '140px',
+      },
+      fontFamily: {
+        'hero': ['"Cormorant Garamond"', 'sans-serif'],
+        'h1': ['"Cormorant Garamond"', 'sans-serif'],
+        'h2': ['"Cormorant Garamond"', 'sans-serif'],
+        'h3': ['"Cormorant Garamond"', 'sans-serif'],
+        'h4': ['"Cormorant Garamond"', 'sans-serif'],
+        'lead': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'small': ['"Manrope"', 'sans-serif'],
+        'eyebrow': ['"Manrope"', 'sans-serif'],
+        'button': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'hero': ['96px', { lineHeight: '96px', letterSpacing: '-1.92px', fontWeight: '500' }],
+        'hero-mobile': ['32px', { lineHeight: '35px', letterSpacing: '-0.64px', fontWeight: '500' }],
+        'h1': ['64px', { lineHeight: '69px', letterSpacing: '-1.28px', fontWeight: '600' }],
+        'h1-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.64px', fontWeight: '600' }],
+        'h2': ['48px', { lineHeight: '54px', letterSpacing: '-0.96px', fontWeight: '600' }],
+        'h2-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.64px', fontWeight: '600' }],
+        'h3': ['32px', { lineHeight: '38px', letterSpacing: '-0.32px', fontWeight: '600' }],
+        'h4': ['24px', { lineHeight: '31px', letterSpacing: '-0.24px', fontWeight: '600' }],
+        'lead': ['18px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '400' }],
+        'body': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'small': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'eyebrow': ['12px', { lineHeight: '18px', letterSpacing: '0.96px', fontWeight: '600' }],
+        'button': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'homepage-entrance': '1200ms',
+        'reveal': '600ms',
+        'page-transition': '300ms',
+        'hover': '250ms',
+        'button-press': '150ms',
+      },
+      transitionDelay: {
+        'homepage-entrance': '0ms',
+        'reveal': '0ms',
+        'page-transition': '0ms',
+        'hover': '0ms',
+        'button-press': '0ms',
+      },
+      transitionTimingFunction: {
+        'homepage-entrance': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'reveal': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'page-transition': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'button-press': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .nexora-wordmark {
+      letter-spacing: 0.16em;
+    }
+    .nexora-sidebar {
+      width: 248px;
+    }
+    @keyframes modalEnter {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .modal-entrance {
+      animation: modalEnter 250ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .modal-entrance {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased selection:bg-light-surface selection:text-light-on-background">
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Administrator Sidebar (SHELL-A: 248px desktop, #222220, Messages selected) -->
+    <aside class="hidden lg:flex flex-col nexora-sidebar shrink-0 bg-dark-background border-r border-dark-border-decorative p-4">
+      <a href="#overview" class="inline-flex items-center gap-3 px-3 min-h-[48px] mb-2 rounded focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-dark-accent-text" aria-label="NEXORA Administration">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M4 23V5L13.5 19.5V5M14.5 23V8.5L24 23V5" stroke="#F4EFE6" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"></path>
+          <line x1="4" y1="25.5" x2="24" y2="25.5" stroke="#BDA477" stroke-width="1.25"></line>
+        </svg>
+        <span class="font-button text-button nexora-wordmark uppercase text-dark-on-background" data-design-text-token="button">NEXORA</span>
+      </a>
+      <div class="px-3 mb-5">
+        <span class="font-eyebrow text-eyebrow uppercase text-dark-muted" data-design-text-token="eyebrow">ADMINISTRATION</span>
+      </div>
+
+      <nav aria-label="Administrator Portal Navigation" class="flex flex-col gap-1">
+        <a href="#overview" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted hover:text-dark-on-background hover:bg-dark-surface transition-colors duration-hover font-button text-button focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-dark-accent-text">
+          <i data-lucide="layout-dashboard" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          <span data-design-text-token="button">Overview</span>
+        </a>
+        <a href="#courses" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted hover:text-dark-on-background hover:bg-dark-surface transition-colors duration-hover font-button text-button focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-dark-accent-text">
+          <i data-lucide="book-open" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          <span data-design-text-token="button">Courses</span>
+        </a>
+        <a href="#students" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted hover:text-dark-on-background hover:bg-dark-surface transition-colors duration-hover font-button text-button focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-dark-accent-text">
+          <i data-lucide="users" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          <span data-design-text-token="button">Students</span>
+        </a>
+        <a href="#enrollments" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted hover:text-dark-on-background hover:bg-dark-surface transition-colors duration-hover font-button text-button focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-dark-accent-text">
+          <i data-lucide="clipboard-list" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          <span data-design-text-token="button">Enrollments</span>
+        </a>
+        <a href="#messages" aria-current="page" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm bg-dark-primary/15 border-l-2 border-dark-primary text-dark-accent-text font-button text-button focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-dark-accent-text">
+          <i data-lucide="mail" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          <span data-design-text-token="button">Messages</span>
+        </a>
+      </nav>
+
+      <div class="mt-auto pt-4 border-t border-dark-border-decorative">
+        <a href="#logout" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted hover:text-dark-on-background hover:bg-dark-surface transition-colors duration-hover font-button text-button focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-dark-accent-text">
+          <i data-lucide="log-out" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+          <span data-design-text-token="button">Log Out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Mobile Navigation Drawer (below 1024px) -->
+    <div id="portal-mobile-drawer" class="hidden fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Administrator Navigation">
+      <div id="portal-drawer-backdrop" class="absolute inset-0 bg-dark-background/80"></div>
+      <aside class="relative nexora-sidebar min-h-[1024px] bg-dark-background border-r border-dark-border-decorative p-4 flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-button text-button nexora-wordmark uppercase text-dark-on-background" data-design-text-token="button">NEXORA</span>
+          <button id="portal-drawer-close" type="button" aria-label="Close navigation menu" class="w-11 h-11 inline-flex items-center justify-center rounded border border-dark-border-decorative text-dark-on-background focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-dark-accent-text">
+            <i data-lucide="x" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="mb-5">
+          <span class="font-eyebrow text-eyebrow uppercase text-dark-muted" data-design-text-token="eyebrow">ADMINISTRATION</span>
+        </div>
+        <nav aria-label="Mobile Administrator Navigation" class="flex flex-col gap-1">
+          <a href="#overview" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted font-button text-button">
+            <i data-lucide="layout-dashboard" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="button">Overview</span>
+          </a>
+          <a href="#courses" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted font-button text-button">
+            <i data-lucide="book-open" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="button">Courses</span>
+          </a>
+          <a href="#students" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted font-button text-button">
+            <i data-lucide="users" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="button">Students</span>
+          </a>
+          <a href="#enrollments" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted font-button text-button">
+            <i data-lucide="clipboard-list" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="button">Enrollments</span>
+          </a>
+          <a href="#messages" aria-current="page" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm bg-dark-primary/15 border-l-2 border-dark-primary text-dark-accent-text font-button text-button">
+            <i data-lucide="mail" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="button">Messages</span>
+          </a>
+        </nav>
+        <div class="mt-auto pt-4 border-t border-dark-border-decorative">
+          <a href="#logout" class="flex items-center gap-3 min-h-[48px] px-3 rounded-sm text-dark-muted font-button text-button">
+            <i data-lucide="log-out" class="w-5 h-5 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+            <span data-design-text-token="button">Log Out</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Right Main Shell (Topbar + Main Workspace) -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- 2. Topbar (64px high: Contact Messages title left, Administrator identity right) -->
+      <header class="h-16 bg-light-background border-b border-light-border-decorative px-5 md:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button id="portal-drawer-open" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded border border-light-border-decorative bg-light-surface text-light-on-surface focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+            <i data-lucide="menu" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+          </button>
+          <span class="font-body text-h4 font-bold text-light-on-background">Contact Messages</span>
+        </div>
+
+        <div class="inline-flex items-center gap-3 min-h-[44px] px-2">
+          <div class="hidden sm:flex flex-col items-end">
+            <span class="font-small text-small text-light-on-background font-semibold" data-design-text-token="button">Dr. Arthur Pendelton (Fictional Admin)</span>
+            <span class="font-eyebrow text-eyebrow uppercase text-light-muted" data-design-text-token="eyebrow">Institutional Administrator</span>
+          </div>
+          <span class="w-9 h-9 rounded-full bg-light-surface border border-light-border-control flex items-center justify-center font-small text-small font-semibold text-light-accent-text" aria-hidden="true">AP</span>
+        </div>
+      </header>
+
+      <!-- Main Workspace (#191917, 32px desktop padding) -->
+      <main id="messages" class="flex-1 p-5 md:p-6 lg:p-8 flex flex-col gap-6">
+
+        <!-- 3. Page Header (HERO-05: H1 Contact Messages + supporting text left, approved unread count right) -->
+        <section class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div class="flex flex-col gap-2">
+            <h1 class="font-body text-h3 font-bold text-light-on-background">Contact Messages</h1>
+            <p class="font-body text-body text-light-muted max-w-prose text-pretty" data-design-text-token="body">
+              Stored institutional inquiries submitted via the public contact form. Name, email, and subject fields reflect pending schema confirmation; all entries shown are fictional placeholders.
+            </p>
+          </div>
+
+          <div class="inline-flex items-center gap-2 self-start md:self-center px-3.5 py-2 rounded-md bg-light-surface border border-light-border-decorative shrink-0">
+            <i data-lucide="mail" class="w-4 h-4 text-light-accent-text" stroke-width="1.75" aria-hidden="true"></i>
+            <span id="unread-count-badge" class="font-small text-small font-semibold text-light-accent-text tabular-nums" data-design-text-token="button">2 Unread</span>
+            <span class="font-eyebrow text-eyebrow uppercase text-light-muted" data-design-text-token="eyebrow">· Subject to approval</span>
+          </div>
+        </section>
+
+        <!-- Conditional State Preview Controls -->
+        <section aria-label="Message Table State Controls" class="flex flex-wrap items-center gap-2">
+          <span class="font-eyebrow text-eyebrow uppercase text-light-muted mr-1" data-design-text-token="eyebrow">Inbox State:</span>
+          <button type="button" data-state-btn="loaded" class="min-h-[36px] px-3 rounded border border-light-primary bg-light-primary text-light-on-primary font-small text-small font-semibold focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text" data-design-text-token="button">Loaded</button>
+          <button type="button" data-state-btn="loading" class="min-h-[36px] px-3 rounded border border-light-border-control bg-light-surface text-light-muted hover:text-light-on-background font-small text-small font-semibold focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text" data-design-text-token="button">Loading</button>
+          <button type="button" data-state-btn="empty" class="min-h-[36px] px-3 rounded border border-light-border-control bg-light-surface text-light-muted hover:text-light-on-background font-small text-small font-semibold focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text" data-design-text-token="button">No Messages</button>
+          <button type="button" data-state-btn="no-unread" class="min-h-[36px] px-3 rounded border border-light-border-control bg-light-surface text-light-muted hover:text-light-on-background font-small text-small font-semibold focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text" data-design-text-token="button">No Unread</button>
+          <button type="button" data-state-btn="error" class="min-h-[36px] px-3 rounded border border-light-border-control bg-light-surface text-light-muted hover:text-light-on-background font-small text-small font-semibold focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text" data-design-text-token="button">Failed Retrieval</button>
+        </section>
+
+        <!-- 4. Messages Table (TABLE-01: Sender, Subject, Preview, Read Status, View Message) -->
+        <section aria-label="Contact Messages Table" class="bg-light-surface rounded-md border border-light-border-decorative overflow-hidden">
+          <div class="overflow-x-auto" role="region" aria-label="Scrollable Contact Messages Table" tabindex="0">
+            <table class="w-full text-left border-collapse min-w-[960px]">
+              <thead>
+                <tr class="h-12 bg-light-surface-alt border-b border-light-border-decorative">
+                  <th scope="col" class="px-4 py-3 font-small text-small font-semibold text-light-muted" data-design-text-token="button">Sender (Pending)</th>
+                  <th scope="col" class="px-4 py-3 font-small text-small font-semibold text-light-muted" data-design-text-token="button">Subject (Pending)</th>
+                  <th scope="col" class="px-4 py-3 font-small text-small font-semibold text-light-muted" data-design-text-token="button">Message Preview</th>
+                  <th scope="col" class="px-4 py-3 font-small text-small font-semibold text-light-muted" data-design-text-token="button">Read Status</th>
+                  <th scope="col" class="px-4 py-3 font-small text-small font-semibold text-light-muted text-right min-w-[144px]" data-design-text-token="button">Actions</th>
+                </tr>
+              </thead>
+
+              <!-- Loaded Rows -->
+              <tbody id="tbody-loaded" class="divide-y divide-dark-border-decorative">
+                <tr data-msg-id="msg-1" data-status="unread" class="min-h-[56px] bg-light-surface hover:bg-light-surface-alt/60 transition-colors duration-hover">
+                  <td class="px-4 py-3 align-middle">
+                    <div class="flex flex-col">
+                      <span class="font-small text-small font-semibold text-light-on-background" data-design-text-token="button">Prof. Miriam Sterling (Fictional)</span>
+                      <span class="font-small text-small text-light-muted" data-design-text-token="small">m.sterling@archive-fictional.org</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3 align-middle">
+                    <span data-subject-cell class="font-small text-small font-semibold text-light-on-background" data-design-text-token="button">Architectural Archive Seminar Inquiry</span>
+                  </td>
+                  <td class="px-4 py-3 align-middle font-small text-small text-light-muted max-w-[260px]" data-design-text-token="small">
+                    Could you confirm whether the Autumn Spatial Poetics reading list includes…
+                  </td>
+                  <td class="px-4 py-3 align-middle" data-status-cell>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-primary/15 border border-light-primary/40 text-light-accent-text font-eyebrow text-eyebrow uppercase" data-design-text-token="eyebrow">
+                      <i data-lucide="mail" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i>
+                      Unread
+                    </span>
+                  </td>
+                  <td class="px-4 py-3 align-middle text-right min-w-[144px]">
+                    <button type="button" data-view-msg="msg-1" class="inline-flex items-center min-h-[44px] px-2 font-button text-button text-light-accent-text hover:underline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text" data-design-text-token="button">
+                      View Message
+                    </button>
+                  </td>
+                </tr>
+
+                <tr data-msg-id="msg-2" data-status="unread" class="min-h-[56px] bg-light-surface hover:bg-light-surface-alt/60 transition-colors duration-hover">
+                  <td class="px-4 py-3 align-middle">
+                    <div class="flex flex-col">
+                      <span class="font-small text-small font-semibold text-light-on-background" data-design-text-token="button">Henrik Lindqvist (Fictional)</span>
+                      <span class="font-small text-small text-light-muted" data-design-text-token="small">h.lindqvist@nordicpress-fictional.se</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3 align-middle">
+                    <span data-subject-cell class="font-small text-small font-semibold text-light-on-background" data-design-text-token="button">Institutional Library Access Question</span>
+                  </td>
+                  <td class="px-4 py-3 align-middle font-small text-small text-light-muted max-w-[260px]" data-design-text-token="small">
+                    Our faculty fellows would like to review the syllabus structure for…
+                  </td>
+                  <td class="px-4 py-3 align-middle" data-status-cell>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-primary/15 border border-light-primary/40 text-light-accent-text font-eyebrow text-eyebrow uppercase" data-design-text-token="eyebrow">
+                      <i data-lucide="mail" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i>
+                      Unread
+                    </span>
+                  </td>
+                  <td class="px-4 py-3 align-middle text-right min-w-[144px]">
+                    <button type="button" data-view-msg="msg-2" class="inline-flex items-center min-h-[44px] px-2 font-button text-button text-light-accent-text hover:underline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text" data-design-text-token="button">
+                      View Message
+                    </button>
+                  </td>
+                </tr>
+
+                <tr data-msg-id="msg-3" data-status="read" class="min-h-[56px] bg-light-surface hover:bg-light-surface-alt/60 transition-colors duration-hover">
+                  <td class="px-4 py-3 align-middle">
+                    <div class="flex flex-col">
+                      <span class="font-small text-small text-light-on-background" data-design-text-token="small">Nadia Al-Mansoor (Fictional)</span>
+                      <span class="font-small text-small text-light-muted" data-design-text-token="small">nadia.almansoor@fictional-academy.edu</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3 align-middle">
+                    <span data-subject-cell class="font-small text-small text-light-on-background" data-design-text-token="small">Enrollment Eligibility &amp; Term Dates</span>
+                  </td>
+                  <td class="px-4 py-3 align-middle font-small text-small text-light-muted max-w-[260px]" data-design-text-token="small">
+                    Thank you for publishing the Foundations of Critical Inquiry schedule…
+                  </td>
+                  <td class="px-4 py-3 align-middle" data-status-cell>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-alt border border-light-border-decorative text-light-muted font-eyebrow text-eyebrow uppercase" data-design-text-token="eyebrow">
+                      <i data-lucide="mail-open" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i>
+                      Read
+                    </span>
+                  </td>
+                  <td class="px-4 py-3 align-middle text-right min-w-[144px]">
+                    <button type="button" data-view-msg="msg-3" class="inline-flex items-center min-h-[44px] px-2 font-button text-button text-light-accent-text hover:underline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text" data-design-text-token="button">
+                      View Message
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+
+              <!-- Loading Skeleton Rows -->
+              <tbody id="tbody-loading" class="hidden divide-y divide-dark-border-decorative" aria-busy="true" aria-label="Loading contact messages">
+                <tr class="min-h-[56px] bg-light-surface">
+                  <td class="px-4 py-3">
+                    <div class="flex flex-col gap-1.5">
+                      <span class="h-3.5 w-40 rounded-sm bg-light-disabled-surface"></span>
+                      <span class="h-3 w-48 rounded-sm bg-light-disabled-surface"></span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3"><span class="inline-block h-3.5 w-44 rounded-sm bg-light-disabled-surface"></span></td>
+                  <td class="px-4 py-3"><span class="inline-block h-3.5 w-52 rounded-sm bg-light-disabled-surface"></span></td>
+                  <td class="px-4 py-3"><span class="inline-block h-6 w-20 rounded-full bg-light-disabled-surface"></span></td>
+                  <td class="px-4 py-3 text-right"><span class="inline-block h-4 w-24 rounded-sm bg-light-disabled-surface"></span></td>
+                </tr>
+                <tr class="min-h-[56px] bg-light-surface">
+                  <td class="px-4 py-3">
+                    <div class="flex flex-col gap-1.5">
+                      <span class="h-3.5 w-36 rounded-sm bg-light-disabled-surface"></span>
+                      <span class="h-3 w-44 rounded-sm bg-light-disabled-surface"></span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3"><span class="inline-block h-3.5 w-40 rounded-sm bg-light-disabled-surface"></span></td>
+                  <td class="px-4 py-3"><span class="inline-block h-3.5 w-48 rounded-sm bg-light-disabled-surface"></span></td>
+                  <td class="px-4 py-3"><span class="inline-block h-6 w-20 rounded-full bg-light-disabled-surface"></span></td>
+                  <td class="px-4 py-3 text-right"><span class="inline-block h-4 w-24 rounded-sm bg-light-disabled-surface"></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 5. Message Feedback Area (Conditional) -->
+          <div id="feedback-empty" class="hidden p-10 text-center flex flex-col items-center gap-3 border-t border-light-border-decorative">
+            <span class="w-11 h-11 rounded-full bg-light-surface-alt border border-light-border-decorative inline-flex items-center justify-center text-light-muted" aria-hidden="true">
+              <i data-lucide="mail" class="w-5 h-5" stroke-width="1.75"></i>
+            </span>
+            <h2 class="font-body text-h4 font-bold text-light-on-background">No Contact Messages</h2>
+            <p class="font-small text-small text-light-muted max-w-prose text-pretty" data-design-text-token="small">
+              There are currently no stored inquiries in the institutional inbox.
+            </p>
+          </div>
+
+          <div id="feedback-no-unread" class="hidden p-10 text-center flex flex-col items-center gap-3 border-t border-light-border-decorative">
+            <span class="w-11 h-11 rounded-full bg-light-surface-alt border border-light-border-decorative inline-flex items-center justify-center text-light-accent-text" aria-hidden="true">
+              <i data-lucide="mail-open" class="w-5 h-5" stroke-width="1.75"></i>
+            </span>
+            <h2 class="font-body text-h4 font-bold text-light-on-background">No Unread Messages</h2>
+            <p class="font-small text-small text-light-muted max-w-prose text-pretty" data-design-text-token="small">
+              All stored contact messages have been reviewed and marked as read.
+            </p>
+          </div>
+
+          <div id="feedback-error" class="hidden p-10 text-center flex flex-col items-center gap-3 border-t border-light-border-decorative" role="alert">
+            <span class="w-11 h-11 rounded-full bg-light-error/10 border border-light-error/30 inline-flex items-center justify-center text-light-error" aria-hidden="true">
+              <i data-lucide="alert-circle" class="w-5 h-5" stroke-width="1.75"></i>
+            </span>
+            <h2 class="font-body text-h4 font-bold text-light-on-background">Unable to Retrieve Contact Messages</h2>
+            <p class="font-small text-small text-light-muted max-w-prose text-pretty" data-design-text-token="small">
+              The contact message repository could not be loaded. Check your connection and try again.
+            </p>
+            <button id="retry-fetch-btn" type="button" class="mt-1 min-h-[44px] px-5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover font-button text-button transition-colors duration-hover focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text" data-design-text-token="button">
+              Retry
+            </button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- 6. Message Details Modal (MODAL-01 wide variant, 640px) -->
+  <div id="message-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-msg-title">
+    <div id="modal-scrim" class="absolute inset-0 bg-light-primary/60"></div>
+    <div class="relative w-full max-w-[640px] max-h-[921px] overflow-y-auto bg-light-surface rounded-md border border-light-border-decorative p-6 flex flex-col gap-5 modal-entrance" data-stitch-vh="max-h-[921px]===max-h-[90dvh]">
+      <div class="flex items-start justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <span class="font-eyebrow text-eyebrow uppercase text-light-muted" data-design-text-token="eyebrow">Stored Contact Message</span>
+          <h2 id="modal-msg-title" class="font-body text-h4 font-bold text-light-on-background">Architectural Archive Seminar Inquiry</h2>
+        </div>
+        <button id="modal-close-x" type="button" aria-label="Close message details" class="w-11 h-11 inline-flex items-center justify-center rounded border border-light-border-control text-light-muted hover:text-light-on-background shrink-0 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text">
+          <i data-lucide="x" class="w-5 h-5" stroke-width="1.75" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="p-4 rounded bg-light-surface-alt border border-light-border-decorative flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-col gap-0.5">
+          <span id="modal-sender-name" class="font-small text-small font-semibold text-light-on-background" data-design-text-token="button">Prof. Miriam Sterling (Fictional)</span>
+          <span id="modal-sender-email" class="font-small text-small text-light-muted" data-design-text-token="small">m.sterling@archive-fictional.org</span>
+        </div>
+        <span id="modal-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-primary/15 border border-light-primary/40 text-light-accent-text font-eyebrow text-eyebrow uppercase" data-design-text-token="eyebrow">
+          <i data-lucide="mail" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i>
+          Unread
+        </span>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <span class="font-eyebrow text-eyebrow uppercase text-light-muted" data-design-text-token="eyebrow">Complete Message</span>
+        <p id="modal-msg-body" class="font-body text-body text-light-on-background max-w-prose text-pretty" data-design-text-token="body">
+          Could you confirm whether the Autumn Spatial Poetics reading list includes the revised monograph on brutalist civic libraries? Several visiting fellows are preparing their seminar dossiers and would appreciate confirmation before registration closes.
+        </p>
+      </div>
+
+      <!-- Conditional Read-Status Update Feedback -->
+      <div id="modal-feedback" class="hidden p-3 rounded border border-light-success/30 bg-light-success/10 text-light-success font-small text-small flex items-center gap-2" role="status">
+        <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i>
+        <span data-design-text-token="small">Message marked as read.</span>
+      </div>
+
+      <div class="pt-2 border-t border-light-border-decorative flex flex-wrap items-center justify-end gap-3">
+        <button id="modal-close-btn" type="button" class="min-h-[44px] px-5 rounded border border-light-border-control bg-light-surface text-light-on-background hover:bg-light-surface-alt font-button text-button transition-colors duration-hover focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text" data-design-text-token="button">
+          Close
+        </button>
+        <button id="modal-mark-read-btn" type="button" class="min-h-[44px] px-5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover font-button text-button transition-colors duration-hover focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text" data-design-text-token="button">
+          Mark as Read
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
+
+    const drawer = document.getElementById('portal-mobile-drawer');
+    const openBtn = document.getElementById('portal-drawer-open');
+    const closeBtn = document.getElementById('portal-drawer-close');
+    const backdrop = document.getElementById('portal-drawer-backdrop');
+
+    function toggleDrawer(show) {
+      if (!drawer) return;
+      drawer.classList.toggle('hidden', !show);
+    }
+
+    if (openBtn) openBtn.addEventListener('click', () => toggleDrawer(true));
+    if (closeBtn) closeBtn.addEventListener('click', () => toggleDrawer(false));
+    if (backdrop) backdrop.addEventListener('click', () => toggleDrawer(false));
+
+    // Message store (fictional placeholders)
+    const messages = {
+      'msg-1': {
+        sender: 'Prof. Miriam Sterling (Fictional)',
+        email: 'm.sterling@archive-fictional.org',
+        subject: 'Architectural Archive Seminar Inquiry',
+        body: 'Could you confirm whether the Autumn Spatial Poetics reading list includes the revised monograph on brutalist civic libraries? Several visiting fellows are preparing their seminar dossiers and would appreciate confirmation before registration closes.',
+        status: 'unread'
+      },
+      'msg-2': {
+        sender: 'Henrik Lindqvist (Fictional)',
+        email: 'h.lindqvist@nordicpress-fictional.se',
+        subject: 'Institutional Library Access Question',
+        body: 'Our faculty fellows would like to review the syllabus structure for Typographic Systems & Editorial Grids prior to our winter symposium. Please let us know if guest reading access is available.',
+        status: 'unread'
+      },
+      'msg-3': {
+        sender: 'Nadia Al-Mansoor (Fictional)',
+        email: 'nadia.almansoor@fictional-academy.edu',
+        subject: 'Enrollment Eligibility & Term Dates',
+        body: 'Thank you for publishing the Foundations of Critical Inquiry schedule. I have shared the enrollment dates with our incoming cohort.',
+        status: 'read'
+      }
+    };
+
+    let activeMsgId = null;
+    const modal = document.getElementById('message-modal');
+    const modalTitle = document.getElementById('modal-msg-title');
+    const modalSender = document.getElementById('modal-sender-name');
+    const modalEmail = document.getElementById('modal-sender-email');
+    const modalBody = document.getElementById('modal-msg-body');
+    const modalStatusBadge = document.getElementById('modal-status-badge');
+    const modalFeedback = document.getElementById('modal-feedback');
+    const markReadBtn = document.getElementById('modal-mark-read-btn');
+    const unreadCountBadge = document.getElementById('unread-count-badge');
+
+    function updateUnreadBadge() {
+      const count = Object.values(messages).filter((m) => m.status === 'unread').length;
+      if (unreadCountBadge) {
+        unreadCountBadge.textContent = count + ' Unread';
+      }
+    }
+
+    function renderModalStatus(status) {
+      if (status === 'unread') {
+        modalStatusBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-primary/15 border border-light-primary/40 text-light-accent-text font-eyebrow text-eyebrow uppercase';
+        modalStatusBadge.innerHTML = '<i data-lucide="mail" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i> Unread';
+        markReadBtn.disabled = false;
+        markReadBtn.className = 'min-h-[44px] px-5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-hover font-button text-button transition-colors duration-hover focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-light-accent-text';
+        markReadBtn.textContent = 'Mark as Read';
+      } else {
+        modalStatusBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface border border-light-border-decorative text-light-muted font-eyebrow text-eyebrow uppercase';
+        modalStatusBadge.innerHTML = '<i data-lucide="mail-open" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i> Read';
+        markReadBtn.disabled = true;
+        markReadBtn.className = 'min-h-[44px] px-5 rounded bg-light-disabled-surface text-light-disabled-text font-button text-button cursor-not-allowed';
+        markReadBtn.textContent = 'Already Read';
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function openMessageModal(id) {
+      const msg = messages[id];
+      if (!msg) return;
+      activeMsgId = id;
+      modalTitle.textContent = msg.subject;
+      modalSender.textContent = msg.sender;
+      modalEmail.textContent = msg.email;
+      modalBody.textContent = msg.body;
+      modalFeedback.classList.add('hidden');
+      renderModalStatus(msg.status);
+      modal.classList.remove('hidden');
+      document.getElementById('modal-close-btn').focus();
+    }
+
+    function closeMessageModal() {
+      modal.classList.add('hidden');
+      activeMsgId = null;
+    }
+
+    document.querySelectorAll('[data-view-msg]').forEach((btn) => {
+      btn.addEventListener('click', () => openMessageModal(btn.getAttribute('data-view-msg')));
+    });
+
+    document.getElementById('modal-close-x').addEventListener('click', closeMessageModal);
+    document.getElementById('modal-close-btn').addEventListener('click', closeMessageModal);
+    document.getElementById('modal-scrim').addEventListener('click', closeMessageModal);
+
+    markReadBtn.addEventListener('click', () => {
+      if (!activeMsgId || !messages[activeMsgId] || messages[activeMsgId].status === 'read') return;
+      messages[activeMsgId].status = 'read';
+      renderModalStatus('read');
+      modalFeedback.classList.remove('hidden');
+      updateUnreadBadge();
+
+      const row = document.querySelector(`tr[data-msg-id="${activeMsgId}"]`);
+      if (row) {
+        row.setAttribute('data-status', 'read');
+        const subjectCell = row.querySelector('[data-subject-cell]');
+        if (subjectCell) {
+          subjectCell.classList.remove('font-semibold');
+          subjectCell.setAttribute('data-design-text-token', 'small');
+        }
+        const statusCell = row.querySelector('[data-status-cell]');
+        if (statusCell) {
+          statusCell.innerHTML = '<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-alt border border-light-border-decorative text-light-muted font-eyebrow text-eyebrow uppercase" data-design-text-token="eyebrow"><i data-lucide="mail-open" class="w-3.5 h-3.5" stroke-width="1.75" aria-hidden="true"></i> Read</span>';
+          if (window.lucide) window.lucide.createIcons();
+        }
+      }
+    });
+
+    // Conditional table feedback states
+    const stateBtns = document.querySelectorAll('[data-state-btn]');
+    const tbodyLoaded = document.getElementById('tbody-loaded');
+    const tbodyLoading = document.getElementById('tbody-loading');
+    const feedbackEmpty = document.getElementById('feedback-empty');
+    const feedbackNoUnread = document.getElementById('feedback-no-unread');
+    const feedbackError = document.getElementById('feedback-error');
+    const retryBtn = document.getElementById('retry-fetch-btn');
+
+    function setTableState(state) {
+      tbodyLoaded.classList.toggle('hidden', state !== 'loaded');
+      tbodyLoading.classList.toggle('hidden', state !== 'loading');
+      feedbackEmpty.classList.toggle('hidden', state !== 'empty');
+      feedbackNoUnread.classList.toggle('hidden', state !== 'no-unread');
+      feedbackError.classList.toggle('hidden', state !== 'error');
+
+      stateBtns.forEach((btn) => {
+        const isActive = btn.getAttribute('data-state-btn') === state;
+        btn.classList.toggle('border-light-primary', isActive);
+        btn.classList.toggle('bg-light-primary', isActive);
+        btn.classList.toggle('text-light-on-primary', isActive);
+        btn.classList.toggle('border-light-border-control', !isActive);
+        btn.classList.toggle('bg-light-surface', !isActive);
+        btn.classList.toggle('text-light-muted', !isActive);
+      });
+    }
+
+    stateBtns.forEach((btn) => {
+      btn.addEventListener('click', () => setTableState(btn.getAttribute('data-state-btn')));
+    });
+
+    if (retryBtn) {
+      retryBtn.addEventListener('click', () => setTableState('loaded'));
+    }
+  </script>
+
+
+</body></html>
