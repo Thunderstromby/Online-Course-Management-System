@@ -29,3 +29,9 @@ The owner selected option 2 in `architecture-change-request.md`: keyed
 HMAC-SHA-384 preprocessing followed by bcrypt, with a separate local pepper
 and versioned storage. Authentication and administrator retrieval remain
 unimplemented pending integration, secret provisioning and security tests.
+
+The identity-only SQLite migration and guarded user model are implemented and
+tested independently. They provide role constraints, unique normalized email,
+versioned password-hash storage and a session-version field; they do not make
+login, registration, deactivation or existing-session invalidation operational.
+SQLite's non-ASCII normalization limitation is recorded in `database.md`.

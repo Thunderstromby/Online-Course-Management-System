@@ -30,6 +30,11 @@ logging described in the 5 December 2026 authorization. Record the precise
 contracts and associated tests as each task is unblocked; do not infer missing
 fields or claim functionality exists before implementation.
 
+Account storage uses the owner-approved versioned prehash scheme in
+`architecture-change-request.md`. The identity-only migration is reviewed
+separately from the unresolved learning-material and category schema. It is
+not an implemented registration, login, provisioning or deactivation workflow.
+
 ## Conflicts requiring isolation
 
 | Conflict | Existing source | Effect |

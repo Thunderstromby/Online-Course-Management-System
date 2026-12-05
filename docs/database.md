@@ -17,6 +17,19 @@ The owner also approved account, enrollment, progress, search and file rules.
 The remaining full schema is not finalized: PDF-only conflicts with the SRS's
 required text materials, and category CRUD, password changes and reactivation
 conflict with the existing screen/permission scope. See `business-rules.md`.
+
+### Identity subset reviewed on 5 December 2026
+
+The independent user migration implements the approved name and email limits,
+unique normalized email, fixed `student`/`administrator` role domain and
+versioned bcrypt-prehash format. It removes the candidate's remember-token and
+email-verification assumptions. `session_version` is reserved for invalidating
+previous sessions on deactivation; authentication and deactivation behavior
+are not yet implemented. The model guards all mass assignment and hides hashes.
+SQLite's built-in `lower` and `NOCASE` handle ASCII only; future account
+validation must normalize consistently and test non-ASCII email behavior before
+claiming complete uniqueness coverage. The legacy reference SQL below has not
+been promoted to a final schema.
 1. Authority and scope
 Sources: supplied SRS v1.0 (sections 5, 10–13, 17, 20, 25–28, appendices A–C); supplied Technical Architecture v1.0 (sections 4.3–4.9, 6, 7, 11, 13, 18–19, 22 and approval record). The latter locks Laravel 13, PHP 8.4, SQLite, Eloquent, native file-backed sessions, local filesystem, file cache and synchronous operations. Its approval explicitly excludes pending business rules. No technology change is proposed. No quizzes, assignments, payments, instructor accounts, tenancy, email delivery or persistent audit dashboard.
 
