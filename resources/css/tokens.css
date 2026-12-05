@@ -1,0 +1,158 @@
+/* NEXORA design tokens — source: docs/design.md §2.4, docs/design-system.md §2,
+   docs/design-changes.md DC-05/DC-06. Components consume these tokens, never raw hex. */
+
+:root {
+  color-scheme: light;
+
+  /* Brand palette */
+  --color-ivory: #F4EFE6;
+  --color-charcoal: #191917;
+  --color-gold: #BDA477;
+  --color-sand: #DED5C6;
+  --color-graphite: #292927;
+  --color-bronze: #8C7354;
+  --color-chrome: #C0C0C0;
+
+  /* Semantic tokens — light */
+  --color-background: #F4EFE6;
+  --color-surface: #FFFCF7;
+  --color-surface-alt: #DED5C6;
+  --color-text: #191917;
+  --color-text-muted: #625C52;
+  --color-border-decorative: #DED5C6;
+  --color-border-control: #857C6D;
+  --color-action: #191917;
+  --color-on-action: #F4EFE6;
+  --color-action-hover: #363630;
+  --color-accent: #70552F;
+  --color-success: #286348;
+  --color-warning: #785009;
+  --color-error: #A52F35;
+  --color-info: #345C86;
+  --color-disabled-surface: #E7E0D5;
+  --color-disabled-text: #625C52;
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+  --fs-hero: clamp(3.25rem, 8vw, 6rem);
+  --fs-h1: clamp(2.5rem, 5vw, 4rem);
+  --fs-h2: clamp(2rem, 4vw, 3rem);
+  --fs-h3: clamp(1.625rem, 3vw, 2rem);
+  --fs-h4: clamp(1.25rem, 2vw, 1.5rem);
+  --fs-lead: 1.125rem;
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-eyebrow: 0.75rem;
+  --fs-button: 0.875rem;
+  --lh-tight: 1.08;
+  --lh-body: 1.6;
+
+  /* Spacing scale (px -> rem at 16px root) */
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-14: 3.5rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-30: 7.5rem;
+  --space-35: 8.75rem;
+
+  /* Layout */
+  --container-max: 1440px;
+  --gutter: 20px;
+  --navbar-height: 64px;
+  --topbar-height: 64px;
+  --sidebar-width: 248px;
+
+  /* Radii, borders, shadows */
+  --radius-sm: 4px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-panel: 20px;
+  --radius-pill: 999px;
+  --border-hairline: 1px;
+  --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.10);
+  --shadow-elevated: 0 16px 40px rgba(0, 0, 0, 0.15);
+  --shadow-dark: 0 8px 24px rgba(0, 0, 0, 0.25);
+  --shadow-gold-glow: 0 0 24px rgba(189, 164, 119, 0.12);
+
+  /* Z-index layers */
+  --z-base: 0;
+  --z-decoration: 1;
+  --z-sticky: 20;
+  --z-dropdown: 30;
+  --z-scrim: 40;
+  --z-dialog: 50;
+  --z-toast: 60;
+
+  /* Motion */
+  --ease-enter: cubic-bezier(.22, 1, .36, 1);
+  --duration-page: 300ms;
+  --duration-portal: 150ms;
+  --duration-hero: 1200ms;
+  --duration-heading: 600ms;
+  --duration-hover: 250ms;
+  --duration-control: 150ms;
+  --duration-modal: 250ms;
+  --duration-progress: 300ms;
+  --duration-counter: 800ms;
+}
+
+/* Dark semantic set: applied to cinematic sections and any future theme root.
+   Portals use the light workspace from DC-05 with a charcoal sidebar. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-background: #191917;
+  --color-surface: #292927;
+  --color-surface-alt: #222220;
+  --color-text: #F4EFE6;
+  --color-text-muted: #BDB8AE;
+  --color-border-decorative: #3C3C37;
+  --color-border-control: #85857D;
+  --color-action: #BDA477;
+  --color-on-action: #191917;
+  --color-action-hover: #D1B98C;
+  --color-accent: #BDA477;
+  --color-success: #80C7A5;
+  --color-warning: #E7B965;
+  --color-error: #FF9B9B;
+  --color-info: #9EC3EA;
+  --color-disabled-surface: #363633;
+  --color-disabled-text: #BDB8AE;
+  --shadow-card: var(--shadow-dark);
+}
+
+/* Portal surfaces (DC-05): ivory workspace, cream panels, charcoal sidebar. */
+.portal-shell {
+  --portal-workspace: var(--color-background);
+  --portal-surface: var(--color-surface);
+  --portal-surface-alt: var(--color-surface-alt);
+  --portal-text: var(--color-text);
+  --portal-text-muted: var(--color-text-muted);
+  --portal-sidebar: var(--color-charcoal);
+  --portal-sidebar-text: var(--color-ivory);
+  --portal-sidebar-muted: #BDB8AE;
+  --portal-accent: var(--color-gold);
+}
+
+@media (min-width: 640px) {
+  :root { --gutter: 32px; --navbar-height: 72px; }
+}
+
+@media (min-width: 1024px) {
+  :root { --gutter: 48px; }
+}
+
+@media (min-width: 1440px) {
+  :root { --gutter: 80px; }
+}

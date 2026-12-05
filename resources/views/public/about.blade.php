@@ -1,0 +1,106 @@
+<x-layouts.public :title="'About Us'" :description="__('About NEXORA — an institution-focused online course management system.')" activePath="about">
+  {{-- 2. About Hero --}}
+  <x-public.hero
+    :eyebrow="__('OUR IDENTITY')"
+    title="About NEXORA"
+    :lead="__('NEXORA is an institution-focused platform for discovering courses, studying learning materials and following your own progress.')"
+  />
+
+  {{-- 3. Our Purpose --}}
+  <section class="section container">
+    <div class="grid">
+      <div class="col-span-6">
+        <div class="card__media" role="img" aria-label="{{ __('Architectural educational sculpture') }}"></div>
+      </div>
+      <div class="col-span-6">
+        <x-public.section-heading :title="__('Our purpose')">
+          <p>{{ __('NEXORA exists to make learning organized, accessible and calm.') }}</p>
+          <p>{{ __('The platform helps learners find courses, read PDF and text materials and see their progress in one place.') }}</p>
+        </x-public.section-heading>
+      </div>
+    </div>
+  </section>
+
+  {{-- 4. Our Learning Philosophy --}}
+  <section class="section section--alt">
+    <div class="container">
+      <x-public.section-heading
+        :title="__('Our Learning Philosophy')"
+        :lead="__('Four principles guide the NEXORA experience.')"
+      />
+      <div class="grid">
+        <article class="card col-span-6">
+          <h3>{{ __('Accessible Learning') }}</h3>
+          <p class="small">{{ __('Learning resources are presented clearly so they are easy to find and follow.') }}</p>
+        </article>
+        <article class="card col-span-6">
+          <h3>{{ __('Organized Content') }}</h3>
+          <p class="small">{{ __('Courses and materials are arranged in a consistent, predictable structure.') }}</p>
+        </article>
+        <article class="card col-span-6">
+          <h3>{{ __('Independent Progress') }}</h3>
+          <p class="small">{{ __('Learners can follow their own path and see progress from completed work.') }}</p>
+        </article>
+        <article class="card col-span-6">
+          <h3>{{ __('Course Discovery') }}</h3>
+          <p class="small">{{ __('A simple catalog makes it straightforward to explore available courses.') }}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  {{-- 5. The NEXORA Experience --}}
+  <section class="section section--dark">
+    <div class="container">
+      <div class="grid">
+        <div class="col-span-6 stack">
+          <x-public.section-heading :title="__('The NEXORA Experience')" />
+          <article class="card">
+            <h3>{{ __('Enrollment') }}</h3>
+            <p class="small">{{ __('Enroll in a course directly, without a separate payment step.') }}</p>
+          </article>
+          <article class="card">
+            <h3>{{ __('PDF and Text Resources') }}</h3>
+            <p class="small">{{ __('Study from PDF and text learning materials.') }}</p>
+          </article>
+          <article class="card">
+            <h3>{{ __('Personal Dashboard') }}</h3>
+            <p class="small">{{ __('Keep your courses and learning in one personal workspace.') }}</p>
+          </article>
+          <article class="card">
+            <h3>{{ __('Progress Tracking') }}</h3>
+            <p class="small">{{ __('Follow your progress as you complete learning units.') }}</p>
+          </article>
+        </div>
+        <div class="col-span-6">
+          <div class="card__media" role="img" aria-label="{{ __('Knowledge sculpture artwork') }}"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{-- 6. Institutional Context --}}
+  <section class="section container">
+    <div class="stack" style="max-width: 760px;">
+      <x-public.section-heading :title="__('Institutional Context')" />
+      <x-ui.empty-state
+        :title="__('Institution information pending')"
+        :message="__('Approved institutional details have not been supplied yet.')"
+      />
+    </div>
+  </section>
+
+  {{-- 7. Final CTA --}}
+  <section class="section section--alt">
+    <div class="container">
+      <div class="stack" style="text-align: center; max-width: 680px; margin-inline: auto;">
+        <h2>{{ __('Discover what you can learn.') }}</h2>
+        <p class="lead">{{ __('Explore the course catalog and choose where to begin.') }}</p>
+        <div class="cluster" style="justify-content: center;">
+          <a class="btn btn--primary btn--large" href="{{ route('courses.index') }}">{{ __('Explore Courses') }}</a>
+          <a class="btn btn--secondary btn--large" href="{{ route('register') }}">{{ __('Get Started') }}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</x-layouts.public>
