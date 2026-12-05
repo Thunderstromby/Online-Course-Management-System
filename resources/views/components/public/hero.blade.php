@@ -2,7 +2,7 @@
 <section class="hero container motion-hero">
   <div>
     @if ($eyebrow)<p class="eyebrow">{{ $eyebrow }}</p>@endif
-    <h1 class="display" data-text-reveal>{{ $title }}</h1>
+    <h1 class="display reveal-mask" data-text-reveal><span class="reveal-mask__inner">{{ $title }}</span></h1>
     @if ($lead)<p class="lead">{{ $lead }}</p>@endif
     <div class="cluster">
       @if ($primaryLabel)<a class="btn btn--primary btn--large" href="{{ $primaryHref }}" data-magnetic>{{ $primaryLabel }}</a>@endif

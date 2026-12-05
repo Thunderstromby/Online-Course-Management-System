@@ -19,9 +19,17 @@
 .motion-ready .motion-reveal:not(.is-visible) { opacity: 0; }
 .motion-ready .motion-reveal.is-visible { animation: nexora-reveal var(--duration-heading) var(--ease-enter) both; }
 
-/* Text reveal: 16px rise, 600ms. Text remains real, selectable HTML. */
-[data-text-reveal] { opacity: 1; transform: none; transition: opacity var(--duration-heading) var(--ease-enter), transform var(--duration-heading) var(--ease-enter); }
-.motion-ready [data-text-reveal]:not(.is-revealed) { opacity: 0; transform: translateY(16px); }
+/* Mask Rise: text rises from behind a clipping mask, 600ms, transform only.
+   The heading stays real, selectable HTML; the wrapper clips only while hidden. */
+.reveal-mask { display: block; overflow: hidden; }
+.reveal-mask__inner { display: block; transform: none; transition: transform var(--duration-heading) var(--ease-enter); }
+.motion-ready [data-text-reveal]:not(.is-revealed) .reveal-mask__inner { transform: translateY(100%); }
+
+/* Mobile: no clipping mask, text is simply visible. */
+@media (max-width: 1023px), (pointer: coarse) {
+  .reveal-mask { overflow: visible; }
+  .motion-ready [data-text-reveal]:not(.is-revealed) .reveal-mask__inner { transform: none; }
+}
 
 /* Decorative cursor ring — never intercepts input. */
 .nexora-cursor {
@@ -70,9 +78,9 @@
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
-  .motion-ready .motion-reveal:not(.is-visible),
-  .motion-ready [data-text-reveal]:not(.is-revealed) { opacity: 1; transform: none; }
-  .motion-ready [data-text-reveal] { transition: none; }
+  .motion-ready .motion-reveal:not(.is-visible) { opacity: 1; transform: none; }
+  .motion-ready [data-text-reveal]:not(.is-revealed) .reveal-mask__inner { transform: none; }
+  .reveal-mask__inner { transition: none; }
   .brand-marquee__track { animation: none; }
   .nexora-cursor { display: none; }
   .magnetic__inner { transform: none !important; }
