@@ -8,6 +8,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "lucide": "0.468.0",
     "three": "^0.180.0"
   },
   "devDependencies": {

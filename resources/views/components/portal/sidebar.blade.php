@@ -2,16 +2,16 @@
 @php
   $links = $role === 'admin'
     ? [
-        'overview' => ['label' => __('Overview'), 'route' => 'admin.dashboard'],
-        'courses' => ['label' => __('Courses'), 'route' => 'admin.courses.index'],
-        'students' => ['label' => __('Students'), 'route' => 'admin.students.index'],
-        'enrollments' => ['label' => __('Enrollments'), 'route' => 'admin.enrollments.index'],
-        'messages' => ['label' => __('Messages'), 'route' => 'admin.messages.index'],
+        'overview' => ['label' => __('Overview'), 'route' => 'admin.dashboard', 'icon' => 'layout-dashboard'],
+        'courses' => ['label' => __('Courses'), 'route' => 'admin.courses.index', 'icon' => 'book-open'],
+        'students' => ['label' => __('Students'), 'route' => 'admin.students.index', 'icon' => 'users'],
+        'enrollments' => ['label' => __('Enrollments'), 'route' => 'admin.enrollments.index', 'icon' => 'clipboard-list'],
+        'messages' => ['label' => __('Messages'), 'route' => 'admin.messages.index', 'icon' => 'mail'],
       ]
     : [
-        'dashboard' => ['label' => __('Dashboard'), 'route' => 'student.dashboard'],
-        'my-courses' => ['label' => __('My Courses'), 'route' => 'student.courses'],
-        'profile' => ['label' => __('Profile'), 'route' => 'student.profile'],
+        'dashboard' => ['label' => __('Dashboard'), 'route' => 'student.dashboard', 'icon' => 'layout-dashboard'],
+        'my-courses' => ['label' => __('My Courses'), 'route' => 'student.courses', 'icon' => 'book-open'],
+        'profile' => ['label' => __('Profile'), 'route' => 'student.profile', 'icon' => 'user-round'],
       ];
 @endphp
 <aside class="sidebar" aria-label="{{ $role === 'admin' ? __('Administration navigation') : __('Student Portal Navigation') }}">
@@ -20,7 +20,7 @@
   <nav class="sidebar__nav" aria-label="{{ __('Portal navigation') }}">
     @foreach ($links as $key => $link)
       <a class="sidebar__link" href="{{ route($link['route']) }}" @if ($active === $key) aria-current="page" @endif>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="8" /></svg>
+        <i data-lucide="{{ $link['icon'] }}" width="20" height="20" stroke-width="1.75" aria-hidden="true"></i>
         <span>{{ $link['label'] }}</span>
       </a>
     @endforeach
@@ -28,7 +28,7 @@
   <form class="sidebar__logout" method="POST" action="{{ route('logout') }}">
     @csrf
     <button class="sidebar__link" type="submit">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M15 4h5v16h-5M3 12h12m-4-4 4 4-4 4" /></svg>
+      <i data-lucide="log-out" width="20" height="20" stroke-width="1.75" aria-hidden="true"></i>
       <span>{{ __('Log Out') }}</span>
     </button>
   </form>

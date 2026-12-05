@@ -229,6 +229,7 @@ textarea.field__control { min-height: 120px; resize: vertical; }
 .sidebar__link[aria-current="page"] { background: rgba(189,164,119,.14); color: var(--portal-accent); border-left: 2px solid var(--portal-accent); }
 .sidebar__logout { margin-top: auto; }
 .topbar { height: var(--topbar-height); display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); border-bottom: var(--border-hairline) solid var(--color-border-decorative); background: var(--color-background); padding-inline: var(--space-5); }
+.portal-shell .topbar h1 { font-size: 1rem; line-height: 1.4; font-weight: 700; }
 @media (min-width: 1024px) { .topbar { padding-inline: var(--space-8); } }
 .sidebar > .brand-mark { margin-bottom: 2.5rem; }
 .sidebar__nav { margin-top: 1rem; }
