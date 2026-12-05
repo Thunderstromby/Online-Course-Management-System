@@ -2113,4 +2113,39 @@ Final design principle: Use 2D as the functional foundation, motion as the emoti
 
 Stitch must follow this blueprint consistently rather than treating every page as an independent creative exercise. The intended result is one cohesive NEXORA product across all 21 screens.
 
+## 29. Motion Pattern Selection (Section 19a)
+
+Source review: `docs/design.md` §8 (motion personality), `docs/sitemap.md` (21 screens).
+`docs/appflow.md` was requested by Section 19a but is currently empty, so it contributed no
+additional flow information. No new library is introduced — every selected pattern uses only
+native CSS, Web Animations API, Intersection Observer and `requestAnimationFrame`, all already
+allowed by `docs/architecture.md` §12.
+
+Selection rule applied: at most one signature text effect and one signature scroll effect per
+page. Micro-interactions are used only where they communicate success, error, selection or
+progress. Functional pages keep the low motion intensities already defined in §8.1.
+
+| Pattern | Type (text / micro-interaction / scroll) | Where used | Purpose | Library | Mobile behavior | Reduced-motion fallback |
+|---|---|---|---|---|---|---|
+| Mask Rise | text | PG-01 Home hero H1; PG-02 About page H2 (signature text effect on each page) | Cinematic editorial entrance; 16px rise from behind a clipping mask, 600ms | Native CSS + Intersection Observer (no new library) | Static visible heading; no mask or rise | Final text shown immediately, no transform or opacity animation |
+| Number Count-up | text | PG-09 student dashboard and PG-13 admin dashboard, only when confirmed values exist | Functional feedback of approved progress/metrics; never a signature effect and never demo numbers | Native `requestAnimationFrame` + CSS | Final value rendered directly on small screens | Final value rendered immediately |
+| Password Reveal | micro-interaction | PG-06 Student Login, PG-08 Administrator Login | State: credential visibility toggle | Native `<button>` + CSS | Same control, 44px target | Icon swaps instantly without transition |
+| Error Shake | micro-interaction | PG-05 Contact, PG-06/PG-07/PG-08 authentication validation errors | State: rejected input; brief transform-only nudge, never hides the message | Native CSS keyframe | Single short nudge, no repeated shake | No movement; error text and border carry the state |
+| Loading to Success | micro-interaction | PG-05 contact send, PG-12 profile save, PG-15/PG-16 course save, PG-17 material upload, PG-11 completion, PG-19 deactivation, PG-21 mark-as-read | State: pending → confirmed; button morphs spinner to check only after the server confirms | Native CSS | Same label-driven feedback, no size change | Static text: "Saving…" / "Saved" only when real state changes |
+| Layered Parallax | scroll | PG-01 Home and PG-02 About architectural artwork, maximum 16px displacement (signature scroll effect on each page) | Depth without scroll hijacking; transform only | Native scroll listener + `requestAnimationFrame` | Disabled on coarse pointers and below 1024px; static artwork | Disabled; artwork remains static |
+| One-time section reveal | scroll | PG-01–PG-05 public sections (baseline, not a signature effect) | Continuity between sections at 15% visibility, 600ms | Native Intersection Observer | Same one-time reveal, no stagger on small screens | All sections visible immediately |
+
+### Rejected patterns (Section 19a menu)
+
+- **Text — Typewriter, Scramble Decode, RGB Glitch, Letter Bounce, Wave, Letter Flip, Squiggle Underline, Zoom Punch, 3D Extrude, Split Halves, Strike & Replace, Rotating Word, Tracking Expand, Outline to Fill, Marker Highlight, Gradient Flow:** novelty effects that do not match the calm, editorial "Art of Learning" personality in §8. Several redraw or delay text, which risks readability and violates the rule that animation must never delay content.
+- **Text — Word Stagger:** already covered by the approved 60ms/240ms stagger in §8.2; adopting it as a second text signature would overload Home and About.
+- **Micro-interaction — Like Burst, Add to Cart, Star Rating, Bookmark Save, Copy Link, Tab Bar Slide, Segmented Control, Number Stepper, Long Press Menu, Swipe to Delete, Pull to Refresh, Checkbox Strike, Toggle Switch:** no matching feature or state exists in the approved scope. Adding them would invent UI or imply excluded commerce/social behavior.
+- **Micro-interaction — Progress Ring:** the approved component is a labelled horizontal progress bar with numeric value (`docs/design-system.md` §5); a ring would be a second, less accessible representation.
+- **Micro-interaction — Toast Drop:** inline `aria-live` feedback is the approved channel; a toast would duplicate it and can obscure content.
+- **Micro-interaction — Accordion Expand:** no accordion is in the sitemap; material navigation is a flat list.
+- **Scroll — Pinned Heading, 3D Card Zoom, Fixed 3D Model, Stacking Cards, Card Arc Carousel, Focus-frame Slider, Scroll-triggered Demo:** pinned/scroll-driven or 3D-heavy effects, prohibited by §8.4 and impractical on mobile.
+- **Scroll — Sideways Text:** horizontal text motion conflicts with the 320px reflow requirement and harms readability.
+
+No pattern is applied to the learning reader, administrative tables, input fields, destructive controls or upload controls, consistent with §8.4.
+
 End of design-blueprint.md.
