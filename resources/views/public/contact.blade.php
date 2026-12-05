@@ -9,8 +9,8 @@
   <section class="section container">
     <div class="grid">
       {{-- Contact Information --}}
-      <div class="col-span-4 stack">
-        <x-public.section-heading :title="__('Contact Information')" />
+      <div class="col-span-5 stack">
+        <x-public.section-heading :title="__('Academic inquiries')" />
         <x-ui.empty-state
           :title="__('Contact details pending')"
           :message="__('Approved institution name and contact details have not been supplied yet.')"
@@ -18,10 +18,10 @@
       </div>
 
       {{-- Contact Form --}}
-      <div class="col-span-8">
+      <div class="col-span-7">
         <div class="card">
           <x-public.section-heading
-            :title="__('Contact Form')"
+            :title="__('Send a message')"
             :lead="__('Send NEXORA a message using the form below.')"
           />
           <form method="POST" action="{{ route('contact.store') }}" class="form">

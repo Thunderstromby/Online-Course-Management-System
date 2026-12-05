@@ -10,9 +10,9 @@
 <body class="portal-shell">
   <a class="skip-link" href="#main">{{ __('Skip to content') }}</a>
   <x-portal.sidebar role="admin" :active="$activePath ?? ''" />
-  <div class="portal-main">
+  <div class="portal-content">
     <x-portal.topbar :title="$title" :identity="$identity ?? ''" />
-    <main id="main">
+    <main id="main" class="portal-main">
       {{ $slot }}
     </main>
   </div>

@@ -1,5 +1,5 @@
-@props(['eyebrow' => '', 'title' => '', 'lead' => '', 'primaryLabel' => '', 'primaryHref' => '#', 'secondaryLabel' => '', 'secondaryHref' => '#', 'sculpture' => false])
-<section class="hero {{ $sculpture ? 'hero--home motion-hero' : 'hero--page container' }}">
+@props(['eyebrow' => '', 'title' => '', 'lead' => '', 'primaryLabel' => '', 'primaryHref' => '#', 'secondaryLabel' => '', 'secondaryHref' => '#', 'sculpture' => false, 'artwork' => false])
+<section class="hero {{ $sculpture ? 'hero--home motion-hero' : 'hero--page container' }} {{ $artwork ? 'hero--editorial' : '' }}">
   <div class="hero__copy">
     @if ($eyebrow)<p class="eyebrow">{{ $eyebrow }}</p>@endif
     <h1 class="{{ $sculpture ? 'display' : '' }} reveal-mask" data-text-reveal><span class="reveal-mask__inner">@if ($sculpture)Knowledge<br>takes<br><em>new form.</em>@else{{ $title }}@endif</span></h1>
@@ -24,5 +24,7 @@
       <span class="small">{{ __('Loading artwork') }}</span>
     </div>
   </div>
+  @elseif ($artwork)
+  <div class="editorial-art editorial-art--hero" aria-hidden="true"></div>
   @endif
 </section>

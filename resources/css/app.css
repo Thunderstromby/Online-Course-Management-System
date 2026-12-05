@@ -91,14 +91,16 @@ p { margin: 0 0 var(--space-4); }
 @media (min-width: 640px) { .grid { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .grid { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
 .col-span-4 { grid-column: span 4; }
+.col-span-5 { grid-column: span 5; }
 .col-span-6 { grid-column: span 6; }
+.col-span-7 { grid-column: span 7; }
 .col-span-8 { grid-column: span 8; }
 .col-span-12 { grid-column: span 12; }
 @media (max-width: 1023px) {
-  .col-span-4, .col-span-6, .col-span-8, .col-span-12 { grid-column: span 8; }
+  .col-span-4, .col-span-5, .col-span-6, .col-span-7, .col-span-8, .col-span-12 { grid-column: span 8; }
 }
 @media (max-width: 639px) {
-  .col-span-4, .col-span-6, .col-span-8, .col-span-12 { grid-column: span 4; }
+  .col-span-4, .col-span-5, .col-span-6, .col-span-7, .col-span-8, .col-span-12 { grid-column: span 4; }
 }
 
 .stack { display: grid; gap: var(--space-4); }
@@ -119,10 +121,18 @@ p { margin: 0 0 var(--space-4); }
   align-items: center;
 }
 .site-footer {
-  border-top: var(--border-hairline) solid var(--color-border-decorative);
-  padding-block: var(--space-12);
-  margin-top: var(--space-20);
+  border-top: 1px solid #3c3c37;
+  padding-block: var(--space-16);
+  background: var(--color-charcoal);
+  color: var(--color-ivory);
 }
+.footer-layout { display: grid; gap: 2rem; }
+.footer-brand { max-width: 24rem; }
+.footer-brand p { margin-top: 1.5rem; color: #bdb8ae; }
+.footer-nav { display: grid; gap: .8rem; align-content: start; font-size: var(--fs-small); }
+.footer-nav a { color: #ded5c6; text-decoration: none; }
+.footer-nav a:hover { color: white; text-decoration: underline; }
+@media (min-width: 768px) { .footer-layout { grid-template-columns: 2fr 1fr; gap: 4rem; } }
 .auth-shell { min-height: 100vh; display: flex; flex-direction: column; }
 .auth-main { flex: 1; display: grid; }
 @media (min-width: 1024px) { .auth-main--split { grid-template-columns: 1fr 1fr; } }
@@ -133,12 +143,13 @@ p { margin: 0 0 var(--space-4); }
 .auth-artwork .lead { font-family: var(--font-display); font-size: 2rem; }
 .auth-artwork__image { width: min(100%, 28rem); aspect-ratio: 4 / 3; background: var(--color-graphite) url('/assets/images/knowledge-sculpture-poster.jpg') center / cover no-repeat; }
 .auth-main--centered { place-items: center; padding: 2rem 0; }
-.auth-shell .site-footer { margin-top: 0; }
+.auth-shell .site-footer { background: var(--color-background); color: var(--color-text-muted); border-color: var(--color-border-decorative); padding-block: var(--space-6); }
 
 .portal-shell { min-height: 100vh; background: var(--portal-workspace); color: var(--portal-text); }
+.portal-content { min-width: 0; }
 .portal-main { padding: var(--space-5); min-width: 0; }
 @media (min-width: 640px) { .portal-main { padding: var(--space-6); } }
-@media (min-width: 1024px) { .portal-main { padding: var(--space-8); margin-left: var(--sidebar-width); } }
+@media (min-width: 1024px) { .portal-content { margin-left: var(--sidebar-width); } .portal-main { padding: var(--space-8); } }
 
 /* ---------- Responsive helpers ---------- */
 .only-mobile { display: initial; }

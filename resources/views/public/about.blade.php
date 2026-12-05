@@ -3,6 +3,7 @@
   <x-public.hero
     :eyebrow="__('OUR IDENTITY')"
     title="About NEXORA"
+    :artwork="true"
     :lead="__('NEXORA is an institution-focused platform for discovering courses, studying learning materials and following your own progress.')"
   />
 
@@ -10,7 +11,7 @@
   <section class="section container">
     <div class="grid">
       <div class="col-span-6">
-        <div class="card__media" role="img" data-parallax aria-label="{{ __('Architectural educational sculpture') }}"></div>
+        <div class="editorial-art editorial-art--portrait" aria-hidden="true" data-parallax></div>
       </div>
       <div class="col-span-6">
         <x-public.section-heading :title="__('Our purpose')">
@@ -24,11 +25,9 @@
   {{-- 4. Our Learning Philosophy --}}
   <section class="section section--alt">
     <div class="container">
-      <x-public.section-heading
-        :title="__('Our Learning Philosophy')"
-        :lead="__('Four principles guide the NEXORA experience.')"
-      />
-      <div class="grid">
+      <div class="philosophy-layout">
+      <x-public.section-heading :title="__('Our Learning Philosophy')" :lead="__('Four principles guide the NEXORA experience.')" />
+      <div class="philosophy-cards">
         <article class="card col-span-6">
           <h3>{{ __('Accessible Learning') }}</h3>
           <p class="small">{{ __('Learning resources are presented clearly so they are easy to find and follow.') }}</p>
@@ -45,6 +44,7 @@
           <h3>{{ __('Course Discovery') }}</h3>
           <p class="small">{{ __('A simple catalog makes it straightforward to explore available courses.') }}</p>
         </article>
+      </div>
       </div>
     </div>
   </section>
@@ -73,7 +73,7 @@
           </article>
         </div>
         <div class="col-span-6">
-          <div class="card__media" role="img" data-parallax aria-label="{{ __('Knowledge sculpture artwork') }}"></div>
+          <div class="sculpture-poster" aria-hidden="true"></div>
         </div>
       </div>
     </div>

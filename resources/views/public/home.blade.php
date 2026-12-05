@@ -15,7 +15,7 @@
   <section class="section container">
     <div class="grid">
       <div class="col-span-6">
-        <div class="card__media" role="img" data-parallax aria-label="{{ __('Architectural educational artwork') }}"></div>
+        <div class="editorial-art editorial-art--portrait" aria-hidden="true" data-parallax></div>
       </div>
       <div class="col-span-6 stack stack--lg">
         <p class="eyebrow">{{ __('THE ACADEMY') }}</p>
@@ -35,7 +35,7 @@
       <a class="btn btn--tertiary btn--compact" href="{{ route('courses.index') }}">{{ __('Explore All Courses') }}</a>
     </x-public.section-heading>
 
-    <div class="course-grid" aria-live="polite">
+    <div class="home-course-grid" aria-live="polite">
       @forelse ($courses ?? [] as $course)
         <x-public.course-card :course="$course" :href="route('courses.show', $course)" />
       @empty
@@ -102,7 +102,7 @@
           <p class="lead">{{ __('Every course is an invitation to look closer, think differently and keep growing.') }}</p>
         </div>
         <div class="col-span-6">
-          <div class="card__media" role="img" data-parallax aria-label="{{ __('Knowledge sculpture artwork') }}"></div>
+          <div class="sculpture-poster" aria-hidden="true"></div>
         </div>
       </div>
     </div>
