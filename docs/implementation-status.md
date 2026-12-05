@@ -22,3 +22,11 @@
 - **UNPROVEN:** browser submission and persistence across a real application
   restart, concurrent duplicate submissions using separate SQLite connections,
   administrator retrieval, and production deployment.
+
+## Authentication blocker — bcrypt password length
+
+The 5 December 2026 password policy allows 128 characters, but the installed
+PHP bcrypt implementation treats passwords differing only after 72 bytes as
+equivalent. See `architecture-change-request.md`. Authentication and dependent
+administrator retrieval remain blocked pending an explicit resolution; no
+password-handling substitution has been implemented.
