@@ -3,6 +3,7 @@
   <x-public.hero
     eyebrow="NEXORA — The Art of Learning."
     title="Knowledge takes new form."
+    :sculpture="true"
     :lead="__('NEXORA is an organized space to discover knowledge, follow a clear learning path and track your own progress.')"
     :primaryLabel="__('Explore Courses')"
     :primaryHref="route('courses.index')"
@@ -53,7 +54,7 @@
         <div class="col-span-4">
           <x-public.section-heading
             :eyebrow="__('THE LEARNING JOURNEY')"
-            :title="__('Your learning experience')"
+            :title="__('Learning, at your own pace.')"
             :lead="__('A clear path from discovery to continued study.')"
           />
         </div>

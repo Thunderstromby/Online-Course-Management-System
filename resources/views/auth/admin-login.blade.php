@@ -1,5 +1,5 @@
 @php($title = __('Administrator Access'))
-<x-layouts.auth :title="$title">
+<x-layouts.auth :title="$title" :centered="true">
   <section class="auth-panel card stack" style="grid-column: 1 / -1; justify-self: center;" aria-labelledby="admin-login-title">
     <div class="stack" style="text-align: center;">
       <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true" style="margin-inline: auto;">

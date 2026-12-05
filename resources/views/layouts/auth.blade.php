@@ -16,7 +16,7 @@
       <a class="btn btn--tertiary btn--compact" href="{{ route('home') }}">{{ __('Back to Home') }}</a>
     </div>
   </header>
-  <main id="main" class="auth-main container">
+  <main id="main" class="auth-main {{ !empty($centered) ? 'auth-main--centered' : 'auth-main--split' }}">
     {{ $slot }}
   </main>
   <footer class="site-footer container small">

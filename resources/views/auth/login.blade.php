@@ -1,7 +1,7 @@
 @php($title = __('Student Login'))
 <x-layouts.auth :title="$title">
-  <section class="card stack" aria-labelledby="student-artwork-title">
-    <div class="card__media" style="background: var(--color-charcoal);" aria-hidden="true"></div>
+  <section class="auth-artwork stack" aria-labelledby="student-artwork-title">
+    <div class="auth-artwork__image" aria-hidden="true"></div>
     <div class="stack">
       <p class="eyebrow">{{ __('Student Portal') }}</p>
       <p class="lead" id="student-artwork-title">{{ __('The Art of Learning.') }}</p>

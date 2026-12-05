@@ -15,15 +15,15 @@
         <a class="navbar__link" href="{{ route($link['route']) }}" @if ($active === $key) aria-current="page" @endif>{{ $link['label'] }}</a>
       @endforeach
     </nav>
-    <div class="cluster">
+    <div class="cluster navbar__actions">
       @if (session('prototype_role') === 'admin')
         <a class="btn btn--secondary btn--compact" href="{{ route('admin.dashboard') }}">{{ __('Administration') }}</a>
       @elseif (session('prototype_role') === 'student')
         <a class="btn btn--secondary btn--compact" href="{{ route('student.dashboard') }}">{{ __('My Portal') }}</a>
       @endif
       @guest
-        <a class="btn btn--secondary btn--compact" href="{{ route('student.login') }}">{{ __('Login') }}</a>
-        <a class="btn btn--primary btn--compact" href="{{ route('register') }}">{{ __('Get Started') }}</a>
+        <a class="btn btn--secondary btn--compact navbar__guest-action" href="{{ route('student.login') }}">{{ __('Login') }}</a>
+        <a class="btn btn--primary btn--compact navbar__guest-action" href="{{ route('register') }}">{{ __('Get Started') }}</a>
       @endguest
       <button class="btn btn--tertiary navbar__toggle only-mobile" type="button" aria-expanded="false" aria-controls="public-drawer" data-drawer-open>
         <span class="sr-only">{{ __('Open navigation') }}</span>

@@ -85,7 +85,7 @@ p { margin: 0 0 var(--space-4); }
 @media (min-width: 640px) { .section { padding-block: var(--space-20); } }
 @media (min-width: 1024px) { .section { padding-block: var(--space-30); } }
 .section--alt { background: var(--color-surface-alt); }
-.section--dark { background: var(--color-background); color: var(--color-text); }
+.section--dark { background: var(--color-charcoal); color: var(--color-ivory); }
 
 .grid { display: grid; gap: var(--space-6); grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (min-width: 640px) { .grid { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
@@ -124,9 +124,16 @@ p { margin: 0 0 var(--space-4); }
   margin-top: var(--space-20);
 }
 .auth-shell { min-height: 100vh; display: flex; flex-direction: column; }
-.auth-main { flex: 1; display: grid; gap: var(--space-8); }
-@media (min-width: 1024px) { .auth-main { grid-template-columns: 1fr 1fr; align-items: center; } }
-.auth-panel { width: 100%; max-width: 480px; }
+.auth-main { flex: 1; display: grid; }
+@media (min-width: 1024px) { .auth-main--split { grid-template-columns: 1fr 1fr; } }
+.auth-panel { width: min(480px, calc(100% - 40px)); align-self: center; justify-self: center; margin-block: 3rem; }
+.auth-artwork { background: var(--color-charcoal); color: var(--color-ivory); padding: clamp(2rem, 5vw, 5rem); align-content: center; justify-items: center; text-align: center; }
+.auth-artwork > .stack { max-width: 28rem; }
+.auth-artwork .eyebrow { color: var(--color-gold); }
+.auth-artwork .lead { font-family: var(--font-display); font-size: 2rem; }
+.auth-artwork__image { width: min(100%, 28rem); aspect-ratio: 4 / 3; background: var(--color-graphite) url('/assets/images/knowledge-sculpture-poster.jpg') center / cover no-repeat; }
+.auth-main--centered { place-items: center; padding: 2rem 0; }
+.auth-shell .site-footer { margin-top: 0; }
 
 .portal-shell { min-height: 100vh; background: var(--portal-workspace); color: var(--portal-text); }
 .portal-main { padding: var(--space-5); min-width: 0; }
