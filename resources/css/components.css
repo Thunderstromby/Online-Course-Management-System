@@ -197,3 +197,48 @@ textarea.field__control { min-height: 120px; resize: vertical; }
 .sidebar__link[aria-current="page"] { background: rgba(189,164,119,.14); color: var(--portal-accent); border-left: 2px solid var(--portal-accent); }
 .sidebar__logout { margin-top: auto; }
 .topbar { height: var(--topbar-height); display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); border-bottom: var(--border-hairline) solid var(--color-border-decorative); background: var(--color-background); }
+
+/* ---------- Knowledge Sculpture (homepage only, architecture §5.2) ---------- */
+.sculpture {
+  position: relative;
+  aspect-ratio: 1;
+  background: var(--color-charcoal);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+@media (min-width: 1024px) { .sculpture { aspect-ratio: 4 / 3; } }
+
+.sculpture__placeholder {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(189,164,119,.12), transparent 55%),
+    linear-gradient(145deg, var(--color-graphite), var(--color-charcoal));
+}
+.sculpture__placeholder::before,
+.sculpture__placeholder::after {
+  content: '';
+  position: absolute;
+  inset: 22% 28%;
+  border: 1px solid rgba(189,164,119,.45);
+  border-radius: 50%;
+  transform: rotate(-18deg);
+}
+.sculpture__placeholder::after { inset: 28% 34%; transform: rotate(18deg); }
+
+.sculpture canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.sculpture[data-state="ready"] .sculpture__placeholder { opacity: 0; }
+.sculpture[data-state="ready"] .sculpture__loading { display: none; }
+.sculpture[data-state="fallback"] .sculpture__loading { display: none; }
+.sculpture__loading {
+  position: absolute;
+  inset-inline: 0;
+  bottom: var(--space-4);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-ivory);
+}
+.sculpture[data-state="loading"] .sculpture__loading { display: flex; }

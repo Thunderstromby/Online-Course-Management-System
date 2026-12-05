@@ -4,6 +4,7 @@ import { initMagnetic } from './motion/magnetic.js';
 import { initCursor } from './motion/cursor.js';
 import { initTilt } from './motion/tilt.js';
 import { initParallax } from './motion/parallax.js';
+import { initKnowledgeSculpture } from './three/knowledge-sculpture.js';
 
 // Progressive enhancement only. Content and controls work without this file.
 // Every listener shares one AbortController so effects can be removed cleanly.
@@ -15,6 +16,7 @@ initMagnetic(signal);
 initCursor(signal);
 initTilt(signal);
 initParallax(signal);
+initKnowledgeSculpture(signal);
 
 // Navigation drawers: open, Escape to close, focus back to trigger.
 document.querySelectorAll('[data-drawer-open]').forEach((trigger) => {

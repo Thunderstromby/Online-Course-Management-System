@@ -9,5 +9,18 @@
       @if ($secondaryLabel)<a class="btn btn--secondary btn--large" href="{{ $secondaryHref }}">{{ $secondaryLabel }}</a>@endif
     </div>
   </div>
-  <div class="hero__art motion-float" data-effects-region data-mouse-follow aria-hidden="true"></div>
+  <div
+    class="hero__art sculpture motion-float"
+    data-effects-region
+    data-sculpture
+    data-model-src="/assets/models/knowledge-sculpture.glb"
+    aria-hidden="true"
+    data-state="placeholder"
+  >
+    <div class="sculpture__placeholder"></div>
+    <div class="sculpture__loading" role="status" aria-live="polite">
+      <span class="btn__spinner" aria-hidden="true"></span>
+      <span class="small">{{ __('Loading artwork') }}</span>
+    </div>
+  </div>
 </section>
