@@ -15,8 +15,49 @@
 .modal[open] { animation: nexora-modal-in var(--duration-modal) var(--ease-enter); }
 
 /* Progressive enhancement: only attach reveals when JS is active. */
-.js .motion-reveal:not(.is-visible) { opacity: 0; }
-.js .motion-reveal.is-visible { animation: nexora-reveal var(--duration-heading) var(--ease-enter) both; }
+/* Content is only hidden after the observer is confirmed active. */
+.motion-ready .motion-reveal:not(.is-visible) { opacity: 0; }
+.motion-ready .motion-reveal.is-visible { animation: nexora-reveal var(--duration-heading) var(--ease-enter) both; }
+
+/* Text reveal: 16px rise, 600ms. Text remains real, selectable HTML. */
+[data-text-reveal] { opacity: 1; transform: none; transition: opacity var(--duration-heading) var(--ease-enter), transform var(--duration-heading) var(--ease-enter); }
+.motion-ready [data-text-reveal]:not(.is-revealed) { opacity: 0; transform: translateY(16px); }
+
+/* Decorative cursor ring — never intercepts input. */
+.nexora-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--color-gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: var(--z-toast);
+  will-change: transform;
+}
+
+/* Magnetic buttons: hit area stationary, inner label moves <=6px. */
+.magnetic__inner { display: inline-flex; align-items: center; gap: var(--space-2); will-change: transform; transition: transform var(--duration-control) ease-out; }
+
+/* Hover transformations use `translate` so JS tilt transforms compose without layout shift. */
+[data-tilt] { transition: translate var(--duration-hover) ease-out; }
+[data-tilt]:hover { translate: 0 -4px; }
+.card__media img, .card__media > img { transition: transform var(--duration-hover) ease-out; }
+.card:hover .card__media img, .card:hover .card__media > img { transform: scale(1.04); }
+
+/* Micro-interactions: 150ms color/opacity, optional active scale .98. */
+.btn { transition: background-color var(--duration-control) ease, color var(--duration-control) ease, transform var(--duration-control) ease; }
+.btn:active { transform: scale(.98); }
+
+/* Smooth section transitions: native navigation with progressive view transitions. */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--duration-page); }
+
+/* GPU hint only where pointer effects actually run. */
+@media (pointer: fine) and (min-width: 1024px) {
+  [data-mouse-follow], [data-image-move], [data-parallax] { will-change: transform; }
+}
 
 /* Continuous motion is paused by the shared control via data attribute. */
 [data-effects="paused"] .brand-marquee__track,
@@ -29,6 +70,11 @@
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
-  .js .motion-reveal:not(.is-visible) { opacity: 1; }
+  .motion-ready .motion-reveal:not(.is-visible),
+  .motion-ready [data-text-reveal]:not(.is-revealed) { opacity: 1; transform: none; }
+  .motion-ready [data-text-reveal] { transition: none; }
   .brand-marquee__track { animation: none; }
+  .nexora-cursor { display: none; }
+  .magnetic__inner { transform: none !important; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }

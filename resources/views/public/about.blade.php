@@ -10,7 +10,7 @@
   <section class="section container">
     <div class="grid">
       <div class="col-span-6">
-        <div class="card__media" role="img" aria-label="{{ __('Architectural educational sculpture') }}"></div>
+        <div class="card__media" role="img" data-parallax aria-label="{{ __('Architectural educational sculpture') }}"></div>
       </div>
       <div class="col-span-6">
         <x-public.section-heading :title="__('Our purpose')">
@@ -73,7 +73,7 @@
           </article>
         </div>
         <div class="col-span-6">
-          <div class="card__media" role="img" aria-label="{{ __('Knowledge sculpture artwork') }}"></div>
+          <div class="card__media" role="img" data-parallax aria-label="{{ __('Knowledge sculpture artwork') }}"></div>
         </div>
       </div>
     </div>

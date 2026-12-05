@@ -1,6 +1,6 @@
 @props(['course' => null, 'href' => '#', 'progress' => null])
-<article class="card">
-  <div class="card__media" role="img" aria-label="{{ __('Course artwork placeholder') }}"></div>
+<article class="card" data-tilt>
+  <div class="card__media" role="img" data-image-move aria-label="{{ __('Course artwork placeholder') }}"></div>
   <div class="card__body">
     @if ($course?->category)<span class="card__meta">{{ $course->category }}</span>@endif
     <h3 class="card__title">

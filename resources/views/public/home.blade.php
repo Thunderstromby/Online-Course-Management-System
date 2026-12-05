@@ -14,7 +14,7 @@
   <section class="section container">
     <div class="grid">
       <div class="col-span-6">
-        <div class="card__media" role="img" aria-label="{{ __('Architectural educational artwork') }}"></div>
+        <div class="card__media" role="img" data-parallax aria-label="{{ __('Architectural educational artwork') }}"></div>
       </div>
       <div class="col-span-6 stack stack--lg">
         <p class="eyebrow">{{ __('THE ACADEMY') }}</p>
@@ -59,27 +59,27 @@
         </div>
         <div class="col-span-8">
           <ol class="editorial-list">
-            <li class="editorial-list__item">
+            <li class="editorial-list__item" data-reveal-item>
               <span class="editorial-list__number" aria-hidden="true">01</span>
               <h3>Browse courses</h3>
               <p class="small">{{ __('Explore the catalog and find a subject that fits your goals.') }}</p>
             </li>
-            <li class="editorial-list__item">
+            <li class="editorial-list__item" data-reveal-item>
               <span class="editorial-list__number" aria-hidden="true">02</span>
               <h3>Enroll instantly</h3>
               <p class="small">{{ __('Join a course directly, without a separate payment step.') }}</p>
             </li>
-            <li class="editorial-list__item">
+            <li class="editorial-list__item" data-reveal-item>
               <span class="editorial-list__number" aria-hidden="true">03</span>
               <h3>Access PDF and text materials</h3>
               <p class="small">{{ __('Read PDF and text learning resources from one place.') }}</p>
             </li>
-            <li class="editorial-list__item">
+            <li class="editorial-list__item" data-reveal-item>
               <span class="editorial-list__number" aria-hidden="true">04</span>
               <h3>Track learning progress</h3>
               <p class="small">{{ __('See your progress from the learning you complete.') }}</p>
             </li>
-            <li class="editorial-list__item">
+            <li class="editorial-list__item" data-reveal-item>
               <span class="editorial-list__number" aria-hidden="true">05</span>
               <h3>Continue learning</h3>
               <p class="small">{{ __('Return to your enrolled courses when you are ready to study again.') }}</p>
@@ -101,7 +101,7 @@
           <p class="lead">{{ __('Every course is an invitation to look closer, think differently and keep growing.') }}</p>
         </div>
         <div class="col-span-6">
-          <div class="card__media" role="img" aria-label="{{ __('Knowledge sculpture artwork') }}"></div>
+          <div class="card__media" role="img" data-parallax aria-label="{{ __('Knowledge sculpture artwork') }}"></div>
         </div>
       </div>
     </div>
@@ -114,7 +114,7 @@
         <h2>{{ __('Begin your learning journey.') }}</h2>
         <p class="lead">{{ __('Create a student account to enroll in courses and keep track of what you learn.') }}</p>
         <div class="cluster" style="justify-content: center;">
-          <a class="btn btn--primary btn--large" href="{{ route('register') }}">{{ __('Create Student Account') }}</a>
+          <a class="btn btn--primary btn--large" href="{{ route('register') }}" data-magnetic>{{ __('Create Student Account') }}</a>
           <a class="btn btn--secondary btn--large" href="{{ route('courses.index') }}">{{ __('Explore Courses') }}</a>
         </div>
       </div>

@@ -1,9 +1,22 @@
 import '../css/app.css';
+import { initReveals } from './motion/reveals.js';
+import { initMagnetic } from './motion/magnetic.js';
+import { initCursor } from './motion/cursor.js';
+import { initTilt } from './motion/tilt.js';
+import { initParallax } from './motion/parallax.js';
 
-// Progressive enhancement only. All content and controls work without this file.
-document.documentElement.classList.add('js');
+// Progressive enhancement only. Content and controls work without this file.
+// Every listener shares one AbortController so effects can be removed cleanly.
+const controller = new AbortController();
+const { signal } = controller;
 
-// Navigation drawers: open, Escape to close, focus restoration.
+initReveals(signal);
+initMagnetic(signal);
+initCursor(signal);
+initTilt(signal);
+initParallax(signal);
+
+// Navigation drawers: open, Escape to close, focus back to trigger.
 document.querySelectorAll('[data-drawer-open]').forEach((trigger) => {
   trigger.addEventListener('click', () => {
     const drawer = document.getElementById(trigger.getAttribute('aria-controls'));
@@ -14,20 +27,20 @@ document.querySelectorAll('[data-drawer-open]').forEach((trigger) => {
       trigger.setAttribute('aria-expanded', 'false');
       trigger.focus();
     }, { once: true });
-  });
+  }, { signal });
 });
 
 document.querySelectorAll('[data-drawer-close]').forEach((button) => {
-  button.addEventListener('click', () => button.closest('dialog')?.close());
+  button.addEventListener('click', () => button.closest('dialog')?.close(), { signal });
 });
 
 document.querySelectorAll('dialog').forEach((dialog) => {
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();
-  });
+  }, { signal });
 });
 
-// Pause/play persistent decorative motion.
+// Pause/play persistent decorative motion (brand marquee, float).
 const effectsToggle = document.querySelector('[data-effects-toggle]');
 if (effectsToggle) {
   effectsToggle.addEventListener('click', () => {
@@ -35,17 +48,7 @@ if (effectsToggle) {
     document.documentElement.dataset.effects = paused ? 'running' : 'paused';
     effectsToggle.setAttribute('aria-pressed', String(!paused));
     effectsToggle.textContent = paused ? 'Pause Effects' : 'Play Effects';
-  });
+  }, { signal });
 }
 
-if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15 });
-  document.querySelectorAll('.motion-reveal').forEach((node) => observer.observe(node));
-}
+if (import.meta.hot) import.meta.hot.dispose(() => controller.abort());
