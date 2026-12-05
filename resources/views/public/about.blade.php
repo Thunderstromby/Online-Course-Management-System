@@ -9,12 +9,13 @@
 
   {{-- 3. Our Purpose --}}
   <section class="section container">
-    <div class="grid">
-      <div class="col-span-6">
+    <div class="grid introduction">
+      <div class="col-span-5">
         <div class="editorial-art editorial-art--portrait" aria-hidden="true" data-parallax></div>
       </div>
-      <div class="col-span-6">
-        <x-public.section-heading :title="__('Our purpose')">
+      <div class="col-span-7 introduction__copy">
+        <x-public.section-heading :eyebrow="__('PURPOSE & OBJECTIVES')" :title="__('Our purpose')">
+          <div class="purpose-rule" aria-hidden="true"></div>
           <p>{{ __('NEXORA exists to make learning organized, accessible and calm.') }}</p>
           <p>{{ __('The platform helps learners find courses, read PDF and text materials and see their progress in one place.') }}</p>
         </x-public.section-heading>

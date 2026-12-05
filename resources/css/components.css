@@ -173,6 +173,9 @@ textarea.field__control { min-height: 120px; resize: vertical; }
 .introduction__copy { align-content: center; max-width: 38rem; }
 .introduction__copy > * { margin: 0; }
 .introduction__copy .eyebrow { color: var(--color-accent); }
+.introduction__copy .section-heading > * { margin: 0; }
+.introduction__copy .section-heading { gap: var(--space-6); }
+.purpose-rule { width: 3rem; height: 1px; background: var(--color-bronze); }
 @media (min-width: 1024px) { .introduction__copy { padding-left: clamp(1rem, 3vw, 3rem); } }
 .sculpture-poster { width: 100%; aspect-ratio: 4 / 3; background: var(--color-charcoal) url('/assets/images/knowledge-sculpture-poster.jpg') center / contain no-repeat; }
 .philosophy-layout { display: grid; gap: 3rem; }
