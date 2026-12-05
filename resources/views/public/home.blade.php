@@ -13,11 +13,11 @@
 
   {{-- 3. Platform Introduction --}}
   <section class="section container">
-    <div class="grid">
-      <div class="col-span-6">
+    <div class="grid introduction">
+      <div class="col-span-5">
         <div class="editorial-art editorial-art--portrait" aria-hidden="true" data-parallax></div>
       </div>
-      <div class="col-span-6 stack stack--lg">
+      <div class="col-span-7 stack stack--lg introduction__copy">
         <p class="eyebrow">{{ __('THE ACADEMY') }}</p>
         <h2>{{ __('Learning, refined.') }}</h2>
         <p class="lead">{{ __('NEXORA brings course discovery, learning materials and personal progress together in one calm, focused place.') }}</p>

@@ -168,6 +168,12 @@ textarea.field__control { min-height: 120px; resize: vertical; }
 .editorial-art { background: var(--color-sand) url('/assets/images/learning-architecture.jpg') center / cover no-repeat; border-radius: var(--radius-sm); }
 .editorial-art--hero { aspect-ratio: 4 / 5; max-height: 34rem; }
 .editorial-art--portrait { aspect-ratio: 4 / 5; }
+.introduction { align-items: center; }
+.introduction .editorial-art--portrait { width: 100%; max-width: 480px; margin-inline: auto; }
+.introduction__copy { align-content: center; max-width: 38rem; }
+.introduction__copy > * { margin: 0; }
+.introduction__copy .eyebrow { color: var(--color-accent); }
+@media (min-width: 1024px) { .introduction__copy { padding-left: clamp(1rem, 3vw, 3rem); } }
 .sculpture-poster { width: 100%; aspect-ratio: 4 / 3; background: var(--color-charcoal) url('/assets/images/knowledge-sculpture-poster.jpg') center / contain no-repeat; }
 .philosophy-layout { display: grid; gap: 3rem; }
 .philosophy-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
