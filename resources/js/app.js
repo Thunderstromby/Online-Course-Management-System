@@ -5,9 +5,9 @@ import { initCursor } from './motion/cursor.js';
 import { initTilt } from './motion/tilt.js';
 import { initParallax } from './motion/parallax.js';
 import { initKnowledgeSculpture } from './three/knowledge-sculpture.js';
-import { createIcons, LayoutDashboard, BookOpen, Users, ClipboardList, Mail, UserRound, LogOut } from 'lucide';
+import { createIcons, LayoutDashboard, BookOpen, Users, ClipboardList, Mail, UserRound, LogOut, Layers, Compass, Search } from 'lucide';
 
-createIcons({ icons: { LayoutDashboard, BookOpen, Users, ClipboardList, Mail, UserRound, LogOut } });
+createIcons({ icons: { LayoutDashboard, BookOpen, Users, ClipboardList, Mail, UserRound, LogOut, Layers, Compass, Search } });
 
 // Progressive enhancement only. Content and controls work without this file.
 // Every listener shares one AbortController so effects can be removed cleanly.
