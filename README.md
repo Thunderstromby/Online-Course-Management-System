@@ -2,8 +2,8 @@
 
 University semester project and professional portfolio application. Local-only, zero mandatory
 service cost. Technology architecture is **APPROVED AND LOCKED** (see `docs/architecture.md`,
-Architecture Approval Record). Business rules remain pending separate approval; implementation
-has not started.
+Architecture Approval Record). Business rules remain pending separate approval. The current
+application is an incomplete prototype; protected pages and catalog access fail closed.
 
 See `AGENTS.md` for the working contract every agent must follow.
 
@@ -55,9 +55,10 @@ php artisan serve --host=127.0.0.1
 
 Open `http://127.0.0.1:8000`.
 
-Do **not** run `php artisan migrate --seed` until the business-rule/schema approval gates in
+Do **not** run migrations or seeders until the business-rule/schema approval gates in
 `docs/implementation-plan.md` §5 and `docs/database.md` §11 are satisfied. No application
-features should be implemented before those gates.
+features should be implemented before those gates. The current login and write actions are
+placeholders; the UI prototype does not provide real authentication or persistence.
 
 ## Local quality checks
 

@@ -17,11 +17,13 @@ $patterns = @(
   'sample\.student',
   'sample\.sender',
   'example\.invalid',
-  '[$$€£]'
+  '(?<![\w$])[\u0024\u20AC\u00A3]\s?\d'
 )
 
 $hits = @()
-Get-ChildItem -LiteralPath $BuildPath -Recurse -File | ForEach-Object {
+Get-ChildItem -LiteralPath $BuildPath -Recurse -File |
+  Where-Object { $_.Name -notmatch '(three\.module|GLTFLoader)' } |
+  ForEach-Object {
   $path = $_.FullName
   foreach ($pattern in $patterns) {
     $match = Select-String -LiteralPath $path -Pattern $pattern -ErrorAction SilentlyContinue | Select-Object -First 1

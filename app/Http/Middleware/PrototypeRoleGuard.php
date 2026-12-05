@@ -9,23 +9,13 @@ use Symfony\Component\HttpFoundation\Response;
 /**
  * Structural route guard for the UI prototype.
  *
- * This is NOT authorization. Real authentication, role checks and ownership
- * enforcement are implemented on the server in the feature milestones. The
- * guard records the intended role boundary so prototype navigation cannot
- * silently drift; when no prototype role has been set it allows UI review.
+ * Protected prototype routes remain unavailable until real authentication,
+ * eligibility, role and ownership checks are implemented and approved.
  */
 final class PrototypeRoleGuard
 {
     public function handle(Request $request, Closure $next, string $role): Response
     {
-        $prototypeRole = $request->session()->get('prototype_role');
-
-        if ($prototypeRole !== null && $prototypeRole !== $role) {
-            abort(Response::HTTP_FORBIDDEN, 'Prototype role guard: wrong role.');
-        }
-
-        $request->attributes->set('prototype_required_role', $role);
-
-        return $next($request);
+        abort(Response::HTTP_FORBIDDEN);
     }
 }

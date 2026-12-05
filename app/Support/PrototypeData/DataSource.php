@@ -11,9 +11,9 @@ namespace App\Support\PrototypeData;
  */
 final class DataSource
 {
-    private const USE_FIXTURES = true;
+    private const USE_FIXTURES = false;
 
-    private const FIXTURE_PATH = __DIR__ . '/../../../frontend/src/fixtures/';
+    private const FIXTURE_PATH = __DIR__.'/../../../frontend/src/fixtures/';
 
     public static function courses(): array
     {
@@ -41,7 +41,7 @@ final class DataSource
 
     private static function fixture(string $name): array
     {
-        $path = self::FIXTURE_PATH . $name . '.php';
+        $path = self::FIXTURE_PATH.$name.'.php';
 
         return is_file($path) ? (require $path) : [];
     }
