@@ -4,7 +4,7 @@
     eyebrow="NEXORA — The Art of Learning."
     title="Knowledge takes new form."
     :sculpture="true"
-    :lead="__('NEXORA is an organized space to discover knowledge, follow a clear learning path and track your own progress.')"
+    :lead="__('An institution-focused digital academy built like an architectural library—calm, structured, and devoted to deliberate study.')"
     :primaryLabel="__('Explore Courses')"
     :primaryHref="route('courses.index')"
     :secondaryLabel="__('About NEXORA')"
@@ -20,20 +20,19 @@
       <div class="col-span-7 stack stack--lg introduction__copy">
         <p class="eyebrow">{{ __('THE ACADEMY') }}</p>
         <h2>{{ __('Learning, refined.') }}</h2>
-        <p class="lead">{{ __('NEXORA brings course discovery, learning materials and personal progress together in one calm, focused place.') }}</p>
-        <p>{{ __('The platform is designed for independent learning: find a course, study its materials and follow your progress without distraction.') }}</p>
+        <div class="purpose-rule" aria-hidden="true"></div>
+        <p>{{ __('NEXORA replaces the noise of commercial course marketplaces with an ordered academic environment. Institutions publish structured courses with curated PDF and written materials, while students enroll directly and progress at a measured, deliberate pace.') }}</p>
+        <p>{{ __('Every surface is designed to reduce visual friction—moving naturally from warm editorial discovery into calm, distraction-free study.') }}</p>
       </div>
     </div>
   </section>
 
   {{-- 4. Course Discovery --}}
   <section class="section container">
-    <x-public.section-heading
-      title="Discover your next course."
-      :lead="__('A selection of courses available to explore.')"
-    >
-      <a class="btn btn--tertiary btn--compact" href="{{ route('courses.index') }}">{{ __('Explore All Courses') }}</a>
-    </x-public.section-heading>
+    <div class="discovery-heading">
+      <x-public.section-heading :eyebrow="__('CURATED EXHIBITION')" title="Discover your next course." />
+      <a class="btn btn--tertiary btn--compact" href="{{ route('courses.index') }}">{{ __('Explore All Courses') }} <span aria-hidden="true">→</span></a>
+    </div>
 
     <div class="home-course-grid" aria-live="polite">
       @forelse ($courses ?? [] as $course)
@@ -55,7 +54,7 @@
           <x-public.section-heading
             :eyebrow="__('THE LEARNING JOURNEY')"
             :title="__('Learning, at your own pace.')"
-            :lead="__('A clear path from discovery to continued study.')"
+            :lead="__('A quiet, linear academic structure designed so students move from discovery into sustained reading without friction.')"
           />
           <div class="journey-intro__art" aria-hidden="true"></div>
         </div>
