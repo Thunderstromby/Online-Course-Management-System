@@ -25,8 +25,7 @@
 
 ## Authentication blocker — bcrypt password length
 
-The 5 December 2026 password policy allows 128 characters, but the installed
-PHP bcrypt implementation treats passwords differing only after 72 bytes as
-equivalent. See `architecture-change-request.md`. Authentication and dependent
-administrator retrieval remain blocked pending an explicit resolution; no
-password-handling substitution has been implemented.
+The owner selected option 2 in `architecture-change-request.md`: keyed
+HMAC-SHA-384 preprocessing followed by bcrypt, with a separate local pepper
+and versioned storage. Authentication and administrator retrieval remain
+unimplemented pending integration, secret provisioning and security tests.

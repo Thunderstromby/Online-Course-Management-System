@@ -1,5 +1,24 @@
 # Architecture change request — password length and bcrypt
 
+## Owner decision — 5 December 2026
+
+The owner selected **option 2**, authorizing a vetted bcrypt preprocessing
+scheme while preserving the 128-character limit and the native Laravel session
+architecture. The selected versioned scheme is
+`bcrypt(base64(HMAC-SHA-384(password, pepper)))`, with a cryptographically
+random pepper of at least 32 bytes kept outside the database and source control.
+This follows the [OWASP password storage guidance](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html#pre-hashing-passwords-with-bcrypt).
+The digest is 64 ASCII bytes, below bcrypt's limit; bcrypt supplies a unique
+salt and a configured work factor of at least 12 for the application. Stored
+hashes carry a version marker. Unknown formats fail closed. Do not fall back to
+unversioned bcrypt or another secret.
+
+The owner must retain a secure backup of the pepper separately from the SQLite
+database. Losing it prevents password verification; changing it requires a
+controlled password reset or migration. No usable pepper is committed. The
+scheme must be tested and integrated through Laravel's native session guard;
+choosing option 2 does not itself mean authentication has been implemented.
+
 ## Observed problem and evidence
 
 The locked stack specifies Laravel native authentication with bcrypt
@@ -44,11 +63,10 @@ approval. Account authentication is not implemented while this remains open.
    support the approved length but substitutes the locked bcrypt choice and
    requires an architectural amendment.
 
-## Recommendation and required approval
+## Original recommendation and required approval
 
-Retain the existing lock and stop authentication implementation while the
-owner selects and explicitly approves an option. Option 1 is the smallest
+The owner selected option 2 above. Option 1 would have been the smallest
 change to the locked architecture, but it requires changing the approved
 password policy. Options 2 and 3 require explicit approval of the precise
-password-handling architecture before implementation. None is authorized by
-the existing 128-character policy alone.
+password-handling architecture before implementation. The specific option 2
+scheme is recorded above for review and implementation.
