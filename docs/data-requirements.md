@@ -364,3 +364,10 @@ Date: ____________________
 Approved exceptions / resolved questions: ____________________
 
 End of document.
+# 5 December 2026 contact-slice decision
+
+The owner approved required name, email, subject and message fields with
+lengths 2–100, 254 maximum, 3–150 and 10–2,000 respectively. The contact
+slice records a digest for the rolling 60-second duplicate check, not a copy
+of the message in logs. Other database requirements remain subject to the
+consistency review in `docs/business-rules.md` and `docs/database.md`.

@@ -1,6 +1,11 @@
 NEXORA — Role & Permission Matrix
 Path: docs/role-permission-matrix.md
 Version: 1.0 — Draft pending validation
+
+**5 December 2026 update:** The owner approved contact submission fields and
+administrator-only retrieval. See the decision record in `business-rules.md`.
+Historical pending labels below do not override that decision. Administrator
+retrieval is still denied until authentication and role enforcement exist.
 Source: NEXORA SRS v1.0, December 4, 2026 (draft)
 Scope: Online Course Management System; technology-neutral.
 1. Actors
@@ -295,3 +300,11 @@ Traceability: SRS AC-09–50, EDGE-23–74, EDGE-98, EDGE-119 and AZ-10. These c
 Project owner approval: ____________________
 Security/requirements review: ____________________
 Date: ____________________
+# 5 December 2026 contact-slice decision
+
+The owner approved public contact submission and administrator-only message
+retrieval. The four fields and validation limits are specified in
+`docs/business-rules.md`. Public submission can proceed independently;
+administrator retrieval remains denied until real authentication and role
+enforcement exist. Previously unresolved unrelated permissions remain closed
+where the 5 December authorization conflicts with the SRS or approved scope.

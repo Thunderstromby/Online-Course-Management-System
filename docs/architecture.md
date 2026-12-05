@@ -1854,6 +1854,15 @@ Architectural disclosures: I selected Laravel, SQLite, PHP 8.4, native browser a
 
 ## Architecture Approval Record
 
+### Subsequent business-rule record — 5 December 2026
+
+The owner approved the business decisions and implementation sequence in the
+5 December 2026 authorization. The technology architecture remains locked.
+The independent contact slice is approved; conflicting material and UI scope
+decisions are recorded and isolated in `docs/business-rules.md`. The complete
+candidate schema and unrelated business operations are not thereby approved
+without the requested SRS consistency review.
+
 - **Project:** NEXORA — Online Course Management System
 - **Architecture version:** 1.0
 - **Approval date:** December 4, 2026
@@ -1877,6 +1886,6 @@ All outstanding business-rule proposals require separate human approval.
 
 TECHNOLOGY ARCHITECTURE: APPROVED AND LOCKED
 
-BUSINESS RULES: PENDING APPROVAL
+BUSINESS RULES: OWNER DECISIONS RECORDED; CONFLICTING SCOPE ISOLATED
 
-IMPLEMENTATION: NOT STARTED
+IMPLEMENTATION: CONTACT SUBMISSION IN PROGRESS; OTHER FEATURES GATED

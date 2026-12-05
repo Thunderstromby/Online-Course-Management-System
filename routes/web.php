@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Public\ContactController;
 use App\Http\Middleware\PrototypeRoleGuard;
 use App\Support\PrototypeData\DataSource;
 use Illuminate\Support\Facades\Route;
@@ -63,7 +64,7 @@ Route::post('/register', $notImplemented)->name('register.store');
 Route::post('/login', $notImplemented)->name('student.login.store');
 Route::post('/admin/login', $notImplemented)->name('admin.login.store');
 Route::post('/logout', $notImplemented)->name('logout');
-Route::post('/contact', $notImplemented)->name('contact.store');
+Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:5,1')->name('contact.store');
 Route::post('/student/courses/{course}/enroll', $notImplemented)->name('student.enroll')->middleware(PrototypeRoleGuard::class.':student');
 Route::post('/student/courses/{course}/unenroll', $notImplemented)->name('student.unenroll')->middleware(PrototypeRoleGuard::class.':student');
 Route::post('/student/materials/{material}/complete', $notImplemented)->name('student.complete')->middleware(PrototypeRoleGuard::class.':student');

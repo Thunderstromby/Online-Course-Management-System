@@ -1,5 +1,22 @@
 NEXORA — Database Architecture Specification
-Version 1.0 | 2026-12-04 | Physical design candidate — NOT approved for final migration
+Version 1.0 | 2026-12-04 | Physical design candidate — final full schema under review
+
+## 5 December 2026 contact-slice approval and schema review
+
+The owner approved all four required contact fields and their lengths, server
+validation, rate limiting, a rolling 60-second identical-submission guard and
+persistence. This independently unblocks a contact-only migration. The candidate
+`contact_messages` table requires non-null name, email, subject and message;
+the implementation adds a non-reversible digest and index for duplicate
+checking. Its read timestamp is retained; the read actor FK is deferred until
+the identity schema and authorization are implemented. Contact retrieval stays
+fail-closed. Reference SQL remains a candidate and must not be executed as an
+application migration.
+
+The owner also approved account, enrollment, progress, search and file rules.
+The remaining full schema is not finalized: PDF-only conflicts with the SRS's
+required text materials, and category CRUD, password changes and reactivation
+conflict with the existing screen/permission scope. See `business-rules.md`.
 1. Authority and scope
 Sources: supplied SRS v1.0 (sections 5, 10–13, 17, 20, 25–28, appendices A–C); supplied Technical Architecture v1.0 (sections 4.3–4.9, 6, 7, 11, 13, 18–19, 22 and approval record). The latter locks Laravel 13, PHP 8.4, SQLite, Eloquent, native file-backed sessions, local filesystem, file cache and synchronous operations. Its approval explicitly excludes pending business rules. No technology change is proposed. No quizzes, assignments, payments, instructor accounts, tenancy, email delivery or persistent audit dashboard.
 

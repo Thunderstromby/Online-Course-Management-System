@@ -1,4 +1,14 @@
 NEXORA — Implementation Plan
+
+## 5 December 2026 authorization update
+
+The owner approved the contact input rules and first-slice implementation.
+The contact-only migration and public submission can proceed independently.
+Administrator retrieval remains closed pending authentication and authorization.
+Other approvals and SRS/scope conflicts are recorded in `business-rules.md`;
+resolve each affected contract before implementing the dependent task. The
+gate table below is retained as historical planning context, not as a claim
+that the contact decisions are still unapproved.
 Path: docs/implementation-plan.md
 Version: 1.0 | December 4, 2026
 Status: Proposed execution plan; architecture locked; business rules and final schema pending approval.
