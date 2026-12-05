@@ -51,39 +51,50 @@
   <section class="section section--alt">
     <div class="container">
       <div class="grid">
-        <div class="col-span-4">
+        <div class="col-span-5 journey-intro">
           <x-public.section-heading
             :eyebrow="__('THE LEARNING JOURNEY')"
             :title="__('Learning, at your own pace.')"
             :lead="__('A clear path from discovery to continued study.')"
           />
+          <div class="journey-intro__art" aria-hidden="true"></div>
         </div>
-        <div class="col-span-8">
+        <div class="col-span-7">
           <ol class="editorial-list">
             <li class="editorial-list__item" data-reveal-item>
               <span class="editorial-list__number" aria-hidden="true">01</span>
+              <div class="editorial-list__content">
               <h3>Browse courses</h3>
               <p class="small">{{ __('Explore the catalog and find a subject that fits your goals.') }}</p>
+              </div>
             </li>
             <li class="editorial-list__item" data-reveal-item>
               <span class="editorial-list__number" aria-hidden="true">02</span>
+              <div class="editorial-list__content">
               <h3>Enroll instantly</h3>
               <p class="small">{{ __('Join a course directly, without a separate payment step.') }}</p>
+              </div>
             </li>
             <li class="editorial-list__item" data-reveal-item>
               <span class="editorial-list__number" aria-hidden="true">03</span>
+              <div class="editorial-list__content">
               <h3>Access PDF and text materials</h3>
               <p class="small">{{ __('Read PDF and text learning resources from one place.') }}</p>
+              </div>
             </li>
             <li class="editorial-list__item" data-reveal-item>
               <span class="editorial-list__number" aria-hidden="true">04</span>
+              <div class="editorial-list__content">
               <h3>Track learning progress</h3>
               <p class="small">{{ __('See your progress from the learning you complete.') }}</p>
+              </div>
             </li>
             <li class="editorial-list__item" data-reveal-item>
               <span class="editorial-list__number" aria-hidden="true">05</span>
+              <div class="editorial-list__content">
               <h3>Continue learning</h3>
               <p class="small">{{ __('Return to your enrolled courses when you are ready to study again.') }}</p>
+              </div>
             </li>
           </ol>
         </div>
